@@ -193,17 +193,17 @@ if (( BUNDLE )); then
     install -Dm644 "$PORTAL_SOURCE/portals/feather.portal" "$PORTAL_DEST/feather.portal"
     install -Dm644 "$PORTAL_SOURCE/featherde-portals.conf" "$PORTAL_CONF_DEST/featherde-portals.conf"
     for doc in README.md CHANGELOG.md SPEC.md ROADMAP.md; do
-        install -Dm644 "$DOC_SOURCE/$doc" "$DOC_DEST/$doc"
+        [[ -f "$DOC_SOURCE/$doc" ]] && install -Dm644 "$DOC_SOURCE/$doc" "$DOC_DEST/$doc"
     done
-    install -Dm644 "$ROOT_DIR/README-TEST.md" "$DOC_DEST/README-TEST.md"
+    [[ -f "$ROOT_DIR/README-TEST.md" ]] && install -Dm644 "$ROOT_DIR/README-TEST.md" "$DOC_DEST/README-TEST.md"
 else
     install -Dm644 "$PORTAL_SOURCE/feather.portal" "$PORTAL_DEST/feather.portal"
     install -Dm644 "$PORTAL_SOURCE/feather-portals.conf" "$PORTAL_CONF_DEST/featherde-portals.conf"
     install -Dm644 "$ROOT_DIR/README.md" "$DOC_DEST/README.md"
     [[ -f "$ROOT_DIR/CHANGELOG.md" ]] && install -Dm644 "$ROOT_DIR/CHANGELOG.md" "$DOC_DEST/CHANGELOG.md"
-    install -Dm644 "$ROOT_DIR/docs/SPEC.md" "$DOC_DEST/SPEC.md"
-    install -Dm644 "$ROOT_DIR/docs/ROADMAP.md" "$DOC_DEST/ROADMAP.md"
-    install -Dm644 "$ROOT_DIR/packaging/README-TEST.md" "$DOC_DEST/README-TEST.md"
+    [[ -f "$ROOT_DIR/docs/SPEC.md" ]] && install -Dm644 "$ROOT_DIR/docs/SPEC.md" "$DOC_DEST/SPEC.md"
+    [[ -f "$ROOT_DIR/docs/ROADMAP.md" ]] && install -Dm644 "$ROOT_DIR/docs/ROADMAP.md" "$DOC_DEST/ROADMAP.md"
+    [[ -f "$ROOT_DIR/packaging/README-TEST.md" ]] && install -Dm644 "$ROOT_DIR/packaging/README-TEST.md" "$DOC_DEST/README-TEST.md"
 fi
 
 if [[ "$USER_MODE" -eq 0 ]]; then
@@ -212,7 +212,7 @@ if [[ "$USER_MODE" -eq 0 ]]; then
     GREETD_DEST="${DESTDIR}${SYSCONFDIR}/greetd"
     install -d "$WSESSIONS_DEST" "$PAM_DEST" "$GREETD_DEST"
 
-    install -Dm644 "$ROOT_DIR/session/umi-drm.desktop" "$WSESSIONS_DEST/umi-drm.desktop"
+    install -Dm644 "$ROOT_DIR/session/feather-de-drm.desktop" "$WSESSIONS_DEST/umi-drm.desktop"
 
     if (( BUNDLE )); then
         install -Dm644 "$ROOT_DIR/etc/pam.d/feather-lock" "$PAM_DEST/feather-lock"
