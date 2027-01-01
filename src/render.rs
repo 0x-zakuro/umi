@@ -454,10 +454,10 @@ pub(crate) fn is_auxiliary_game_window(windows: &[ManagedWindow], w: &ManagedWin
         })
 }
 
-pub(crate) fn top_window_on<'a>(
-    windows: &'a [ManagedWindow],
+pub(crate) fn top_window_on(
+    windows: &[ManagedWindow],
     view: crate::monitors::Rect,
-) -> Option<&'a ManagedWindow> {
+) -> Option<&ManagedWindow> {
     windows.iter().rev().find(|w| {
         w.is_visible()
             && !w.pip
@@ -1710,7 +1710,7 @@ pub(crate) fn push_window(
     rounded: Option<&smithay::backend::renderer::gles::GlesTexProgram>,
     with_shadow: bool,
 ) {
-    let mut out = out;
+    let out = out;
 
     if let Some(surface) = win.wl_surface() {
         let origin = win.surface_origin();
@@ -1719,7 +1719,7 @@ pub(crate) fn push_window(
             let loc = origin + win.geo_loc + popup_offset - popup.geometry().loc;
             // Popups share the opaque-buffer shader: a password dialog is often its own surface
             push_window_surfaces(
-                &mut out,
+                out,
                 renderer,
                 popup.wl_surface(),
                 to_phys_point(loc.x, loc.y, scale),
@@ -1757,7 +1757,7 @@ pub(crate) fn push_window(
             }
         });
         push_window_surfaces(
-            &mut out,
+            out,
             renderer,
             surface,
             to_phys_point(origin.x, origin.y, scale),

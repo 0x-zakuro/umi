@@ -15,9 +15,9 @@ impl Chord {
     pub fn new(mods: &ModifiersState, key: u32) -> Self {
         Self {
             mods: u8::from(mods.ctrl)
-                | u8::from(mods.alt) * ALT
-                | u8::from(mods.shift) * SHIFT
-                | u8::from(mods.logo) * SUPER,
+                | (u8::from(mods.alt) * ALT)
+                | (u8::from(mods.shift) * SHIFT)
+                | (u8::from(mods.logo) * SUPER),
             key: if (k::KEY_A..=k::KEY_Z).contains(&key) {
                 key + 32
             } else if mods.shift && key == k::KEY_question {
@@ -230,100 +230,6 @@ impl Bindings {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn conflicts_reserved_keys_disabling_and_latin_matching() {
-        let mut b = Bindings::default();
-        assert!(b
-            .set(Action::Files, Some(Action::Search.default_chord()))
-            .is_err());
-        assert!(b
-            .set(
-                Action::Files,
-                Some(Chord {
-                    mods: SUPER,
-                    key: k::KEY_t
-                })
-            )
-            .is_err());
-        for c in [
-            Chord {
-                mods: SUPER,
-                key: k::KEY_l,
-            },
-            Chord {
-                mods: CTRL | ALT,
-                key: k::KEY_F3,
-            },
-            Chord {
-                mods: 0,
-                key: k::KEY_a,
-            },
-        ] {
-            assert!(b.set(Action::Files, Some(c)).is_err());
-        }
-        b.set(Action::Search, None).unwrap();
-        b.set(Action::Files, Some(Action::Search.default_chord()))
-            .unwrap();
-        assert_eq!(
-            b.action(Action::Search.default_chord()),
-            Some(Action::Files)
-        );
-        assert_eq!(b.chord(Action::Search), None);
-        let chord = Chord::new(
-            &ModifiersState {
-                logo: true,
-                shift: true,
-                ..Default::default()
-            },
-            k::KEY_E,
-        );
-        assert_eq!(
-            chord,
-            Chord {
-                mods: SUPER | SHIFT,
-                key: k::KEY_e
-            }
-        );
-        assert_eq!(chord.label(), "Shift + Super + E");
-    }
-    #[test]
-    fn persistence_swaps_and_invalid_records() {
-        let mut b = Bindings::default();
-        b.parse_line("search;8;101");
-        b.parse_line("files;8;32");
-        b.normalize();
-        assert_eq!(
-            b.action(Chord {
-                mods: SUPER,
-                key: k::KEY_e
-            }),
-            Some(Action::Search)
-        );
-        let mut back = Bindings::default();
-        for line in b.lines() {
-            back.parse_line(line.trim().strip_prefix("keybinding=").unwrap());
-        }
-        back.normalize();
-        assert_eq!(back, b);
-        for line in [
-            "unknown;off",
-            "files;999;32",
-            "files;8;108",
-            "files;8;999999",
-            "files;bad",
-        ] {
-            back.parse_line(line);
-        }
-        assert_eq!(back, b);
-        back.parse_line("search;8;32");
-        back.normalize();
-        assert_eq!(back, Bindings::default());
-    }
-}
-
 impl crate::UmiCompositor {
     pub(crate) fn capturing_shortcut(&self) -> bool {
         self.system_settings.shortcut_capture.is_some()
@@ -446,5 +352,99 @@ impl crate::UmiCompositor {
                 carry: action == Action::MoveNext,
             },
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn conflicts_reserved_keys_disabling_and_latin_matching() {
+        let mut b = Bindings::default();
+        assert!(b
+            .set(Action::Files, Some(Action::Search.default_chord()))
+            .is_err());
+        assert!(b
+            .set(
+                Action::Files,
+                Some(Chord {
+                    mods: SUPER,
+                    key: k::KEY_t
+                })
+            )
+            .is_err());
+        for c in [
+            Chord {
+                mods: SUPER,
+                key: k::KEY_l,
+            },
+            Chord {
+                mods: CTRL | ALT,
+                key: k::KEY_F3,
+            },
+            Chord {
+                mods: 0,
+                key: k::KEY_a,
+            },
+        ] {
+            assert!(b.set(Action::Files, Some(c)).is_err());
+        }
+        b.set(Action::Search, None).unwrap();
+        b.set(Action::Files, Some(Action::Search.default_chord()))
+            .unwrap();
+        assert_eq!(
+            b.action(Action::Search.default_chord()),
+            Some(Action::Files)
+        );
+        assert_eq!(b.chord(Action::Search), None);
+        let chord = Chord::new(
+            &ModifiersState {
+                logo: true,
+                shift: true,
+                ..Default::default()
+            },
+            k::KEY_E,
+        );
+        assert_eq!(
+            chord,
+            Chord {
+                mods: SUPER | SHIFT,
+                key: k::KEY_e
+            }
+        );
+        assert_eq!(chord.label(), "Shift + Super + E");
+    }
+    #[test]
+    fn persistence_swaps_and_invalid_records() {
+        let mut b = Bindings::default();
+        b.parse_line("search;8;101");
+        b.parse_line("files;8;32");
+        b.normalize();
+        assert_eq!(
+            b.action(Chord {
+                mods: SUPER,
+                key: k::KEY_e
+            }),
+            Some(Action::Search)
+        );
+        let mut back = Bindings::default();
+        for line in b.lines() {
+            back.parse_line(line.trim().strip_prefix("keybinding=").unwrap());
+        }
+        back.normalize();
+        assert_eq!(back, b);
+        for line in [
+            "unknown;off",
+            "files;999;32",
+            "files;8;108",
+            "files;8;999999",
+            "files;bad",
+        ] {
+            back.parse_line(line);
+        }
+        assert_eq!(back, b);
+        back.parse_line("search;8;32");
+        back.normalize();
+        assert_eq!(back, Bindings::default());
     }
 }

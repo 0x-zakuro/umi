@@ -545,7 +545,8 @@ async fn primary_adapter_path(
         .map_err(|_| "Служба Bluetooth (BlueZ) недоступна".to_string())?;
     let mut paths: Vec<String> = objects
         .iter()
-        .filter_map(|(p, ifaces)| ifaces.contains_key(ADAPTER).then(|| p.as_str().to_string()))
+        .filter(|&(_p, ifaces)| ifaces.contains_key(ADAPTER))
+        .map(|(p, _ifaces)| p.as_str().to_string())
         .collect();
     paths.sort();
     paths

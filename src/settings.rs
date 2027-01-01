@@ -1222,6 +1222,54 @@ impl Worker {
         let _ = self.wake.try_send(());
     }
 }
+
+impl crate::UmiCompositor {
+    /// Mouse/touchpad settings for one libinput device (Settings -> Mouse & Trackpad).
+    pub fn configure_input_device(&self, device: &mut smithay::reexports::input::Device) {
+        let p = &self.pointer_config;
+        let touchpad = device.config_tap_finger_count() > 0;
+        if touchpad {
+            let _ = device.config_tap_set_enabled(p.tap_to_click);
+        }
+        if device.config_scroll_has_natural_scroll() {
+            let _ = device.config_scroll_set_natural_scroll_enabled(if touchpad {
+                p.natural_touchpad
+            } else {
+                p.natural_mouse
+            });
+        }
+        if device.config_accel_is_available() {
+            let _ = device.config_accel_set_speed(p.speed);
+        }
+        if device.config_left_handed_is_available() {
+            let _ = device.config_left_handed_set(p.left_handed);
+        }
+    }
+
+    /// After a change: every device, the compositor cursor and new clients' cursor.
+    pub fn apply_pointer_config(&mut self) {
+        let mut devices = std::mem::take(&mut self.input_devices);
+        for device in &mut devices {
+            self.configure_input_device(device);
+        }
+        self.input_devices = devices;
+        let p = self.pointer_config.clone();
+        self.cursor
+            .configure(p.cursor_theme.as_deref(), p.cursor_size);
+        if self.backend.is_drm() || self.larvis_desktop {
+            self.cursor.preload(self.scale_factor);
+        }
+        crate::apps::set_cursor_env(
+            crate::cursor::theme_name(p.cursor_theme.as_deref()),
+            p.cursor_size,
+        );
+        if !self.backend.is_drm() {
+            // Inside the labwc kiosk session labwc owns libinput and the cursor
+            crate::labwc::apply(p, self.scale_factor);
+        }
+        self.needs_redraw = true;
+    }
+}
 #[cfg(test)]
 mod tests {
     #[test]
@@ -1709,53 +1757,5 @@ mod tests {
         assert_eq!(back.drop_shelf_pos, Some((320.5, 144.0)));
         let bad = Settings::parse("drop_shelf_pos=NaN,100\n");
         assert_eq!(bad.drop_shelf_pos, None);
-    }
-}
-
-impl crate::UmiCompositor {
-    /// Mouse/touchpad settings for one libinput device (Settings -> Mouse & Trackpad).
-    pub fn configure_input_device(&self, device: &mut smithay::reexports::input::Device) {
-        let p = &self.pointer_config;
-        let touchpad = device.config_tap_finger_count() > 0;
-        if touchpad {
-            let _ = device.config_tap_set_enabled(p.tap_to_click);
-        }
-        if device.config_scroll_has_natural_scroll() {
-            let _ = device.config_scroll_set_natural_scroll_enabled(if touchpad {
-                p.natural_touchpad
-            } else {
-                p.natural_mouse
-            });
-        }
-        if device.config_accel_is_available() {
-            let _ = device.config_accel_set_speed(p.speed);
-        }
-        if device.config_left_handed_is_available() {
-            let _ = device.config_left_handed_set(p.left_handed);
-        }
-    }
-
-    /// After a change: every device, the compositor cursor and new clients' cursor.
-    pub fn apply_pointer_config(&mut self) {
-        let mut devices = std::mem::take(&mut self.input_devices);
-        for device in &mut devices {
-            self.configure_input_device(device);
-        }
-        self.input_devices = devices;
-        let p = self.pointer_config.clone();
-        self.cursor
-            .configure(p.cursor_theme.as_deref(), p.cursor_size);
-        if self.backend.is_drm() || self.larvis_desktop {
-            self.cursor.preload(self.scale_factor);
-        }
-        crate::apps::set_cursor_env(
-            crate::cursor::theme_name(p.cursor_theme.as_deref()),
-            p.cursor_size,
-        );
-        if !self.backend.is_drm() {
-            // Inside the labwc kiosk session labwc owns libinput and the cursor
-            crate::labwc::apply(p, self.scale_factor);
-        }
-        self.needs_redraw = true;
     }
 }

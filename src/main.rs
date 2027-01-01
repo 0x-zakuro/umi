@@ -1335,8 +1335,8 @@ impl UmiCompositor {
             return MenuContext {
                 space_mode,
                 shelf_open,
-                pip: pip_fallback.map_or(false, |p| p.0),
-                pip_ghost: pip_fallback.map_or(false, |p| p.1),
+                pip: pip_fallback.is_some_and(|p| p.0),
+                pip_ghost: pip_fallback.is_some_and(|p| p.1),
                 ..MenuContext::default()
             };
         };
@@ -1751,7 +1751,7 @@ impl UmiCompositor {
         let _ = self.loop_handle.insert_source(Timer::from_duration(Duration::from_secs(20)), move |_, _, state| {
             let has_window = state.windows.iter().filter(|w| w.id >= first).any(|w| {
                 w.wl_surface()
-                    .and_then(|s| smithay::reexports::wayland_server::Resource::client(s))
+                    .and_then(smithay::reexports::wayland_server::Resource::client)
                     .and_then(|c| c.get_credentials(&state.display_handle).ok())
                     .is_some_and(|c| umi_ui::process::session_of(c.pid) == Some(sid))
             });

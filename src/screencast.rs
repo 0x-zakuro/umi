@@ -648,7 +648,7 @@ impl MjpegAviWriter {
                 self.height,
                 image::ExtendedColorType::Rgb8,
             )
-            .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
+            .map_err(|e| std::io::Error::other(e.to_string()))?;
         self.write_encoded_jpeg(&jpeg)?;
         self.last_jpeg = jpeg;
         Ok(())

@@ -2646,8 +2646,7 @@ impl MacShell {
         self.dock_slots
             .iter()
             .zip(&self.dock_items)
-            .filter(|(_, item)| item.pinned)
-            .next_back()
+            .rfind(|(_, item)| item.pinned)
             .is_some_and(|(slot, _)| lx <= slot.x + slot.size + self.dock_slot_gap * 0.5)
     }
 
@@ -2957,14 +2956,13 @@ impl MacShell {
     }
 
     pub fn reclaim_after_frame(&mut self) {
-        if self.raster_reclaim_pending {
-            if self
+        if self.raster_reclaim_pending
+            && self
                 .raster
                 .as_ref()
                 .is_some_and(|worker| worker.submit(crate::raster::Job::Reclaim))
-            {
-                self.raster_reclaim_pending = false;
-            }
+        {
+            self.raster_reclaim_pending = false;
         }
     }
 
@@ -3161,7 +3159,7 @@ impl MacShell {
                     .collect();
                 rows.push(MenuRow::Separator);
                 rows.push(item(
-                    &format!("Переключение: {}", self.input_shortcut),
+                    format!("Переключение: {}", self.input_shortcut),
                     "",
                     None,
                 ));
@@ -3872,14 +3870,13 @@ impl MacShell {
         if self.cc_backdrop.is_none()
             && !self.cc_backdrop_requested
             && crate::theme::has_glass_background()
-        {
-            if self.raster.as_ref().is_some_and(|r| {
+            && self.raster.as_ref().is_some_and(|r| {
                 r.submit(crate::raster::Job::CcBackdrop {
                     screen: (self.screen_w, self.screen_h),
                 })
-            }) {
-                self.cc_backdrop_requested = true;
-            }
+            })
+        {
+            self.cc_backdrop_requested = true;
         }
     }
 
@@ -5151,7 +5148,9 @@ impl MacShell {
                             u32::from_be_bytes([c.red(), c.green(), c.blue(), c.alpha()])
                         };
                         let cache_key = (index, px_size, bar.dark, ink);
-                        if !tray_tile_cache.contains_key(&cache_key) {
+                        if let std::collections::hash_map::Entry::Vacant(e) =
+                            tray_tile_cache.entry(cache_key)
+                        {
                             // Menu-bar template: one ink colour, size and optical centre
                             let template = if crate::tray_icon::colored() {
                                 None
@@ -5159,7 +5158,7 @@ impl MacShell {
                                 crate::tray_icon::render(image, px_size, bar.text)
                             };
                             if let Some(tile) = template {
-                                tray_tile_cache.insert(cache_key, (tile, false));
+                                e.insert((tile, false));
                             } else if let Some(mut tile) = tiny_skia::Pixmap::new(px_size, px_size)
                             {
                                 tile.draw_pixmap(
@@ -5177,7 +5176,7 @@ impl MacShell {
                                     None,
                                 );
                                 let chip = tray_icon_needs_chip(&tile, bar.dark);
-                                tray_tile_cache.insert(cache_key, (tile, chip));
+                                e.insert((tile, chip));
                             }
                         }
                         if let Some((tile, needs_chip)) = tray_tile_cache.get(&cache_key) {

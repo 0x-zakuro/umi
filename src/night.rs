@@ -242,7 +242,7 @@ mod tests {
         assert!(!n.tick(23 * 60), "idle once reached");
         n.toggle();
         assert!(!n.active() && !n.prefs.manual);
-        while n.tick(1 * 60) {}
+        while n.tick(60) {}
         assert_eq!(n.current, NEUTRAL, "off for the rest of the night");
         n.tick(8 * 60);
         n.tick(22 * 60);

@@ -868,7 +868,7 @@ fn audio_action_with(
             if !state.sinks.iter().any(|s| s.name == sink) {
                 return Err("Устройство отключено".into());
             }
-            run(&vec![
+            run(&[
                 "set-sink-mute".into(),
                 sink,
                 if muted { "1" } else { "0" }.into(),
@@ -889,7 +889,7 @@ fn audio_action_with(
             if !state.sources.iter().any(|s| s.name == source) {
                 return Err("Микрофон отключён".into());
             }
-            run(&vec![
+            run(&[
                 "set-source-mute".into(),
                 source,
                 if muted { "1" } else { "0" }.into(),
@@ -899,7 +899,7 @@ fn audio_action_with(
             if !state.sources.iter().any(|s| s.name == name) {
                 return Err("Микрофон отключён".into());
             }
-            run(&vec!["set-default-source".into(), name.clone()])?;
+            run(&["set-default-source".into(), name.clone()])?;
             // Recordings from the old default follow, like playback does for outputs.
             let old = state.current_source().map(|s| s.index as u64);
             move_streams(
@@ -915,7 +915,7 @@ fn audio_action_with(
             if !state.sinks.iter().any(|s| s.name == name) {
                 return Err("Устройство отключено".into());
             }
-            run(&vec!["set-default-sink".into(), name.clone()])?;
+            run(&["set-default-sink".into(), name.clone()])?;
             // Existing streams on the old default follow an explicit output selection.
             let old = state.current().map(|s| s.index as u64);
             move_streams(run, "sink-inputs", "sink", "move-sink-input", old, &name)?;
@@ -934,7 +934,7 @@ fn audio_action_with(
             run(&args)?;
         }
         Control::StreamMute { index, muted } => {
-            run(&vec![
+            run(&[
                 "set-sink-input-mute".into(),
                 index.to_string(),
                 if muted { "1" } else { "0" }.into(),
@@ -944,7 +944,7 @@ fn audio_action_with(
             if !state.sinks.iter().any(|s| s.name == sink) {
                 return Err("Устройство отключено".into());
             }
-            run(&vec!["move-sink-input".into(), index.to_string(), sink])?;
+            run(&["move-sink-input".into(), index.to_string(), sink])?;
         }
         _ => {}
     }
@@ -975,7 +975,7 @@ fn move_streams(
         }
         if stream[field].as_u64() == Some(old) {
             if let Some(id) = stream["index"].as_u64() {
-                let _ = run(&vec![command.into(), id.to_string(), name.into()]);
+                let _ = run(&[command.into(), id.to_string(), name.into()]);
             }
         }
     }
@@ -1007,7 +1007,7 @@ fn audio_keys_with(
         run(&args)?;
     }
     if muted != sink.muted {
-        run(&vec![
+        run(&[
             "set-sink-mute".into(),
             sink.name.clone(),
             if muted { "1" } else { "0" }.into(),

@@ -540,106 +540,6 @@ impl crate::UmiCompositor {
         self.save_settings();
     }
 }
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn crtcs_are_unique_and_flexible_connectors_do_not_starve_restricted_ones() {
-        assert_eq!(
-            assign_crtcs(&[vec![0, 1], vec![0]], 2),
-            vec![Some(1), Some(0)]
-        );
-        assert_eq!(
-            assign_crtcs(&[vec![1, 0], vec![0]], 2),
-            vec![Some(1), Some(0)]
-        );
-        assert_eq!(
-            assign_crtcs(&[vec![0], vec![0], vec![]], 1),
-            vec![Some(0), None, None]
-        );
-    }
-    #[test]
-    fn pointer_projects_to_real_outputs_instead_of_desktop_gaps() {
-        let rs = [
-            Rect {
-                x: -1280,
-                y: 200,
-                w: 1280,
-                h: 720,
-            },
-            Rect {
-                x: 0,
-                y: 0,
-                w: 1920,
-                h: 1080,
-            },
-        ];
-        assert_eq!(project(&rs, (-20.0, 100.0)), (0.0, 100.0));
-        assert_eq!(project(&rs, (-900.0, 400.0)), (-900.0, 400.0));
-        assert_eq!(project(&rs, (-2000.0, 1000.0)), (-1280.0, 919.0));
-        assert_eq!(
-            owner(
-                &rs,
-                Rect {
-                    x: -100,
-                    y: 300,
-                    w: 600,
-                    h: 500
-                }
-            ),
-            1
-        );
-        assert_eq!(
-            owner(
-                &rs,
-                Rect {
-                    x: -600,
-                    y: 300,
-                    w: 700,
-                    h: 500
-                }
-            ),
-            0
-        );
-    }
-    #[test]
-    fn primary_change_preserves_relative_positions_and_negative_coordinates() {
-        let mode = Mode {
-            width: 1920,
-            height: 1080,
-            refresh: 60000,
-        };
-        let mut ms = vec![
-            Info {
-                name: "A".into(),
-                rect: Rect {
-                    x: 0,
-                    y: 0,
-                    w: 1920,
-                    h: 1080,
-                },
-                mode,
-                primary: false,
-            },
-            Info {
-                name: "B".into(),
-                rect: Rect {
-                    x: 1920,
-                    y: -200,
-                    w: 1280,
-                    h: 720,
-                },
-                mode,
-                primary: true,
-            },
-        ];
-        assert_eq!(normalize(&mut ms), (-1920, 200));
-        assert_eq!(ms[1].rect.x, 0);
-        assert_eq!(ms[0].rect.x, -1920);
-        assert_eq!(ms[0].rect.y, 200);
-        assert_eq!(normalize(&mut ms), (0, 0));
-    }
-}
 
 /// End-to-end scenarios operate only inside the owned nested compositor.
 pub fn install_checks(state: &mut crate::UmiCompositor) -> Result<(), Box<dyn std::error::Error>> {
@@ -911,4 +811,104 @@ pub fn install_checks(state: &mut crate::UmiCompositor) -> Result<(), Box<dyn st
         eprintln!("[umi-monitor-check] complete: ok");
     })?;
     Ok(())
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn crtcs_are_unique_and_flexible_connectors_do_not_starve_restricted_ones() {
+        assert_eq!(
+            assign_crtcs(&[vec![0, 1], vec![0]], 2),
+            vec![Some(1), Some(0)]
+        );
+        assert_eq!(
+            assign_crtcs(&[vec![1, 0], vec![0]], 2),
+            vec![Some(1), Some(0)]
+        );
+        assert_eq!(
+            assign_crtcs(&[vec![0], vec![0], vec![]], 1),
+            vec![Some(0), None, None]
+        );
+    }
+    #[test]
+    fn pointer_projects_to_real_outputs_instead_of_desktop_gaps() {
+        let rs = [
+            Rect {
+                x: -1280,
+                y: 200,
+                w: 1280,
+                h: 720,
+            },
+            Rect {
+                x: 0,
+                y: 0,
+                w: 1920,
+                h: 1080,
+            },
+        ];
+        assert_eq!(project(&rs, (-20.0, 100.0)), (0.0, 100.0));
+        assert_eq!(project(&rs, (-900.0, 400.0)), (-900.0, 400.0));
+        assert_eq!(project(&rs, (-2000.0, 1000.0)), (-1280.0, 919.0));
+        assert_eq!(
+            owner(
+                &rs,
+                Rect {
+                    x: -100,
+                    y: 300,
+                    w: 600,
+                    h: 500
+                }
+            ),
+            1
+        );
+        assert_eq!(
+            owner(
+                &rs,
+                Rect {
+                    x: -600,
+                    y: 300,
+                    w: 700,
+                    h: 500
+                }
+            ),
+            0
+        );
+    }
+    #[test]
+    fn primary_change_preserves_relative_positions_and_negative_coordinates() {
+        let mode = Mode {
+            width: 1920,
+            height: 1080,
+            refresh: 60000,
+        };
+        let mut ms = vec![
+            Info {
+                name: "A".into(),
+                rect: Rect {
+                    x: 0,
+                    y: 0,
+                    w: 1920,
+                    h: 1080,
+                },
+                mode,
+                primary: false,
+            },
+            Info {
+                name: "B".into(),
+                rect: Rect {
+                    x: 1920,
+                    y: -200,
+                    w: 1280,
+                    h: 720,
+                },
+                mode,
+                primary: true,
+            },
+        ];
+        assert_eq!(normalize(&mut ms), (-1920, 200));
+        assert_eq!(ms[1].rect.x, 0);
+        assert_eq!(ms[0].rect.x, -1920);
+        assert_eq!(ms[0].rect.y, 200);
+        assert_eq!(normalize(&mut ms), (0, 0));
+    }
 }

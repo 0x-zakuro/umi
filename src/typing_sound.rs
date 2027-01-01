@@ -933,10 +933,10 @@ fn run_worker(
                     let _ = stream_ctl.set_active(false);
                 }
                 // Dekker re-check so a keystroke racing with IdlePause is never left paused
-                if !shared.ring.is_empty() || shared.has_work.load(Ordering::SeqCst) {
-                    if stream_ctl.set_active(true).is_ok() {
-                        shared.stream_active.store(true, Ordering::SeqCst);
-                    }
+                if (!shared.ring.is_empty() || shared.has_work.load(Ordering::SeqCst))
+                    && stream_ctl.set_active(true).is_ok()
+                {
+                    shared.stream_active.store(true, Ordering::SeqCst);
                 }
             }
         }

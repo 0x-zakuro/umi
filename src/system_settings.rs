@@ -5944,7 +5944,7 @@ impl crate::UmiCompositor {
                 self.cancel_key_repeat();
                 if let Some(network) = self.system_settings.wifi_target.take() {
                     let password: crate::controls::Secret =
-                        self.system_settings.wifi_password.take_text().into();
+                        self.system_settings.wifi_password.take_text();
                     if !password.as_str().is_empty() {
                         self.shell.cc.wifi.error = None;
                         self.shell.cc.wifi.connecting = true;

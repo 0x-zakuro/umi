@@ -1040,7 +1040,7 @@ impl DrmBackend {
             .open(path, OPEN_FLAGS)
             .map_err(|e| format!("{}: {e}", path.display()))?;
         let fd = DrmDeviceFd::new(DeviceFd::from(fd));
-        let device = DrmNode::from_file(&fd)?.dev_id() as u64;
+        let device = DrmNode::from_file(&fd)?.dev_id();
         if device == self.device || self.extra.iter().any(|g| g.device == device) {
             return Ok(());
         }
@@ -1390,7 +1390,7 @@ pub fn init(
     let context = create_high_priority_egl_context(&egl, &driver)?;
     let renderer = unsafe { GlesRenderer::new(context)? };
     let node = DrmNode::from_file(&fd).ok();
-    let device = node.map(|n| n.dev_id() as u64).unwrap_or(0);
+    let device = node.map(|n| n.dev_id()).unwrap_or(0);
     let render_node = node.and_then(|n| n.node_with_type(NodeType::Render).and_then(Result::ok));
     let formats = renderer.egl_context().dmabuf_render_formats().clone();
     let manager = GbmDrmOutputManager::new(
@@ -1442,9 +1442,9 @@ pub fn init(
         };
         match event {
             UdevEvent::Added { device_id, path } if !single_gpu => {
-                d.gpu_events.push((device_id as u64, Some(path)))
+                d.gpu_events.push((device_id, Some(path)))
             }
-            UdevEvent::Removed { device_id } => d.gpu_events.push((device_id as u64, None)),
+            UdevEvent::Removed { device_id } => d.gpu_events.push((device_id, None)),
             _ => {}
         }
         d.hotplug_pending = true;
@@ -1533,6 +1533,182 @@ fn refresh_rate(
         denominator *= vscan as u64;
     }
     Some(((numerator + denominator / 2) / denominator).min(i32::MAX as u64) as i32)
+}
+
+/// UMI_RENDER_DEADLINE=0 composes right after each vblank, as before
+fn deadline_enabled() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| {
+        !matches!(
+            std::env::var("UMI_RENDER_DEADLINE").as_deref(),
+            Ok("0" | "off" | "false")
+        )
+    })
+}
+
+/// When the next frame of `h`, which just flipped, should be composed: ahead of the next
+/// vblank by twice the recent worst frame cost, at least 4 ms and a quarter of the refresh.
+/// Frames composed right after a vblank showed client commits that arrived a moment later
+/// only one refresh after. VRR has no fixed vblank.
+fn render_deadline(h: &Head, frame_cost: std::time::Duration) -> Option<std::time::Instant> {
+    if !deadline_enabled() || h.vrr_enabled {
+        return None;
+    }
+    deadline_wait(crate::render::refresh_period(h.refresh)?, frame_cost)
+        .map(|wait| std::time::Instant::now() + wait)
+}
+
+fn deadline_wait(
+    period: std::time::Duration,
+    frame_cost: std::time::Duration,
+) -> Option<std::time::Duration> {
+    use std::time::Duration;
+    let margin = (frame_cost * 2 + Duration::from_millis(1)).max(Duration::from_millis(4));
+    let wait = period.saturating_sub(margin).min(period / 2 + period / 4);
+    (wait > Duration::from_millis(1)).then_some(wait)
+}
+
+impl UmiCompositor {
+    pub fn on_drm_vblank(
+        &mut self,
+        device: u64,
+        crtc: crtc::Handle,
+        meta: Option<smithay::backend::drm::DrmEventMetadata>,
+    ) {
+        use smithay::reexports::wayland_protocols::wp::presentation_time::server::wp_presentation_feedback::Kind;
+        if let crate::backend::Backend::Drm(d) = &mut self.backend {
+            if let Some(h) = d
+                .heads
+                .iter_mut()
+                .find(|h| h.device == device && h.crtc == crtc && h.pending)
+            {
+                let success = match h.output.frame_submitted() {
+                    Ok(feedback) => {
+                        if let Some(mut feedback) = feedback.flatten() {
+                            // The kernel's flip timestamp; without one, now (still after the flip)
+                            let (time, seq, flags) = match meta {
+                                Some(smithay::backend::drm::DrmEventMetadata {
+                                    time: smithay::backend::drm::DrmEventTime::Monotonic(t),
+                                    sequence,
+                                }) => (
+                                    t.into(),
+                                    sequence as u64,
+                                    Kind::Vsync | Kind::HwClock | Kind::HwCompletion,
+                                ),
+                                _ => (
+                                    smithay::utils::Clock::<smithay::utils::Monotonic>::new().now(),
+                                    0,
+                                    Kind::Vsync | Kind::HwCompletion,
+                                ),
+                            };
+                            let refresh = match crate::render::refresh_period(h.refresh) {
+                                Some(p) if h.vrr_enabled => {
+                                    smithay::wayland::presentation::Refresh::variable(p)
+                                }
+                                Some(p) => smithay::wayland::presentation::Refresh::fixed(p),
+                                None => smithay::wayland::presentation::Refresh::Unknown,
+                            };
+                            feedback.presented(time, refresh, seq, flags);
+                        }
+                        h.render_at = render_deadline(h, self.frame_cost);
+                        true
+                    }
+                    Err(e) => {
+                        tracing::warn!("DRM {}: {e:?}", h.name);
+                        self.needs_redraw = true;
+                        false
+                    }
+                };
+                h.pending = false;
+                h.protected = success && h.queued_protected;
+            }
+            self.frame_pending = d.heads.iter().any(|h| h.pending);
+            if self.lock.active && !d.heads.is_empty() && d.heads.iter().all(|h| h.protected) {
+                self.lock.protected_frame = true;
+                self.lock_presented();
+            }
+        }
+    }
+    pub fn flush_hotplug(&mut self) {
+        let specs = if let crate::backend::Backend::Drm(d) = &mut self.backend {
+            if !d.active || !d.hotplug_pending {
+                return;
+            }
+            d.hotplug_pending = false;
+            d.apply_gpu_events();
+            if let Err(e) = d.rescan(self.display_preference.as_ref()) {
+                tracing::warn!("DRM hotplug: {e}");
+                return;
+            }
+            self.frame_pending = d.heads.iter().any(|h| h.pending);
+            d.specs()
+        } else {
+            return;
+        };
+        self.sync_monitors(specs);
+        self.apply_night_shift();
+    }
+
+    pub fn on_session_pause(&mut self) {
+        tracing::info!("Сессия приостановлена (переключение VT)");
+        self.release_all_input();
+        self.lock_sleep_barrier();
+        if let crate::backend::Backend::Drm(d) = &mut self.backend {
+            d.libinput.suspend();
+            if let Err(e) = d.clear_all() {
+                tracing::warn!("Не удалось погасить вывод перед сменой VT: {e}");
+            }
+            d.manager.pause();
+            for g in &mut d.extra {
+                g.manager.pause();
+            }
+            d.active = false;
+        }
+    }
+
+    pub fn on_session_activate(&mut self) {
+        tracing::info!("Сессия активна");
+        self.power.sleeping = false;
+        self.lock_session();
+        self.wake_screen();
+        if let crate::backend::Backend::Drm(d) = &mut self.backend {
+            if d.libinput.resume().is_err() {
+                tracing::warn!("libinput: не удалось возобновить");
+            }
+            // Disable old scanout before any new frame: never restore an unlocked framebuffer.
+            if let Err(err) = d.manager.activate(true) {
+                tracing::warn!("DRM: не удалось активировать: {err}");
+                return;
+            }
+            for g in &mut d.extra {
+                if let Err(err) = g.manager.activate(true) {
+                    tracing::warn!("DRM {}: не удалось активировать: {err}", g.path.display());
+                }
+            }
+            for h in &mut d.heads {
+                h.output.reset_buffers();
+                h.reset_bridge();
+                h.pending = false;
+                h.protected = false;
+            }
+            d.hotplug_pending = true;
+            d.active = true;
+        }
+        // Another DRM master may have reset the gamma table while we were away
+        self.apply_night_shift();
+        self.frame_pending = false;
+        self.needs_redraw = true;
+        self.activity();
+        self.rearm_idle();
+    }
+
+    pub fn switch_vt(&mut self, vt: i32) {
+        if let crate::backend::Backend::Drm(d) = &mut self.backend {
+            if let Err(err) = d.session.change_vt(vt) {
+                tracing::warn!("Не удалось переключиться на VT {vt}: {err}");
+            }
+        }
+    }
 }
 #[cfg(test)]
 mod tests {
@@ -1915,181 +2091,5 @@ mod tests {
                 && untouched_bot[2].abs_diff(128) <= 6,
             "bottom region corrupted outside patch: {untouched_bot:?}"
         );
-    }
-}
-
-/// UMI_RENDER_DEADLINE=0 composes right after each vblank, as before
-fn deadline_enabled() -> bool {
-    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| {
-        !matches!(
-            std::env::var("UMI_RENDER_DEADLINE").as_deref(),
-            Ok("0" | "off" | "false")
-        )
-    })
-}
-
-/// When the next frame of `h`, which just flipped, should be composed: ahead of the next
-/// vblank by twice the recent worst frame cost, at least 4 ms and a quarter of the refresh.
-/// Frames composed right after a vblank showed client commits that arrived a moment later
-/// only one refresh after. VRR has no fixed vblank.
-fn render_deadline(h: &Head, frame_cost: std::time::Duration) -> Option<std::time::Instant> {
-    if !deadline_enabled() || h.vrr_enabled {
-        return None;
-    }
-    deadline_wait(crate::render::refresh_period(h.refresh)?, frame_cost)
-        .map(|wait| std::time::Instant::now() + wait)
-}
-
-fn deadline_wait(
-    period: std::time::Duration,
-    frame_cost: std::time::Duration,
-) -> Option<std::time::Duration> {
-    use std::time::Duration;
-    let margin = (frame_cost * 2 + Duration::from_millis(1)).max(Duration::from_millis(4));
-    let wait = period.saturating_sub(margin).min(period / 2 + period / 4);
-    (wait > Duration::from_millis(1)).then_some(wait)
-}
-
-impl UmiCompositor {
-    pub fn on_drm_vblank(
-        &mut self,
-        device: u64,
-        crtc: crtc::Handle,
-        meta: Option<smithay::backend::drm::DrmEventMetadata>,
-    ) {
-        use smithay::reexports::wayland_protocols::wp::presentation_time::server::wp_presentation_feedback::Kind;
-        if let crate::backend::Backend::Drm(d) = &mut self.backend {
-            if let Some(h) = d
-                .heads
-                .iter_mut()
-                .find(|h| h.device == device && h.crtc == crtc && h.pending)
-            {
-                let success = match h.output.frame_submitted() {
-                    Ok(feedback) => {
-                        if let Some(mut feedback) = feedback.flatten() {
-                            // The kernel's flip timestamp; without one, now (still after the flip)
-                            let (time, seq, flags) = match meta {
-                                Some(smithay::backend::drm::DrmEventMetadata {
-                                    time: smithay::backend::drm::DrmEventTime::Monotonic(t),
-                                    sequence,
-                                }) => (
-                                    t.into(),
-                                    sequence as u64,
-                                    Kind::Vsync | Kind::HwClock | Kind::HwCompletion,
-                                ),
-                                _ => (
-                                    smithay::utils::Clock::<smithay::utils::Monotonic>::new().now(),
-                                    0,
-                                    Kind::Vsync | Kind::HwCompletion,
-                                ),
-                            };
-                            let refresh = match crate::render::refresh_period(h.refresh) {
-                                Some(p) if h.vrr_enabled => {
-                                    smithay::wayland::presentation::Refresh::variable(p)
-                                }
-                                Some(p) => smithay::wayland::presentation::Refresh::fixed(p),
-                                None => smithay::wayland::presentation::Refresh::Unknown,
-                            };
-                            feedback.presented(time, refresh, seq, flags);
-                        }
-                        h.render_at = render_deadline(h, self.frame_cost);
-                        true
-                    }
-                    Err(e) => {
-                        tracing::warn!("DRM {}: {e:?}", h.name);
-                        self.needs_redraw = true;
-                        false
-                    }
-                };
-                h.pending = false;
-                h.protected = success && h.queued_protected;
-            }
-            self.frame_pending = d.heads.iter().any(|h| h.pending);
-            if self.lock.active && !d.heads.is_empty() && d.heads.iter().all(|h| h.protected) {
-                self.lock.protected_frame = true;
-                self.lock_presented();
-            }
-        }
-    }
-    pub fn flush_hotplug(&mut self) {
-        let specs = if let crate::backend::Backend::Drm(d) = &mut self.backend {
-            if !d.active || !d.hotplug_pending {
-                return;
-            }
-            d.hotplug_pending = false;
-            d.apply_gpu_events();
-            if let Err(e) = d.rescan(self.display_preference.as_ref()) {
-                tracing::warn!("DRM hotplug: {e}");
-                return;
-            }
-            self.frame_pending = d.heads.iter().any(|h| h.pending);
-            d.specs()
-        } else {
-            return;
-        };
-        self.sync_monitors(specs);
-        self.apply_night_shift();
-    }
-
-    pub fn on_session_pause(&mut self) {
-        tracing::info!("Сессия приостановлена (переключение VT)");
-        self.release_all_input();
-        self.lock_sleep_barrier();
-        if let crate::backend::Backend::Drm(d) = &mut self.backend {
-            d.libinput.suspend();
-            if let Err(e) = d.clear_all() {
-                tracing::warn!("Не удалось погасить вывод перед сменой VT: {e}");
-            }
-            d.manager.pause();
-            for g in &mut d.extra {
-                g.manager.pause();
-            }
-            d.active = false;
-        }
-    }
-
-    pub fn on_session_activate(&mut self) {
-        tracing::info!("Сессия активна");
-        self.power.sleeping = false;
-        self.lock_session();
-        self.wake_screen();
-        if let crate::backend::Backend::Drm(d) = &mut self.backend {
-            if d.libinput.resume().is_err() {
-                tracing::warn!("libinput: не удалось возобновить");
-            }
-            // Disable old scanout before any new frame: never restore an unlocked framebuffer.
-            if let Err(err) = d.manager.activate(true) {
-                tracing::warn!("DRM: не удалось активировать: {err}");
-                return;
-            }
-            for g in &mut d.extra {
-                if let Err(err) = g.manager.activate(true) {
-                    tracing::warn!("DRM {}: не удалось активировать: {err}", g.path.display());
-                }
-            }
-            for h in &mut d.heads {
-                h.output.reset_buffers();
-                h.reset_bridge();
-                h.pending = false;
-                h.protected = false;
-            }
-            d.hotplug_pending = true;
-            d.active = true;
-        }
-        // Another DRM master may have reset the gamma table while we were away
-        self.apply_night_shift();
-        self.frame_pending = false;
-        self.needs_redraw = true;
-        self.activity();
-        self.rearm_idle();
-    }
-
-    pub fn switch_vt(&mut self, vt: i32) {
-        if let crate::backend::Backend::Drm(d) = &mut self.backend {
-            if let Err(err) = d.session.change_vt(vt) {
-                tracing::warn!("Не удалось переключиться на VT {vt}: {err}");
-            }
-        }
     }
 }

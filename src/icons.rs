@@ -205,14 +205,14 @@ impl IconCache {
     }
     pub fn get(&mut self, key: &IconKey) -> Option<&Pixmap> {
         let key = key.clone();
-        if !self.raster.contains_key(&key) && !self.pending.contains(&key) {
-            if self
+        if !self.raster.contains_key(&key)
+            && !self.pending.contains(&key)
+            && self
                 .worker
                 .as_ref()
                 .is_some_and(|w| w.submit(crate::raster::Job::Icon(key.clone())))
-            {
-                self.pending.insert(key.clone());
-            }
+        {
+            self.pending.insert(key.clone());
         }
         if self.raster.contains_key(&key) {
             self.recent.retain(|old| old != &key);

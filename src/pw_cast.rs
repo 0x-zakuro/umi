@@ -410,7 +410,7 @@ fn buffers_param(width: u32, height: u32) -> spa::pod::Object {
     use spa::sys;
     use spa::utils::{Choice, ChoiceEnum, ChoiceFlags};
     let stride = (width * 4) as i32;
-    let mem_types = ((1 << sys::SPA_DATA_MemFd) | (1 << sys::SPA_DATA_MemPtr)) as i32;
+    let mem_types = (1 << sys::SPA_DATA_MemFd) | (1 << sys::SPA_DATA_MemPtr);
     spa::pod::Object {
         type_: spa::utils::SpaTypes::ObjectParamBuffers.as_raw(),
         id: spa::param::ParamType::Buffers.as_raw(),
@@ -679,7 +679,7 @@ impl UmiCompositor {
             self.cast_stop(id);
         }
         for cast in &mut self.casts.casts {
-            if changed.is_none_or(|names| names.iter().any(|n| *n == cast.monitor)) {
+            if changed.is_none_or(|names| names.contains(&cast.monitor)) {
                 cast.dirty = true;
             }
         }
@@ -834,9 +834,9 @@ mod tests {
                 _,
                 spa::utils::ChoiceEnum::Flags { default, .. },
             ))) => {
-                let obs_mask = ((1 << spa::sys::SPA_DATA_MemFd)
+                let obs_mask = (1 << spa::sys::SPA_DATA_MemFd)
                     | (1 << spa::sys::SPA_DATA_MemPtr)
-                    | (1 << spa::sys::SPA_DATA_DmaBuf)) as i32;
+                    | (1 << spa::sys::SPA_DATA_DmaBuf);
                 assert_ne!(*default & obs_mask, 0);
             }
             other => panic!("dataType must be ChoiceEnum::Flags, got {other:?}"),

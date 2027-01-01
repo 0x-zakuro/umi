@@ -134,7 +134,7 @@ impl UmiCompositor {
     pub fn sync_idle_inhibit(&mut self) {
         self.power
             .inhibitors
-            .retain(|s| smithay::reexports::wayland_server::Resource::is_alive(s));
+            .retain(smithay::reexports::wayland_server::Resource::is_alive);
         // Caffeine holds even on the lock screen: "never" means never
         let inhibited = self.shell.caffeine
             || !self.lock.active

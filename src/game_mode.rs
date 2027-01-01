@@ -1295,14 +1295,12 @@ fn apply_snapshot(state: &mut WorkerState, snapshot: &Snapshot) {
                     state.auto_muted_keys.remove(&si.restore_key);
                     state.persist_muted_keys();
                 }
-            } else if is_bg_game && !si.corked {
-                if !si.muted {
-                    set_sink_input_mute(si.index, true);
-                    state.auto_muted_indices.insert(si.index);
-                    if !si.restore_key.is_empty() {
-                        state.auto_muted_keys.insert(si.restore_key.clone());
-                        state.persist_muted_keys();
-                    }
+            } else if is_bg_game && !si.corked && !si.muted {
+                set_sink_input_mute(si.index, true);
+                state.auto_muted_indices.insert(si.index);
+                if !si.restore_key.is_empty() {
+                    state.auto_muted_keys.insert(si.restore_key.clone());
+                    state.persist_muted_keys();
                 }
             }
         }

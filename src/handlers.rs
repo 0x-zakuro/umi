@@ -1127,13 +1127,11 @@ impl CompositorHandler for UmiCompositor {
                     // The eventfd callback already applied the commit. Don't schedule
                     // another frame just because this fallback woke up.
                     let already = woken.swap(true, Ordering::SeqCst);
-                    if !already {
-                        if client_timer.get_data::<ClientState>().is_some() {
-                            let dh = state.display_handle.clone();
-                            state
-                                .client_compositor_state(&client_timer)
-                                .blocker_cleared(state, &dh);
-                        }
+                    if !already && client_timer.get_data::<ClientState>().is_some() {
+                        let dh = state.display_handle.clone();
+                        state
+                            .client_compositor_state(&client_timer)
+                            .blocker_cleared(state, &dh);
                     }
                     TimeoutAction::Drop
                 },

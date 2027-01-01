@@ -1235,7 +1235,7 @@ impl UmiCompositor {
             return;
         }
         match self.space_layouts.mode(space) {
-            SpaceMode::Free => return,
+            SpaceMode::Free => (),
             SpaceMode::Tile => {
                 let ps = &mut self.space_layouts.spaces[space as usize];
                 ps.zoomed = (on && ids.len() >= 2).then_some(id);
@@ -1284,7 +1284,7 @@ impl UmiCompositor {
             return;
         };
         match self.space_layouts.mode(space) {
-            SpaceMode::Free => return,
+            SpaceMode::Free => (),
             SpaceMode::Tile => {
                 if ids.len() < 2 {
                     return;

@@ -255,134 +255,6 @@ pub fn space_digit_index(keycode_raw: u32, raw_sym: u32, latin_sym: Option<u32>)
     None
 }
 
-#[cfg(test)]
-mod cycle_tests {
-    #[test]
-    fn space_digits_work_across_layouts_shift_symbols_and_keypad() {
-        use smithay::input::keyboard::keysyms as k;
-        // Physical top-row 1…9 (XKB = evdev + 8 = 10…18) even with Russian Shift symbols (! " № ; % : ? * ()
-        assert_eq!(
-            super::space_digit_index(10, k::KEY_exclam, Some(k::KEY_exclam)),
-            Some(0)
-        );
-        assert_eq!(super::space_digit_index(11, k::KEY_quotedbl, None), Some(1));
-        assert_eq!(super::space_digit_index(12, 0x06b0, None), Some(2)); // № in Russian layout
-        assert_eq!(
-            super::space_digit_index(14, k::KEY_percent, Some(k::KEY_percent)),
-            Some(4)
-        );
-        assert_eq!(
-            super::space_digit_index(18, k::KEY_parenleft, None),
-            Some(8)
-        );
-        // Key 0 (evdev 11 -> XKB 19) is reserved for Cmd+0 layout equalize
-        assert_eq!(super::space_digit_index(19, k::KEY_0, Some(k::KEY_0)), None);
-        // Keypad 1…9 fallback
-        assert_eq!(super::space_digit_index(87, k::KEY_KP_1, None), Some(0));
-        assert_eq!(super::space_digit_index(81, k::KEY_KP_9, None), Some(8));
-    }
-    #[test]
-    fn resized_extent_follows_the_grabbed_edge_within_limits() {
-        assert_eq!(
-            super::resized_extent(400, 30, false, true, 280, i32::MAX),
-            430
-        );
-        assert_eq!(
-            super::resized_extent(400, 30, true, false, 280, i32::MAX),
-            370
-        );
-        assert_eq!(
-            super::resized_extent(400, 300, true, false, 280, i32::MAX),
-            280
-        );
-        assert_eq!(super::resized_extent(400, 300, false, true, 280, 600), 600);
-        assert_eq!(super::resized_extent(400, 30, false, false, 280, 600), 400);
-    }
-
-    use super::{GestureAction, GestureState};
-
-    #[test]
-    fn alt_grave_walks_every_window_of_the_app_both_ways() {
-        // Bottom → top; 'a' windows belong to the frontmost app, others stay in place
-        let mut s: Vec<&str> = vec!["a1", "x", "a2", "y", "a3"];
-        let a = |w: &&str| w.starts_with('a');
-        let tops: Vec<_> = (0..3)
-            .map(|_| {
-                assert!(super::cycle_stack(&mut s, a, false));
-                *s.iter().rev().find(|w| a(w)).unwrap()
-            })
-            .collect();
-        assert_eq!(tops, ["a1", "a2", "a3"], "forward visits all, then returns");
-        assert_eq!(
-            s.iter().filter(|w| !a(w)).copied().collect::<Vec<_>>(),
-            ["x", "y"]
-        );
-        assert!(super::cycle_stack(&mut s, a, true));
-        assert_eq!(
-            *s.iter().rev().find(|w| a(w)).unwrap(),
-            "a2",
-            "reverse goes back"
-        );
-        let mut one = vec!["x", "a1"];
-        assert!(
-            !super::cycle_stack(&mut one, a, false),
-            "a single window does nothing"
-        );
-    }
-
-    #[test]
-    fn trackpad_three_and_four_finger_gestures_switch_spaces_mission_and_launchpad() {
-        let mut g = GestureState::default();
-        // 2-finger swipe is scrolling, not a desktop gesture
-        g.swipe_begin(2);
-        assert_eq!(g.swipe_update(-80.0, 0.0, true), None);
-        g.swipe_end();
-
-        // 3-finger horizontal swipe with natural touchpad: left (-dx) -> next space (+1)
-        g.swipe_begin(3);
-        assert_eq!(g.swipe_update(-20.0, 2.0, true), None);
-        assert_eq!(
-            g.swipe_update(-32.0, 1.0, true),
-            Some(GestureAction::SpaceStep(1))
-        );
-        // Subsequent updates in the same swipe do not double-fire
-        assert_eq!(g.swipe_update(-40.0, 0.0, true), None);
-        g.swipe_end();
-
-        // Non-natural touchpad reverses horizontal direction
-        g.swipe_begin(4);
-        assert_eq!(
-            g.swipe_update(-55.0, 0.0, false),
-            Some(GestureAction::SpaceStep(-1))
-        );
-        g.swipe_end();
-
-        // 3-finger vertical swipe up (-dy) opens Mission Control; down (+dy) closes it
-        g.swipe_begin(3);
-        assert_eq!(
-            g.swipe_update(3.0, -52.0, true),
-            Some(GestureAction::OpenMission)
-        );
-        g.swipe_end();
-        g.swipe_begin(4);
-        assert_eq!(
-            g.swipe_update(-2.0, 54.0, true),
-            Some(GestureAction::CloseMission)
-        );
-        g.swipe_end();
-
-        // 4-finger pinch in/out controls Launchpad
-        g.pinch_begin(4);
-        assert_eq!(g.pinch_update(0.90), None);
-        assert_eq!(g.pinch_update(0.75), Some(GestureAction::OpenLaunchpad));
-        assert_eq!(g.pinch_update(0.60), None);
-        g.pinch_end();
-        g.pinch_begin(3);
-        assert_eq!(g.pinch_update(1.32), Some(GestureAction::CloseLaunchpad));
-        g.pinch_end();
-    }
-}
-
 /// New length of one window side dragged by `d` from the `start` or `end` edge
 fn resized_extent(len: i32, d: i32, start: bool, end: bool, min: i32, max: i32) -> i32 {
     let len = if end {
@@ -3399,5 +3271,133 @@ impl UmiCompositor {
         let pointer = self.pointer.clone();
         pointer.axis(self, frame);
         pointer.frame(self);
+    }
+}
+
+#[cfg(test)]
+mod cycle_tests {
+    #[test]
+    fn space_digits_work_across_layouts_shift_symbols_and_keypad() {
+        use smithay::input::keyboard::keysyms as k;
+        // Physical top-row 1…9 (XKB = evdev + 8 = 10…18) even with Russian Shift symbols (! " № ; % : ? * ()
+        assert_eq!(
+            super::space_digit_index(10, k::KEY_exclam, Some(k::KEY_exclam)),
+            Some(0)
+        );
+        assert_eq!(super::space_digit_index(11, k::KEY_quotedbl, None), Some(1));
+        assert_eq!(super::space_digit_index(12, 0x06b0, None), Some(2)); // № in Russian layout
+        assert_eq!(
+            super::space_digit_index(14, k::KEY_percent, Some(k::KEY_percent)),
+            Some(4)
+        );
+        assert_eq!(
+            super::space_digit_index(18, k::KEY_parenleft, None),
+            Some(8)
+        );
+        // Key 0 (evdev 11 -> XKB 19) is reserved for Cmd+0 layout equalize
+        assert_eq!(super::space_digit_index(19, k::KEY_0, Some(k::KEY_0)), None);
+        // Keypad 1…9 fallback
+        assert_eq!(super::space_digit_index(87, k::KEY_KP_1, None), Some(0));
+        assert_eq!(super::space_digit_index(81, k::KEY_KP_9, None), Some(8));
+    }
+    #[test]
+    fn resized_extent_follows_the_grabbed_edge_within_limits() {
+        assert_eq!(
+            super::resized_extent(400, 30, false, true, 280, i32::MAX),
+            430
+        );
+        assert_eq!(
+            super::resized_extent(400, 30, true, false, 280, i32::MAX),
+            370
+        );
+        assert_eq!(
+            super::resized_extent(400, 300, true, false, 280, i32::MAX),
+            280
+        );
+        assert_eq!(super::resized_extent(400, 300, false, true, 280, 600), 600);
+        assert_eq!(super::resized_extent(400, 30, false, false, 280, 600), 400);
+    }
+
+    use super::{GestureAction, GestureState};
+
+    #[test]
+    fn alt_grave_walks_every_window_of_the_app_both_ways() {
+        // Bottom → top; 'a' windows belong to the frontmost app, others stay in place
+        let mut s: Vec<&str> = vec!["a1", "x", "a2", "y", "a3"];
+        let a = |w: &&str| w.starts_with('a');
+        let tops: Vec<_> = (0..3)
+            .map(|_| {
+                assert!(super::cycle_stack(&mut s, a, false));
+                *s.iter().rev().find(|w| a(w)).unwrap()
+            })
+            .collect();
+        assert_eq!(tops, ["a1", "a2", "a3"], "forward visits all, then returns");
+        assert_eq!(
+            s.iter().filter(|w| !a(w)).copied().collect::<Vec<_>>(),
+            ["x", "y"]
+        );
+        assert!(super::cycle_stack(&mut s, a, true));
+        assert_eq!(
+            *s.iter().rev().find(|w| a(w)).unwrap(),
+            "a2",
+            "reverse goes back"
+        );
+        let mut one = vec!["x", "a1"];
+        assert!(
+            !super::cycle_stack(&mut one, a, false),
+            "a single window does nothing"
+        );
+    }
+
+    #[test]
+    fn trackpad_three_and_four_finger_gestures_switch_spaces_mission_and_launchpad() {
+        let mut g = GestureState::default();
+        // 2-finger swipe is scrolling, not a desktop gesture
+        g.swipe_begin(2);
+        assert_eq!(g.swipe_update(-80.0, 0.0, true), None);
+        g.swipe_end();
+
+        // 3-finger horizontal swipe with natural touchpad: left (-dx) -> next space (+1)
+        g.swipe_begin(3);
+        assert_eq!(g.swipe_update(-20.0, 2.0, true), None);
+        assert_eq!(
+            g.swipe_update(-32.0, 1.0, true),
+            Some(GestureAction::SpaceStep(1))
+        );
+        // Subsequent updates in the same swipe do not double-fire
+        assert_eq!(g.swipe_update(-40.0, 0.0, true), None);
+        g.swipe_end();
+
+        // Non-natural touchpad reverses horizontal direction
+        g.swipe_begin(4);
+        assert_eq!(
+            g.swipe_update(-55.0, 0.0, false),
+            Some(GestureAction::SpaceStep(-1))
+        );
+        g.swipe_end();
+
+        // 3-finger vertical swipe up (-dy) opens Mission Control; down (+dy) closes it
+        g.swipe_begin(3);
+        assert_eq!(
+            g.swipe_update(3.0, -52.0, true),
+            Some(GestureAction::OpenMission)
+        );
+        g.swipe_end();
+        g.swipe_begin(4);
+        assert_eq!(
+            g.swipe_update(-2.0, 54.0, true),
+            Some(GestureAction::CloseMission)
+        );
+        g.swipe_end();
+
+        // 4-finger pinch in/out controls Launchpad
+        g.pinch_begin(4);
+        assert_eq!(g.pinch_update(0.90), None);
+        assert_eq!(g.pinch_update(0.75), Some(GestureAction::OpenLaunchpad));
+        assert_eq!(g.pinch_update(0.60), None);
+        g.pinch_end();
+        g.pinch_begin(3);
+        assert_eq!(g.pinch_update(1.32), Some(GestureAction::CloseLaunchpad));
+        g.pinch_end();
     }
 }
