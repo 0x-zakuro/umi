@@ -76,7 +76,7 @@ cd umi
 ./packaging/install-fedora.sh
 
 # Arch Linux
-makepkg -si -f -p packaging/PKGBUILD
+(cd packaging && makepkg -si -f)
 ```
 
 Run `./packaging/install-fedora.sh --user` (or `./packaging/install-ubuntu.sh --user`) for a user-local install under `~/.local`.
