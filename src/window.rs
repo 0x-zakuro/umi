@@ -544,9 +544,7 @@ impl ManagedWindow {
 
     pub fn new_builtin(id: u64, kind: BuiltinWindowKind, x: i32, y: i32) -> Self {
         let (title, app_id, width, height) = match kind {
-            BuiltinWindowKind::AboutFeather => {
-                ("О системе Пёрышко (Feather DE)", "builtin.about", 560, 430)
-            }
+            BuiltinWindowKind::AboutFeather => ("About Umi", "builtin.about", 560, 430),
             BuiltinWindowKind::ActivityMonitor => {
                 ("Монитор системы — Пёрышко", "builtin.monitor", 620, 380)
             }

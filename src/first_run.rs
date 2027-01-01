@@ -954,7 +954,7 @@ mod tests {
             clipboard_history: true,
             scale: 1.0,
             xwayland_hidpi: true,
-            display_name: "Feather-Display-1",
+            display_name: "Umi-Display-1",
             monitors: Vec::new(),
             modes: &[mode],
             current: mode,

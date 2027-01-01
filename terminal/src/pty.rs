@@ -42,7 +42,7 @@ impl Pty {
         let overrides = [
             ("TERM", "xterm-256color"),
             ("COLORTERM", "truecolor"),
-            ("TERM_PROGRAM", "Feather Terminal"),
+            ("TERM_PROGRAM", "Umi Terminal"),
         ];
         let env: Vec<CString> = std::env::vars_os()
             .filter_map(|(k, v)| Some((k.into_string().ok()?, v.into_string().ok()?)))

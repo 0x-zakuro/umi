@@ -28,17 +28,17 @@ depends=(
     'xwayland-satellite'
 )
 optdepends=(
-    'noto-fonts-emoji: значки панели эмодзи и эмодзи в программах'
-    'labwc: запуск в режиме совместимости (nested/kiosk)'
-    'xdg-desktop-portal: системные диалоги выбора файлов и захвата экрана'
-    'pipewire: управление звуком в Центре управления'
-    'libpulse: pactl для управления звуком'
-    'pipewire-pulse: сервер совместимости PulseAudio'
-    'networkmanager: управление Wi-Fi в Центре управления и Настройках'
-    'bluez: управление Bluetooth в Центре управления и Настройках'
-    'greetd: экран входа Umi (--login)'
-    'poppler: pdftoppm для полного рендеринга PDF в Просмотре'
-    'unarchiver: ARJ, ACE, одиночный .gz, зашифрованный 7z в Файлах (RAR Файлы читают сами)'
+    'noto-fonts-emoji: emoji picker and emoji glyphs in apps'
+    'labwc: compatibility mode (nested/kiosk)'
+    'xdg-desktop-portal: system file picker and screen capture dialogs'
+    'pipewire: audio control in Control Center'
+    'libpulse: pactl audio utility'
+    'pipewire-pulse: PulseAudio compatibility server'
+    'networkmanager: Wi-Fi management in Control Center and Settings'
+    'bluez: Bluetooth management in Control Center and Settings'
+    'greetd: Umi login screen (--login)'
+    'poppler: pdftoppm for full PDF rendering in Preview'
+    'unarchiver: ARJ, ACE, single .gz, and encrypted 7z in Files'
 )
 makedepends=('cargo' 'pkgconf' 'clang')
 options=('!debug' '!lto')

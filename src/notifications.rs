@@ -224,7 +224,7 @@ impl Server {
     }
 
     fn get_server_information(&self) -> (&'static str, &'static str, &'static str, &'static str) {
-        ("Пёрышко", "Feather DE", env!("CARGO_PKG_VERSION"), "1.2")
+        ("Umi", "Umi", env!("CARGO_PKG_VERSION"), "1.2")
     }
 
     #[zbus(signal)]

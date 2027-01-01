@@ -18,7 +18,7 @@ _feather_hint() {
            LightDM, ly — переключатель сеанса на экране входа.
       3. Войдите как обычно. Вернуться: меню в левом верхнем углу → «Выйти из Umi…»
          и на экране входа выбрать прежний сеанс.
-    Без экрана входа: на свободной консоли (Ctrl+Alt+F3) войдите и наберите feather-session.
+    Без экрана входа: на свободной консоли (Ctrl+Alt+F3) войдите и наберите umi-session.
     Попробовать в окне, не выходя из сеанса: umi --windowed
     Аварийный выход: Ctrl+Alt+Backspace. Лог: ~/.local/state/umi/drm.log
     Обновления приходят с системой: sudo pacman -Syu
@@ -36,7 +36,7 @@ EOF
            LightDM, ly — the session switcher on the login screen.
       3. Log in as usual. To go back: the menu at the top left → “Log Out…”
          and pick your previous session on the login screen.
-    Without a login screen: on a free console (Ctrl+Alt+F3) log in and type feather-session.
+    Without a login screen: on a free console (Ctrl+Alt+F3) log in and type umi-session.
     Try it in a window without logging out: umi --windowed
     Emergency exit: Ctrl+Alt+Backspace. Log: ~/.local/state/umi/drm.log
     Updates arrive with the system: sudo pacman -Syu

@@ -404,7 +404,7 @@ pub fn sample_markdown_content() -> String {
     concat!(
         "# Пёрышко — Текстовый редактор (macOS Tahoe)\n",
         "\n",
-        "Быстрый и лёгкий нативный редактор текста и исходного кода для **Feather DE**.\n",
+        "Fast, lightweight native text and code editor for **Umi**.\n",
         "\n",
         "## Ключевые возможности\n",
         "- Поддержка вкладок документов (`Ctrl+N`, `Ctrl+W`, `Ctrl+Tab`)\n",

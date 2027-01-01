@@ -1262,10 +1262,7 @@ mod tests {
 
         let pdf_path = dir.join("guide.pdf");
         let pdf_bytes = sample_pdf_bytes(&[
-            (
-                "Feather DE Preview",
-                "Page 1: Fast native Wayland PDF viewer",
-            ),
+            ("Umi Preview", "Page 1: Fast native Wayland PDF viewer"),
             (
                 "Architecture & Budgets",
                 "Page 2: Zero idle CPU and <= 60 MB RAM",

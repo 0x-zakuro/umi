@@ -11,6 +11,10 @@ Built on **Smithay 0.7** with GPU-accelerated Liquid Glass, per-workspace layout
 [![Wayland](https://img.shields.io/badge/display-Wayland-blue.svg)](https://wayland.freedesktop.org/)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-green.svg)](LICENSE)
 
+<br />
+
+<img src="umi.png" alt="Umi Desktop" width="100%" />
+
 </div>
 
 ## Overview

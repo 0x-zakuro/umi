@@ -170,7 +170,7 @@ impl crate::UmiCompositor {
                     smithay::output::PhysicalProperties {
                         size: mm.into(),
                         subpixel: smithay::output::Subpixel::Unknown,
-                        make: "Feather DE".into(),
+                        make: "Umi".into(),
                         model: name.clone(),
                     },
                 );
@@ -568,7 +568,7 @@ pub fn install_checks(state: &mut crate::UmiCompositor) -> Result<(), Box<dyn st
     fn add(s: &mut crate::UmiCompositor) {
         let mode = s.monitors.first().unwrap().info.mode;
         s.sync_monitors(vec![
-            ("Feather-Display-1".into(), mode, (600, 340)),
+            ("Umi-Display-1".into(), mode, (600, 340)),
             ("Virtual-2".into(), mode, (520, 290)),
         ]);
     }

@@ -1652,7 +1652,7 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let pdf_path = dir.join("guide.pdf");
         let pdf_bytes = doc::sample_pdf_bytes(&[
-            ("Feather Preview", "Page 1: Images and PDF documents"),
+            ("Umi Preview", "Page 1: Images and PDF documents"),
             (
                 "macOS Tahoe Style",
                 "Page 2: Thumbnail sidebar, zoom, rotate, inspector",

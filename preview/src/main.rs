@@ -118,7 +118,7 @@ fn parse_initial_path() -> Option<PathBuf> {
                 let path = PathBuf::from(target);
                 let bytes = doc::sample_pdf_bytes(&[
                     (
-                        "Feather DE — Preview",
+                        "Umi — Preview",
                         "Page 1: Native macOS Tahoe style image & PDF viewer",
                     ),
                     (

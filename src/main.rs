@@ -3278,14 +3278,14 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
     let (output_name, physical_mm) = match &drm_info {
         Some((_, _, mm, name, _)) if mm.0 > 0 => (name.clone(), *mm),
         Some((_, _, _, name, _)) => (name.clone(), (600, 340)),
-        None => ("Feather-Display-1".to_string(), (600, 340)),
+        None => ("Umi-Display-1".to_string(), (600, 340)),
     };
     let output = Output::new(
         output_name,
         PhysicalProperties {
             size: physical_mm.into(),
             subpixel: Subpixel::HorizontalRgb,
-            make: "Feather DE".into(),
+            make: "Umi".into(),
             model: "Display".into(),
         },
     );
@@ -3306,7 +3306,7 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
     let socket_name = socket.socket_name().to_string_lossy().into_owned();
 
     println!(
-        "🪶 Пёрышко DE (Feather Wayland Compositor) запущен на WAYLAND_DISPLAY={} (HiDPI Scale: {:.2}x, Physical: {}x{})",
+        "Umi Wayland Compositor started on WAYLAND_DISPLAY={} (HiDPI Scale: {:.2}x, Physical: {}x{})",
         socket_name, init_scale, phys_w, phys_h
     );
 

@@ -229,7 +229,7 @@ impl BootSplash {
             );
             fonts.draw_text_centered(
                 &mut pm,
-                "Feather DE · Tahoe",
+                "Umi · Tahoe",
                 cx,
                 150.0,
                 12.5,
