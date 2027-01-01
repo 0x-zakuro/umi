@@ -61,7 +61,28 @@ Shared libraries: `crates/umi-ui/` (`tiny-skia` toolkit, fonts, i18n, theme sync
     └───────────────────────────────────────────────────────┘
 ```
 
-## Installing Dependencies
+## Quick Install
+
+The installer scripts automatically install required build/runtime dependencies, compile the release workspace, and set up the desktop session:
+
+```bash
+git clone https://github.com/0x-zakuro/umi.git
+cd umi
+
+# Debian / Ubuntu
+./packaging/install-ubuntu.sh
+
+# Fedora
+./packaging/install-fedora.sh
+
+# Arch Linux
+makepkg -si -f -p packaging/PKGBUILD
+```
+
+Run `./packaging/install-fedora.sh --user` (or `./packaging/install-ubuntu.sh --user`) for a user-local install under `~/.local`.
+
+<details>
+<summary><b>Manual dependency installation</b></summary>
 
 ### Debian / Ubuntu
 
@@ -93,17 +114,15 @@ sudo dnf install -y \
   systemd-devel libinput-devel libseat-devel mesa-libgbm-devel \
   libdrm-devel mesa-libEGL-devel mesa-libGLES-devel \
   pipewire-devel dbus-devel pam-devel libX11-devel libxcb-devel \
-  bsdtar unar
+  libarchive unar
 ```
 
-## Building & Running
+</details>
+
+## Running Nested
 
 ```bash
-git clone https://github.com/0x-zakuro/umi.git
-cd umi
 cargo build --release --workspace
-
-# Run nested in an existing desktop session
 target/release/umi --windowed
 ```
 
