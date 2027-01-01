@@ -97,13 +97,13 @@ pub fn fill_px_rect(
     let stride = pw as usize * 4;
     let px = u32::from_ne_bytes(rgba).to_ne_bytes();
     if x0 == 0 && x1 == pw as usize {
-        for p in dst[y0 * stride..y1 * stride].chunks_exact_mut(4) {
+        for p in dst[y0 * stride..y1 * stride].as_chunks_mut::<4>().0 {
             p.copy_from_slice(&px);
         }
     } else {
         for y in y0..y1 {
             let row = &mut dst[y * stride + x0 * 4..y * stride + x1 * 4];
-            for p in row.chunks_exact_mut(4) {
+            for p in row.as_chunks_mut::<4>().0 {
                 p.copy_from_slice(&px);
             }
         }
@@ -145,7 +145,7 @@ fn blend_px_rect_over_opaque(
     let stride = pw as usize * 4;
     for y in y0..y1 {
         let row = &mut dst[y * stride + x0 * 4..y * stride + x1 * 4];
-        for p in row.chunks_exact_mut(4) {
+        for p in row.as_chunks_mut::<4>().0 {
             p[0] = (sr + ((p[0] as u32 * inv_a + 128) >> 8)) as u8;
             p[1] = (sg + ((p[1] as u32 * inv_a + 128) >> 8)) as u8;
             p[2] = (sb + ((p[2] as u32 * inv_a + 128) >> 8)) as u8;
@@ -241,7 +241,7 @@ fn blend_shadow_ring(
 fn sample_hrow_flat(src_row: &[u8], taps: &[BilinearTap], out: &mut [i16]) -> bool {
     let len = src_row.len();
     let mut all_opaque = true;
-    for (dst, tap) in out.chunks_exact_mut(4).zip(taps.iter()) {
+    for (dst, tap) in out.as_chunks_mut::<4>().0.iter_mut().zip(taps.iter()) {
         let i0 = tap.off0 as usize;
         let i1 = tap.off1 as usize;
         if i0 + 4 <= len && i1 + 4 <= len {
@@ -426,10 +426,15 @@ impl RenderScratch {
             for j in 0..vh {
                 let srow = &src[(sy0 + j) * src_stride + sx0 * 4..][..vw * 4];
                 let drow = &mut dst[(ry0 as usize + j) * dst_stride + rx0 as usize * 4..][..vw * 4];
-                if !has_alpha || srow.chunks_exact(4).all(|p| p[3] == 255) {
+                if !has_alpha || srow.as_chunks::<4>().0.iter().all(|p| p[3] == 255) {
                     drow.copy_from_slice(srow);
                 } else if opaque_white_backdrop {
-                    for (dp, sp) in drow.chunks_exact_mut(4).zip(srow.chunks_exact(4)) {
+                    for (dp, sp) in drow
+                        .as_chunks_mut::<4>()
+                        .0
+                        .iter_mut()
+                        .zip(srow.chunks_exact(4))
+                    {
                         dp.copy_from_slice(&composite_over_bg(
                             sp[0],
                             sp[1],
@@ -441,7 +446,9 @@ impl RenderScratch {
                 } else {
                     let row_p = ((ry0 + j as i32 - img_y).div_euclid(cell_px) & 1) as u8;
                     for ((dp, sp), &cx_p) in drow
-                        .chunks_exact_mut(4)
+                        .as_chunks_mut::<4>()
+                        .0
+                        .iter_mut()
                         .zip(srow.chunks_exact(4))
                         .zip(self.checker_x.iter())
                     {
@@ -487,7 +494,12 @@ impl RenderScratch {
                 let drow = &mut dst[dst_off..dst_off + vw * 4];
                 if !has_alpha {
                     prev_row_opaque = true;
-                    for (dp, &si) in drow.chunks_exact_mut(4).zip(self.x_nearest.iter()) {
+                    for (dp, &si) in drow
+                        .as_chunks_mut::<4>()
+                        .0
+                        .iter_mut()
+                        .zip(self.x_nearest.iter())
+                    {
                         let si = si as usize;
                         if si + 4 <= srow.len() {
                             dp.copy_from_slice(&srow[si..si + 4]);
@@ -495,7 +507,12 @@ impl RenderScratch {
                     }
                 } else if opaque_white_backdrop {
                     prev_row_opaque = true;
-                    for (dp, &si) in drow.chunks_exact_mut(4).zip(self.x_nearest.iter()) {
+                    for (dp, &si) in drow
+                        .as_chunks_mut::<4>()
+                        .0
+                        .iter_mut()
+                        .zip(self.x_nearest.iter())
+                    {
                         let si = si as usize;
                         dp.copy_from_slice(&composite_over_bg(
                             srow[si],
@@ -508,7 +525,9 @@ impl RenderScratch {
                 } else {
                     let mut all_op = true;
                     for ((dp, &si), &cx_p) in drow
-                        .chunks_exact_mut(4)
+                        .as_chunks_mut::<4>()
+                        .0
+                        .iter_mut()
                         .zip(self.x_nearest.iter())
                         .zip(self.checker_x.iter())
                     {
@@ -614,7 +633,12 @@ impl RenderScratch {
                     if !has_alpha || op0 {
                         shift_vrow_opaque(drow, &self.hrow0);
                     } else if opaque_white_backdrop {
-                        for (dp, r0) in drow.chunks_exact_mut(4).zip(self.hrow0.chunks_exact(4)) {
+                        for (dp, r0) in drow
+                            .as_chunks_mut::<4>()
+                            .0
+                            .iter_mut()
+                            .zip(self.hrow0.chunks_exact(4))
+                        {
                             dp.copy_from_slice(&composite_over_bg(
                                 ((r0[0] + 64) >> 7) as u8,
                                 ((r0[1] + 64) >> 7) as u8,
@@ -626,7 +650,9 @@ impl RenderScratch {
                     } else {
                         let row_p = ((ry0 + j as i32 - img_y).div_euclid(cell_px) & 1) as u8;
                         for ((dp, r0), &cx_p) in drow
-                            .chunks_exact_mut(4)
+                            .as_chunks_mut::<4>()
+                            .0
+                            .iter_mut()
                             .zip(self.hrow0.chunks_exact(4))
                             .zip(self.checker_x.iter())
                         {
@@ -645,10 +671,13 @@ impl RenderScratch {
                     if !has_alpha || (op0 && op1) {
                         blend_vrow_opaque(drow, &self.hrow0, &self.hrow1, iw_y, wy);
                     } else if opaque_white_backdrop {
-                        for (dp, (r0, r1)) in drow
-                            .chunks_exact_mut(4)
-                            .zip(self.hrow0.chunks_exact(4).zip(self.hrow1.chunks_exact(4)))
-                        {
+                        for (dp, (r0, r1)) in drow.as_chunks_mut::<4>().0.iter_mut().zip(
+                            self.hrow0
+                                .as_chunks::<4>()
+                                .0
+                                .iter()
+                                .zip(self.hrow1.chunks_exact(4)),
+                        ) {
                             dp.copy_from_slice(&composite_over_bg(
                                 ((r0[0] as i32 * iw_y + r1[0] as i32 * wy + 8192) >> 14) as u8,
                                 ((r0[1] as i32 * iw_y + r1[1] as i32 * wy + 8192) >> 14) as u8,
@@ -660,8 +689,16 @@ impl RenderScratch {
                     } else {
                         let row_p = ((ry0 + j as i32 - img_y).div_euclid(cell_px) & 1) as u8;
                         for ((dp, (r0, r1)), &cx_p) in drow
-                            .chunks_exact_mut(4)
-                            .zip(self.hrow0.chunks_exact(4).zip(self.hrow1.chunks_exact(4)))
+                            .as_chunks_mut::<4>()
+                            .0
+                            .iter_mut()
+                            .zip(
+                                self.hrow0
+                                    .as_chunks::<4>()
+                                    .0
+                                    .iter()
+                                    .zip(self.hrow1.chunks_exact(4)),
+                            )
                             .zip(self.checker_x.iter())
                         {
                             let bg = checker_bg_from_parity(cx_p ^ row_p);

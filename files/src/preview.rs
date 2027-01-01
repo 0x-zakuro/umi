@@ -64,7 +64,7 @@ fn load_inner(path: &Path) -> Result<Content, Box<dyn std::error::Error>> {
         let picture = picture.thumbnail(1200, 800).into_rgba8();
         let (pw, ph) = picture.dimensions();
         let mut pixels = picture.into_raw();
-        for p in pixels.chunks_exact_mut(4) {
+        for p in pixels.as_chunks_mut::<4>().0 {
             let a = p[3] as u16;
             for c in &mut p[..3] {
                 *c = ((*c as u16 * a + 127) / 255) as u8;

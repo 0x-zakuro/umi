@@ -238,8 +238,8 @@ pub struct Watcher {
     _stop: UnixStream,
 }
 
-pub fn watch(mut notify: impl FnMut(Appearance) -> bool + Send + 'static) -> io::Result<Watcher> {
-    watch_path(settings_path(), move |a| notify(a))
+pub fn watch(notify: impl FnMut(Appearance) -> bool + Send + 'static) -> io::Result<Watcher> {
+    watch_path(settings_path(), notify)
 }
 
 fn watch_path(

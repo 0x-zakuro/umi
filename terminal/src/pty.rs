@@ -56,7 +56,7 @@ impl Pty {
         env_ptrs.push(std::ptr::null());
 
         let mut master: RawFd = -1;
-        let mut size = libc::winsize {
+        let size = libc::winsize {
             ws_row: rows,
             ws_col: cols,
             ws_xpixel: 0,
@@ -64,14 +64,8 @@ impl Pty {
         };
         // SAFETY: forkpty creates the pty pair and forks; the child touches only memory
         // prepared above and async-signal-safe calls before exec.
-        let pid = unsafe {
-            libc::forkpty(
-                &mut master,
-                std::ptr::null_mut(),
-                std::ptr::null(),
-                &mut size,
-            )
-        };
+        let pid =
+            unsafe { libc::forkpty(&mut master, std::ptr::null_mut(), std::ptr::null(), &size) };
         if pid < 0 {
             return Err(io::Error::last_os_error());
         }

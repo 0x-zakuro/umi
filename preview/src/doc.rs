@@ -250,7 +250,7 @@ fn decode_raster_image(
     let (pw, ph) = rgba.dimensions();
     let mut pixels = rgba.into_raw();
     let mut has_alpha = false;
-    for p in pixels.chunks_exact_mut(4) {
+    for p in pixels.as_chunks_mut::<4>().0 {
         let a = p[3] as u16;
         if a < 255 {
             has_alpha = true;
@@ -774,7 +774,7 @@ fn parse_pdf_literal_string(input: &[u8], mut i: usize) -> (String, usize) {
                     b')' => bytes.push(b')'),
                     b'\\' => bytes.push(b'\\'),
                     c if (b'0'..=b'7').contains(&c) => {
-                        let mut oct = (c - b'0') as u8;
+                        let mut oct = c - b'0';
                         for _ in 0..2 {
                             if i + 1 < input.len() && (b'0'..=b'7').contains(&input[i + 1]) {
                                 i += 1;
@@ -825,7 +825,9 @@ fn parse_pdf_hex_string(input: &[u8], mut i: usize) -> (String, usize) {
         hex.push(b'0');
     }
     let bytes: Vec<u8> = hex
-        .chunks_exact(2)
+        .as_chunks::<2>()
+        .0
+        .iter()
         .filter_map(|pair| u8::from_str_radix(std::str::from_utf8(pair).ok()?, 16).ok())
         .collect();
     (decode_pdf_bytes(&bytes), i)
@@ -834,7 +836,9 @@ fn parse_pdf_hex_string(input: &[u8], mut i: usize) -> (String, usize) {
 fn decode_pdf_bytes(bytes: &[u8]) -> String {
     if bytes.starts_with(&[0xFE, 0xFF]) && bytes.len() >= 4 {
         let u16s: Vec<u16> = bytes[2..]
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|c| u16::from_be_bytes([c[0], c[1]]))
             .collect();
         if let Ok(s) = String::from_utf16(&u16s) {
@@ -1275,7 +1279,9 @@ mod tests {
         assert!(native_pages[0]
             .pixmap
             .data()
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .any(|p| p[0] < 200 && p[2] > 180));
 
         let pdf_doc = load(&pdf_path).unwrap();

@@ -66,3 +66,9 @@ impl Batch {
         }
     }
 }
+
+impl Default for Batch {
+    fn default() -> Self {
+        Self::new()
+    }
+}

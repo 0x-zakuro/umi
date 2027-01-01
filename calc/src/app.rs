@@ -981,8 +981,7 @@ impl App {
     pub fn paste_text(&mut self, text: &str) {
         let cleaned: String = text
             .trim()
-            .replace(' ', "")
-            .replace('\u{00A0}', "")
+            .replace([' ', '\u{00A0}'], "")
             .replace('−', "-")
             .replace(',', ".");
         if self.mode == CalcMode::Programmer {

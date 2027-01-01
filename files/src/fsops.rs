@@ -1093,8 +1093,7 @@ fn tar_error(out: &std::process::Output) -> String {
         return NO_UNAR_CRYPT.into();
     }
     text.lines()
-        .filter(|l| !l.trim().is_empty())
-        .last()
+        .rfind(|l| !l.trim().is_empty())
         .unwrap_or("bsdtar завершился с ошибкой")
         .trim_start_matches("bsdtar: ")
         .to_string()
@@ -1547,7 +1546,7 @@ mod tests {
         assert!(a.join("x копия.txt").exists() && a.join("sub копия/y").exists());
         assert_eq!(paste(&[a.join("x.txt")], &b, true), 0);
         assert!(b.join("x.txt").exists() && !a.join("x.txt").exists());
-        assert_eq!(paste(&[a.clone()], &a.join("sub"), false), 1);
+        assert_eq!(paste(std::slice::from_ref(&a), &a.join("sub"), false), 1);
         let listed: Vec<_> = list(&a).unwrap().into_iter().map(|e| e.name).collect();
         assert_eq!(listed, ["sub", "sub копия", "x копия.txt"]);
         std::fs::remove_dir_all(&root).unwrap();

@@ -905,12 +905,10 @@ impl App {
                 self.info_open = !self.info_open;
                 self.dirty = true;
             }
-            Some('s') => {
-                if self.doc.is_some() {
-                    self.sidebar_open = !self.sidebar_open;
-                    self.clamp_pan();
-                    self.dirty = true;
-                }
+            Some('s') if self.doc.is_some() => {
+                self.sidebar_open = !self.sidebar_open;
+                self.clamp_pan();
+                self.dirty = true;
             }
             _ => {}
         }
@@ -1720,7 +1718,7 @@ mod tests {
 
             for has_alpha in [false, true] {
                 let mut pix = tiny_skia::Pixmap::new(2560, 1440).unwrap();
-                for (i, p) in pix.data_mut().chunks_exact_mut(4).enumerate() {
+                for (i, p) in pix.data_mut().as_chunks_mut::<4>().0.iter_mut().enumerate() {
                     p[0] = (i & 255) as u8;
                     p[1] = ((i >> 4) & 255) as u8;
                     p[2] = 180;

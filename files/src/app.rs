@@ -4840,7 +4840,7 @@ mod tests {
             std::fs::write(sys.join("applications").join(id), format!("[Desktop Entry]\nType=Application\nName={name}\nExec=true %U\nMimeType=image/png;\n")).unwrap();
         }
         let mut app = app_in(&root);
-        app.open_with_db = Some(crate::openwith::Db::load(&[sys.clone()], &[]));
+        app.open_with_db = Some(crate::openwith::Db::load(std::slice::from_ref(&sys), &[]));
         let at = |app: &App, name: &str| {
             (0..app.visible.len())
                 .find(|&i| app.entry(i).name == name)

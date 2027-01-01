@@ -363,7 +363,7 @@ impl Store {
             self.app.paint(&mut pm);
         }
         if !self.rgba {
-            for px in canvas.chunks_exact_mut(4) {
+            for px in canvas.as_chunks_mut::<4>().0 {
                 px.swap(0, 2);
             }
         }

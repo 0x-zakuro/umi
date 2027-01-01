@@ -17,7 +17,9 @@ fn reap_finished() {
     // SAFETY: waitpid with a null status only touches finished children
     while REAPING_HELD.load(Ordering::SeqCst) == 0
         && unsafe { libc::waitpid(-1, std::ptr::null_mut(), libc::WNOHANG) } > 0
-    {}
+    {
+        std::hint::spin_loop()
+    }
 }
 
 /// Reaps finished children in the background, without passing anything on to them. It takes

@@ -118,7 +118,10 @@ pub fn fill(pm: &mut PixmapMut, x: i32, y: i32, w: i32, h: i32, rgb: Rgb) {
     let data = pm.data_mut();
     for row in y0..y1 {
         let start = ((row * pw + x0) * 4) as usize;
-        for px in data[start..start + ((x1 - x0) * 4) as usize].chunks_exact_mut(4) {
+        for px in data[start..start + ((x1 - x0) * 4) as usize]
+            .as_chunks_mut::<4>()
+            .0
+        {
             px.copy_from_slice(&pixel);
         }
     }

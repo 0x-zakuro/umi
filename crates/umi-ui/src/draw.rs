@@ -163,7 +163,7 @@ pub fn copy_shm_pixels(slot: &mut [u8], pixels: &[u8], rgba: bool) {
     let dst = &mut slot[..pixels.len()];
     dst.copy_from_slice(pixels);
     if !rgba {
-        for p in dst.chunks_exact_mut(4) {
+        for p in dst.as_chunks_mut::<4>().0 {
             p.swap(0, 2);
         }
     }
@@ -204,7 +204,7 @@ pub fn copy_shm_rects(
             let range = (y0 * stride)..(y1 * stride);
             slot[range.clone()].copy_from_slice(&pixels[range.clone()]);
             if !rgba {
-                for p in slot[range].chunks_exact_mut(4) {
+                for p in slot[range].as_chunks_mut::<4>().0 {
                     p.swap(0, 2);
                 }
             }
@@ -214,7 +214,7 @@ pub fn copy_shm_rects(
                 let range = (off + x0 * 4)..(off + x1 * 4);
                 slot[range.clone()].copy_from_slice(&pixels[range.clone()]);
                 if !rgba {
-                    for p in slot[range].chunks_exact_mut(4) {
+                    for p in slot[range].as_chunks_mut::<4>().0 {
                         p.swap(0, 2);
                     }
                 }
@@ -264,7 +264,7 @@ fn diff_fold(seed: u64, bytes: &[u8]) -> u64 {
     for lane in &lanes[1..] {
         h = (h.rotate_left(5) ^ lane).wrapping_mul(K);
     }
-    for px in wide.remainder().chunks_exact(4) {
+    for px in wide.remainder().as_chunks::<4>().0 {
         let word = u32::from_le_bytes([px[0], px[1], px[2], px[3]]) as u64;
         h = (h.rotate_left(5) ^ word).wrapping_mul(K);
     }

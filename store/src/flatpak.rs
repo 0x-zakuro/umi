@@ -829,10 +829,8 @@ impl BestText {
         if text.is_empty() {
             return;
         }
-        if lang.is_none() || lang == Some("C") {
-            if self.fallback.is_empty() {
-                self.fallback = text.clone();
-            }
+        if (lang.is_none() || lang == Some("C")) && self.fallback.is_empty() {
+            self.fallback = text.clone();
         }
         if let Some(r) = lang_rank(lang, keys) {
             if self.rank.is_none_or(|cur| r < cur) {
@@ -1010,12 +1008,12 @@ fn parse_component(xml: &str, icons: &Path, keys: &[&str]) -> Option<AppInfo> {
                 }
             }
             "project_license" => license = decode_entities(body.trim()),
-            "launchable" if attr_value(tag_clean, "type") == Some("desktop-id") => {
-                if desktop_id.is_none() {
-                    let d = decode_entities(body.trim());
-                    if !d.is_empty() {
-                        desktop_id = Some(d);
-                    }
+            "launchable"
+                if attr_value(tag_clean, "type") == Some("desktop-id") && desktop_id.is_none() =>
+            {
+                let d = decode_entities(body.trim());
+                if !d.is_empty() {
+                    desktop_id = Some(d);
                 }
             }
             _ => {}
@@ -1117,10 +1115,8 @@ fn parse_localized_description(blocks: &[(Option<String>, String)], keys: &[&str
     let mut best_block: Option<(usize, &str)> = None;
     let mut fallback_block: Option<&str> = None;
     for (lang, body) in blocks {
-        if lang.is_none() || lang.as_deref() == Some("C") {
-            if fallback_block.is_none() {
-                fallback_block = Some(body.as_str());
-            }
+        if (lang.is_none() || lang.as_deref() == Some("C")) && fallback_block.is_none() {
+            fallback_block = Some(body.as_str());
         }
         if let Some(r) = lang_rank(lang.as_deref(), keys) {
             if best_block.is_none_or(|(cur, _)| r < cur) {
