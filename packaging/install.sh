@@ -200,7 +200,7 @@ else
     install -Dm644 "$PORTAL_SOURCE/feather.portal" "$PORTAL_DEST/feather.portal"
     install -Dm644 "$PORTAL_SOURCE/feather-portals.conf" "$PORTAL_CONF_DEST/featherde-portals.conf"
     install -Dm644 "$ROOT_DIR/README.md" "$DOC_DEST/README.md"
-    install -Dm644 "$ROOT_DIR/CHANGELOG.md" "$DOC_DEST/CHANGELOG.md"
+    [[ -f "$ROOT_DIR/CHANGELOG.md" ]] && install -Dm644 "$ROOT_DIR/CHANGELOG.md" "$DOC_DEST/CHANGELOG.md"
     install -Dm644 "$ROOT_DIR/docs/SPEC.md" "$DOC_DEST/SPEC.md"
     install -Dm644 "$ROOT_DIR/docs/ROADMAP.md" "$DOC_DEST/ROADMAP.md"
     install -Dm644 "$ROOT_DIR/packaging/README-TEST.md" "$DOC_DEST/README-TEST.md"
