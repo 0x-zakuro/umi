@@ -1,0 +1,22 @@
+[package]
+name = "umi-api"
+version = "0.1.0"
+edition = "2021"
+description = "API рабочего стола Пёрышка (org.umi.Shell1): общие типы, клиент на zbus и утилита umictl"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/0x-zakuro/umi"
+
+[features]
+default = ["client"]
+# Blocking proxy and umictl; the compositor uses only the types and errors
+client = ["zbus/blocking-api", "dep:serde_json"]
+
+[dependencies]
+zbus = { version = "5.18", default-features = false, features = ["async-io"] }
+zvariant = "5"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", optional = true }
+
+[[bin]]
+name = "umictl"
+required-features = ["client"]

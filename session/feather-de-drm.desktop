@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Umi (direct DRM/KMS output)
+Comment=Umi directly on the graphics card (DRM/KMS), without an intermediate compositor
+Exec=umi-session
+Icon=umi
+Type=Application
+DesktopNames=Umi
+Keywords=wayland;compositor;umi;rust;drm;

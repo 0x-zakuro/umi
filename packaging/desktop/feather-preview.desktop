@@ -1,0 +1,17 @@
+[Desktop Entry]
+Name=Preview
+Name[ru]=Просмотр
+Name[es]=Vista Previa
+Name[de]=Vorschau
+Name[fr]=Aperçu
+Name[zh_CN]=预览
+Comment=Image and PDF viewer for Umi
+Comment[ru]=Просмотр изображений PNG, JPEG, WebP, SVG и документов PDF
+Exec=umi-preview %F
+Icon=document-viewer
+Terminal=false
+Type=Application
+Categories=Graphics;Viewer;Office;
+MimeType=application/pdf;image/png;image/jpeg;image/webp;image/svg+xml;image/bmp;image/gif;
+StartupWMClass=umi-preview
+Keywords=preview;pdf;image;viewer;просмотр;изображения;

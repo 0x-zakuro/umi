@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Umi (Wayland)
+Comment=A fast, lightweight Wayland desktop environment written in Rust
+Exec=/home/zumka/Documents/antigravity/silly-tesla/session/start-umi.sh
+Icon=umi
+Type=Application
+DesktopNames=Umi
+Keywords=wayland;compositor;umi;rust;

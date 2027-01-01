@@ -1,0 +1,4 @@
+# Программы по умолчанию в сеансе Пёрышка (XDG_CURRENT_DESKTOP=Umi)
+[Default Applications]
+application/vnd.debian.binary-package=umi-installer.desktop
+application/x-deb=umi-installer.desktop

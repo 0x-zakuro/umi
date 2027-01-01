@@ -1,0 +1,1163 @@
+# Umi interface translations: ru<TAB>en<TAB>es<TAB>de<TAB>fr<TAB>zh.
+# The Russian source string is the key. "{}" marks a value substituted at runtime; a target
+# may use "{0}", "{1}" to reorder values. Lines starting with # are comments.
+# ── System Settings: Network ──
+Адаптер Wi‑Fi или служба NetworkManager недоступны.	Wi‑Fi adapter or NetworkManager service is unavailable.	El adaptador Wi‑Fi o el servicio NetworkManager no está disponible.	WLAN-Adapter oder NetworkManager-Dienst nicht verfügbar.	L’adaptateur Wi‑Fi ou le service NetworkManager est indisponible.	Wi‑Fi 适配器或 NetworkManager 服务不可用。
+Аппаратно заблокирован	Hardware switch is off	Bloqueado por hardware	Per Hardware gesperrt	Bloqué par le matériel	已被硬件开关禁用
+Подключено к «{}»	Connected to “{}”	Conectado a «{}»	Verbunden mit „{}“	Connecté à « {} »	已连接到“{}”
+Включён · не подключено	On · Not connected	Activado · Sin conexión	Ein · Nicht verbunden	Activé · Non connecté	已开启 · 未连接
+Поиск сетей	Scan for Networks	Buscar redes	Nach Netzwerken suchen	Rechercher des réseaux	搜索网络
+Обновить список доступных точек доступа	Refresh the list of nearby access points	Actualizar la lista de puntos de acceso cercanos	Liste der verfügbaren Zugangspunkte aktualisieren	Actualiser la liste des points d’accès à proximité	刷新附近接入点列表
+Сохранена	Saved	Guardada	Gesichert	Enregistré	已存储
+Доступна	Available	Disponible	Verfügbar	Disponible	可用
+Доступные сети Wi‑Fi не найдены.	No Wi‑Fi networks found.	No se han encontrado redes Wi‑Fi.	Keine WLAN-Netzwerke gefunden.	Aucun réseau Wi‑Fi trouvé.	未找到 Wi‑Fi 网络。
+Сохранённые сети Wi‑Fi	Known Networks	Redes conocidas	Bekannte Netzwerke	Réseaux connus	已知网络
+Сохранённых профилей Wi‑Fi пока нет.	No known Wi‑Fi networks yet.	Todavía no hay redes Wi‑Fi conocidas.	Noch keine bekannten WLAN-Netzwerke.	Aucun réseau Wi‑Fi connu pour l’instant.	暂无已知的 Wi‑Fi 网络。
+В зоне действия	In range	Dentro del alcance	In Reichweite	À portée	在范围内
+Вне зоны действия	Out of range	Fuera de alcance	Außer Reichweite	Hors de portée	不在范围内
+Автоподключение	Auto-Join	Conexión automática	Automatisch verbinden	Connexion automatique	自动加入
+Вручную	Manual	Manual	Manuell	Manuel	手动
+Авто	Auto	Auto	Auto	Auto	自动
+«Авто» разрешает подключаться к сети автоматически. «Забыть» удаляет профиль и пароль из NetworkManager.	Auto-Join connects to the network automatically. Forget removes the profile and password from NetworkManager.	La conexión automática se une a la red sola. «Olvidar» elimina el perfil y la contraseña de NetworkManager.	„Automatisch verbinden“ tritt dem Netzwerk selbst bei. „Ignorieren“ entfernt Profil und Passwort aus NetworkManager.	La connexion automatique rejoint le réseau toute seule. « Oublier » supprime le profil et le mot de passe de NetworkManager.	“自动加入”会自动连接到该网络。“忽略”会从 NetworkManager 中删除配置和密码。
+Автоподключение к этой сети	Automatically join this network	Conectarse automáticamente a esta red	Automatisch mit diesem Netzwerk verbinden	Rejoindre automatiquement ce réseau	自动加入此网络
+Забыть удаляет профиль и пароль из NetworkManager.	Forget removes the profile and password from NetworkManager.	Olvidar elimina el perfil y la contraseña de NetworkManager.	Ignorieren entfernt Profil und Passwort aus NetworkManager.	Oublier supprime le profil et le mot de passe de NetworkManager.	“忽略”会从 NetworkManager 中删除配置和密码。
+Проводные сетевые адаптеры не найдены.	No Ethernet adapters found.	No se han encontrado adaptadores Ethernet.	Keine Ethernet-Adapter gefunden.	Aucun adaptateur Ethernet trouvé.	未找到以太网适配器。
+Кабель подключён	Cable connected	Cable conectado	Kabel angeschlossen	Câble branché	已连接网线
+Кабель не подключён	Cable unplugged	Cable desconectado	Kein Kabel angeschlossen	Câble débranché	未连接网线
+{} Мбит/с	{} Mbit/s	{} Mbit/s	{} Mbit/s	{} Mbit/s	{} Mbit/s
+Нет сигнала	No carrier	Sin señal	Kein Signal	Pas de signal	无信号
+Профили VPN и WireGuard не настроены.	No VPN or WireGuard profiles configured.	No hay perfiles VPN ni WireGuard configurados.	Keine VPN- oder WireGuard-Profile konfiguriert.	Aucun profil VPN ou WireGuard configuré.	未配置 VPN 或 WireGuard 配置文件。
+Обновить состояние сети	Refresh Network Status	Actualizar estado de la red	Netzwerkstatus aktualisieren	Actualiser l’état du réseau	刷新网络状态
+Расширенные настройки сети…	Advanced Network Settings…	Ajustes de red avanzados…	Erweiterte Netzwerkeinstellungen …	Réglages réseau avancés…	高级网络设置…
+Сертификаты 802.1X, маршруты и импорт профилей VPN	802.1X certificates, routes and VPN profile import	Certificados 802.1X, rutas e importación de perfiles VPN	802.1X-Zertifikate, Routen und Import von VPN-Profilen	Certificats 802.1X, routes et import de profils VPN	802.1X 证书、路由和 VPN 配置导入
+Пароль для «{}»	Password for “{}”	Contraseña de «{}»	Passwort für „{}“	Mot de passe pour « {} »	“{}”的密码
+Введите пароль сети Wi‑Fi	Enter the Wi‑Fi password	Introduce la contraseña de la red Wi‑Fi	WLAN-Passwort eingeben	Saisissez le mot de passe Wi‑Fi	输入 Wi‑Fi 密码
+Подробнее…	Details…	Detalles…	Details …	Détails…	详细信息…
+# ── Bluetooth ──
+Адаптер Bluetooth или служба BlueZ недоступны.	Bluetooth adapter or BlueZ service is unavailable.	El adaptador Bluetooth o el servicio BlueZ no está disponible.	Bluetooth-Adapter oder BlueZ-Dienst nicht verfügbar.	L’adaptateur Bluetooth ou le service BlueZ est indisponible.	蓝牙适配器或 BlueZ 服务不可用。
+Подключено: «{}»	Connected: “{}”	Conectado: «{}»	Verbunden: „{}“	Connecté : « {} »	已连接：“{}”
+Подключено устройств: {}	{} devices connected	{} dispositivos conectados	{} Geräte verbunden	{} appareils connectés	已连接 {} 台设备
+Включён · идёт поиск устройств…	On · Searching for devices…	Activado · Buscando dispositivos…	Ein · Suche nach Geräten …	Activé · Recherche d’appareils…	已开启 · 正在搜索设备…
+Включён · доступен для подключения	On · Discoverable	Activado · Visible	Ein · Sichtbar	Activé · Visible	已开启 · 可被发现
+Остановить поиск устройств	Stop Searching	Detener la búsqueda	Suche beenden	Arrêter la recherche	停止搜索
+Поиск устройств	Search for Devices	Buscar dispositivos	Nach Geräten suchen	Rechercher des appareils	搜索设备
+Сканирование эфира активно	Scanning nearby devices	Buscando dispositivos cercanos	Geräte in der Nähe werden gesucht	Recherche d’appareils à proximité	正在扫描附近设备
+Найти наушники, мыши, клавиатуры и другие аксессуары	Find headphones, mice, keyboards and other accessories	Encontrar auriculares, ratones, teclados y otros accesorios	Kopfhörer, Mäuse, Tastaturen und anderes Zubehör finden	Trouver écouteurs, souris, claviers et autres accessoires	查找耳机、鼠标、键盘和其他配件
+Мои устройства	My Devices	Mis dispositivos	Meine Geräte	Mes appareils	我的设备
+Сопряжённых устройств Bluetooth пока нет.	No paired Bluetooth devices yet.	Todavía no hay dispositivos Bluetooth enlazados.	Noch keine gekoppelten Bluetooth-Geräte.	Aucun appareil Bluetooth jumelé pour l’instant.	暂无已配对的蓝牙设备。
+Заряд {} %	Battery {} %	Batería {} %	Batterie {} %	Batterie {} %	电量 {}%
+Другие устройства	Nearby Devices	Dispositivos cercanos	Geräte in der Nähe	Appareils à proximité	附近的设备
+Переведите аксессуар в режим сопряжения — он появится здесь.	Put the accessory in pairing mode and it will appear here.	Pon el accesorio en modo de enlace y aparecerá aquí.	Versetzen Sie das Zubehör in den Kopplungsmodus, dann erscheint es hier.	Mettez l’accessoire en mode jumelage pour qu’il apparaisse ici.	将配件置于配对模式，它就会显示在这里。
+Нажмите «Поиск устройств», чтобы обнаружить новые аксессуары рядом.	Click Search for Devices to discover accessories nearby.	Haz clic en «Buscar dispositivos» para descubrir accesorios cercanos.	Klicken Sie auf „Nach Geräten suchen“, um Zubehör in der Nähe zu finden.	Cliquez sur « Rechercher des appareils » pour découvrir les accessoires à proximité.	点按“搜索设备”以发现附近的配件。
+Сопряжение и подключение…	Pairing and connecting…	Enlazando y conectando…	Koppeln und verbinden …	Jumelage et connexion…	正在配对并连接…
+Доступно для подключения	Available	Disponible	Verfügbar	Disponible	可连接
+Обновить состояние Bluetooth	Refresh Bluetooth Status	Actualizar estado de Bluetooth	Bluetooth-Status aktualisieren	Actualiser l’état Bluetooth	刷新蓝牙状态
+Расширенный диспетчер Bluetooth…	Advanced Bluetooth Manager…	Gestor Bluetooth avanzado…	Erweiterter Bluetooth-Manager …	Gestionnaire Bluetooth avancé…	高级蓝牙管理器…
+Профили кодеков A2DP, передача файлов OBEX и диагностика	A2DP codec profiles, OBEX file transfer and diagnostics	Perfiles de códec A2DP, transferencia OBEX y diagnóstico	A2DP-Codec-Profile, OBEX-Dateiübertragung und Diagnose	Profils de codec A2DP, transfert OBEX et diagnostic	A2DP 编解码配置、OBEX 文件传输与诊断
+# ── Sound ──
+Сигналы и звуки интерфейса	Alerts & Sound Effects	Alertas y efectos de sonido	Hinweise & Soundeffekte	Alertes et effets sonores	提醒与音效
+Звуки предупреждений	Alert Sounds	Sonidos de alerta	Warntöne	Sons d’alerte	提醒声音
+Системный сигнал и запросы программ	System beep and app requests	Pitido del sistema y avisos de apps	Systemton und Anfragen von Apps	Bip système et demandes des apps	系统提示音与应用请求
+Сигнал предупреждения	Alert Sound	Sonido de alerta	Warnton	Son d’alerte	提醒声音
+Громкость сигналов	Alert Volume	Volumen de alerta	Lautstärke für Hinweise	Volume des alertes	提醒音量
+{} % от громкости устройства	{} % of device volume	{} % del volumen del dispositivo	{} % der Gerätelautstärke	{} % du volume de l’appareil	设备音量的 {}%
+Прослушать сигнал	Play Alert Sound	Reproducir sonido de alerta	Warnton abspielen	Écouter le son d’alerte	播放提醒声音
+Прослушать	Play	Reproducir	Abspielen	Écouter	播放
+Звуки интерфейса	Interface Sound Effects	Efectos de sonido de la interfaz	Soundeffekte der Benutzeroberfläche	Effets sonores de l’interface	界面音效
+Короткий звук после снимка экрана	Short sound after taking a screenshot	Sonido breve al hacer una captura	Kurzer Ton nach einem Bildschirmfoto	Bref son après une capture d’écran	截屏后播放短促声音
+Звук при изменении громкости	Play Feedback When Volume Is Changed	Sonido al cambiar el volumen	Feedback bei Lautstärkeänderung	Son lors du réglage du volume	更改音量时播放反馈
+Отклик клавиш громкости, кроме выключенного звука	Volume keys click, except when muted	Las teclas de volumen suenan salvo en silencio	Lautstärketasten klicken, außer bei Stummschaltung	Les touches de volume émettent un son, sauf en sourdine	音量键发出提示音（静音时除外）
+Звук уведомлений	Notification Sound	Sonido de notificaciones	Mitteilungston	Son des notifications	通知声音
+Короткий сигнал при появлении баннера	Short chime when a banner appears	Tono breve al aparecer un aviso	Kurzer Ton beim Erscheinen eines Banners	Bref signal à l’apparition d’une bannière	横幅出现时播放短提示音
+«Не беспокоить» отключает автоматические сигналы. Прослушивание доступно при выключенных предупреждениях; уведомления настраиваются отдельно.	Do Not Disturb silences automatic alerts. Preview works even with alerts off; notifications are configured separately.	«No molestar» silencia las alertas automáticas. La previsualización funciona con las alertas desactivadas; las notificaciones se configuran aparte.	„Nicht stören“ unterdrückt automatische Hinweise. Die Vorschau funktioniert auch bei deaktivierten Hinweisen; Mitteilungen werden separat eingestellt.	« Ne pas déranger » coupe les alertes automatiques. L’écoute reste possible alertes désactivées ; les notifications se règlent à part.	“勿扰模式”会静音自动提醒。关闭提醒时仍可试听；通知需单独设置。
+Вывод звука	Output	Salida	Ausgabe	Sortie	输出
+Микрофоны не найдены. Подключите устройство записи.	No microphones found. Connect an input device.	No se han encontrado micrófonos. Conecta un dispositivo de entrada.	Keine Mikrofone gefunden. Schließen Sie ein Eingabegerät an.	Aucun micro trouvé. Branchez un périphérique d’entrée.	未找到麦克风。请连接输入设备。
+Устройства вывода не найдены.	No output devices found.	No se han encontrado dispositivos de salida.	Keine Ausgabegeräte gefunden.	Aucun périphérique de sortie trouvé.	未找到输出设备。
+Разъём не подключён	Unplugged	Desconectado	Nicht angeschlossen	Débranché	未插入
+Выбрано	Selected	Seleccionado	Ausgewählt	Sélectionné	已选择
+Нажмите, чтобы выбрать	Click to select	Haz clic para seleccionar	Zum Auswählen klicken	Cliquez pour sélectionner	点按以选择
+Уровень записи	Input Volume	Volumen de entrada	Eingangslautstärke	Volume d’entrée	输入音量
+Выключить микрофон	Mute Microphone	Silenciar micrófono	Mikrofon stummschalten	Couper le micro	麦克风静音
+Устройство по умолчанию недоступно. Выберите устройство из списка.	The default device is unavailable. Choose a device from the list.	El dispositivo predeterminado no está disponible. Elige uno de la lista.	Das Standardgerät ist nicht verfügbar. Wählen Sie ein Gerät aus der Liste.	Le périphérique par défaut est indisponible. Choisissez-en un dans la liste.	默认设备不可用。请从列表中选择设备。
+Уровень записи задаёт усиление микрофона. Изменение уровня сохраняет баланс каналов.	Input volume sets the microphone gain. Changing it keeps the channel balance.	El volumen de entrada ajusta la ganancia del micrófono y conserva el balance de canales.	Die Eingangslautstärke steuert die Mikrofonverstärkung; die Kanalbalance bleibt erhalten.	Le volume d’entrée règle le gain du micro et conserve l’équilibre des canaux.	输入音量用于设置麦克风增益，调整时保持声道平衡。
+Обновить устройства	Refresh Devices	Actualizar dispositivos	Geräte aktualisieren	Actualiser les appareils	刷新设备
+# ── Lock Screen & Power ──
+Заблокировать сейчас	Lock Now	Bloquear ahora	Jetzt sperren	Verrouiller maintenant	立即锁定
+Super + L · пароль учётной записи	Super + L · account password	Super + L · contraseña de la cuenta	Super + L · Accountpasswort	Super + L · mot de passe du compte	Super + L · 账户密码
+При отсутствии активности	When Inactive	Cuando está inactivo	Bei Inaktivität	En cas d’inactivité	闲置时
+Блокировать экран	Lock screen	Bloquear pantalla	Bildschirm sperren	Verrouiller l’écran	锁定屏幕
+Выключать экран	Turn display off	Apagar la pantalla	Display ausschalten	Éteindre l’écran	关闭显示器
+Переводить компьютер в сон	Put computer to sleep	Poner el ordenador en reposo	Computer in den Ruhezustand versetzen	Suspendre l’ordinateur	使电脑进入睡眠
+Выключение экрана и сон всегда требуют пароль при возвращении.	Waking from display off or sleep always requires your password.	Al volver de la pantalla apagada o del reposo siempre se pide la contraseña.	Nach ausgeschaltetem Display oder Ruhezustand ist immer das Passwort nötig.	Le retour après extinction de l’écran ou suspension demande toujours le mot de passe.	从关闭显示器或睡眠状态返回时始终需要密码。
+Нажмите на строку, чтобы выбрать время. Выключение экрана и сон всегда требуют пароль при возвращении.	Click a row to choose the time. Waking from display off or sleep always requires your password.	Haz clic en una fila para elegir el tiempo. Al volver siempre se pide la contraseña.	Klicken Sie auf eine Zeile, um die Zeit zu wählen. Nach dem Aufwachen ist immer das Passwort nötig.	Cliquez sur une ligne pour choisir la durée. Le retour demande toujours le mot de passe.	点按某一行以选择时间。返回时始终需要密码。
+После пробуждения экран блокируется автоматически. Видео в видимом окне может отложить действия по простою.	The screen locks automatically after waking. A video in a visible window can delay idle actions.	La pantalla se bloquea al salir del reposo. Un vídeo en una ventana visible puede retrasar las acciones por inactividad.	Nach dem Aufwachen wird der Bildschirm gesperrt. Ein Video in einem sichtbaren Fenster kann Ruheaktionen verzögern.	L’écran se verrouille au réveil. Une vidéo dans une fenêtre visible peut retarder les actions d’inactivité.	唤醒后屏幕会自动锁定。可见窗口中的视频可能会推迟闲置操作。
+Служба питания недоступна. Блокировка работает; автоматический сон пока недоступен.	Power service unavailable. Locking works; automatic sleep is not available yet.	El servicio de energía no está disponible. El bloqueo funciona; el reposo automático aún no.	Energiedienst nicht verfügbar. Sperren funktioniert, automatischer Ruhezustand noch nicht.	Service d’alimentation indisponible. Le verrouillage fonctionne ; la suspension automatique pas encore.	电源服务不可用。锁定功能正常，暂不支持自动睡眠。
+В оконном режиме гаснет только окно Пёрышка. Сон компьютера доступен в прямой сессии DRM.	In windowed mode only the Umi window blanks. Computer sleep is available in a direct DRM session.	En modo ventana solo se oscurece la ventana de Umi. El reposo está disponible en una sesión DRM directa.	Im Fenstermodus wird nur das Umi-Fenster dunkel. Der Ruhezustand ist in einer direkten DRM-Sitzung verfügbar.	En mode fenêtré, seule la fenêtre de Umi s’assombrit. La suspension est disponible en session DRM directe.	窗口模式下只会熄灭Umi窗口。电脑睡眠仅在 DRM 直接会话中可用。
+# ── Notifications ──
+Всё уходит в центр уведомлений, баннер только у срочных	Everything goes to Notification Center; only urgent alerts show banners	Todo va al centro de notificaciones; solo lo urgente muestra avisos	Alles landet in der Mitteilungszentrale, nur Dringendes als Banner	Tout va au centre de notifications ; seules les urgences s’affichent en bannière	所有通知进入通知中心，仅紧急通知显示横幅
+Каждый день в выбранные часы	Every day during the selected hours	Cada día en las horas elegidas	Täglich zu den gewählten Zeiten	Chaque jour aux heures choisies	每天在选定时段
+Время	Time	Hora	Zeit	Heure	时间
+Уведомления программ	Application Notifications	Notificaciones de apps	App-Mitteilungen	Notifications des apps	应用程序通知
+Программы появятся здесь после первого уведомления.	Apps appear here after their first notification.	Las apps aparecerán aquí tras su primera notificación.	Apps erscheinen hier nach ihrer ersten Mitteilung.	Les apps apparaîtront ici après leur première notification.	应用发送首条通知后将显示在这里。
+Нажмите на строку, чтобы сменить способ показа. Выключенные уведомления не сохраняются.	Click an app to change its alert style. Turned-off notifications are not kept.	Haz clic en una app para cambiar su estilo. Las notificaciones desactivadas no se guardan.	Klicken Sie auf eine App, um den Stil zu ändern. Deaktivierte Mitteilungen werden nicht gespeichert.	Cliquez sur une app pour changer son style. Les notifications désactivées ne sont pas conservées.	点按应用以更改提醒样式。已关闭的通知不会保留。
+Выключенные уведомления не сохраняются.	Turned-off notifications are not kept.	Las notificaciones desactivadas no se guardan.	Deaktivierte Mitteilungen werden nicht gespeichert.	Les notifications désactivées ne sont pas conservées.	已关闭的通知不会保留。
+Баннеры и центр уведомлений	Banners and Notification Center	Avisos y centro de notificaciones	Banner und Mitteilungszentrale	Bannières et centre de notifications	横幅和通知中心
+Только центр уведомлений	Notification Center only	Solo centro de notificaciones	Nur Mitteilungszentrale	Centre de notifications uniquement	仅通知中心
+Выключены	Off	Desactivadas	Aus	Désactivées	关闭
+Нет уведомлений	No Notifications	Sin notificaciones	Keine Mitteilungen	Aucune notification	无通知
+разъём не подключён	unplugged	desconectado	nicht angeschlossen	débranché	未插入
+# ── Keyboard ──
+{} из 4	{} of 4	{} de 4	{} von 4	{} sur 4	{}/4
+Выбрано {} из 4	{} of 4 selected	{} de 4 seleccionados	{} von 4 ausgewählt	{} sur 4 sélectionnés	已选择 {}/4
+Выбранный источник становится активным; «−» удаляет выбранный.	The selected source becomes active; “−” removes it.	La fuente seleccionada pasa a estar activa; «−» la elimina.	Die ausgewählte Quelle wird aktiv; „−“ entfernt sie.	La source sélectionnée devient active ; « − » la supprime.	所选输入法会立即启用；“−”可将其移除。
+Переключение раскладки	Switch Input Source	Cambiar fuente de entrada	Eingabequelle wechseln	Changer de source de saisie	切换输入法
+Сменить язык можно также в меню источников ввода в строке меню.	You can also switch input sources from the Input menu in the menu bar.	También puedes cambiar la fuente desde el menú de entrada de la barra de menús.	Eingabequellen lassen sich auch über das Eingabemenü in der Menüleiste wechseln.	Vous pouvez aussi changer de source via le menu de saisie de la barre des menus.	也可以通过菜单栏中的输入法菜单切换。
+Клавиши	Keys	Teclas	Tasten	Touches	按键
+Задержка перед повтором	Delay Until Repeat	Retardo hasta repetición	Verzögerung bis Wiederholung	Délai avant répétition	重复前延迟
+Долго	Long	Largo	Lang	Long	长
+Коротко	Short	Corto	Kurz	Court	短
+Скорость повтора	Key Repeat Rate	Velocidad de repetición	Tastenwiederholrate	Vitesse de répétition	按键重复速率
+Медленно	Slow	Lenta	Langsam	Lente	慢
+Быстро	Fast	Rápida	Schnell	Rapide	快
+{} мс	{} ms	{} ms	{} ms	{} ms	{} 毫秒
+{}/с	{}/s	{}/s	{}/s	{}/s	{}/秒
+Клавиша Caps Lock	Caps Lock Key	Tecla Bloq Mayús	Feststelltaste	Touche Verr. Maj	大写锁定键
+Автоповтор применяется сразу во всех программах.	Key repeat applies immediately in all apps.	La repetición de teclas se aplica al instante en todas las apps.	Die Tastenwiederholung gilt sofort in allen Apps.	La répétition des touches s’applique immédiatement à toutes les apps.	按键重复设置会立即应用于所有应用。
+Автоповтор применяется сразу во всех программах. Нажмите на строку Caps Lock, чтобы выбрать её действие.	Key repeat applies immediately in all apps. Click the Caps Lock row to choose its action.	La repetición se aplica al instante en todas las apps. Haz clic en Bloq Mayús para elegir su acción.	Die Tastenwiederholung gilt sofort in allen Apps. Klicken Sie auf die Feststelltaste, um ihre Aktion zu wählen.	La répétition s’applique immédiatement. Cliquez sur Verr. Maj pour choisir son action.	按键重复会立即应用。点按大写锁定行以选择其功能。
+Сочетания действий	Keyboard Shortcuts	Atajos de teclado	Tastaturkurzbefehle	Raccourcis clavier	键盘快捷键
+Нажмите сочетание…	Press shortcut…	Pulsa el atajo…	Kurzbefehl drücken …	Appuyez sur le raccourci…	请按下快捷键…
+Вернуть стандартные сочетания	Restore Defaults	Restaurar valores predeterminados	Standards wiederherstellen	Rétablir les réglages par défaut	恢复默认设置
+Нажмите на действие, затем сочетание с Ctrl, Alt или Super. Esc — отмена; Backspace — выключить. Super+1…9 переключает рабочие столы, Super+Shift+1…9 переносит окно. Super+L, Alt+Tab и системные клавиши сохраняются.	Click an action, then press a shortcut with Ctrl, Alt or Super. Esc cancels; Backspace turns it off. Super+1…9 switches desktops, Super+Shift+1…9 moves the active window. Super+L, Alt+Tab and system keys are reserved.	Haz clic en una acción y pulsa un atajo con Ctrl, Alt o Super. Esc cancela; Retroceso lo desactiva. Super+1…9 cambia de escritorio y Super+Shift+1…9 mueve la ventana activa. Super+L, Alt+Tab y las teclas del sistema están reservadas.	Klicken Sie auf eine Aktion und drücken Sie einen Kurzbefehl mit Ctrl, Alt oder Super. Esc bricht ab, Rücktaste deaktiviert. Super+1…9 wechselt den Schreibtisch, Super+Shift+1…9 verschiebt das Fenster. Super+L, Alt+Tab und Systemtasten sind reserviert.	Cliquez sur une action, puis appuyez sur un raccourci avec Ctrl, Alt ou Super. Échap annule ; Retour arrière le désactive. Super+1…9 change de bureau, Super+Shift+1…9 déplace la fenêtre. Super+L, Alt+Tab et les touches système sont réservés.	点按某个操作，然后按下包含 Ctrl、Alt 或 Super 的快捷键。Esc 取消，退格键关闭。Super+1…9 切换桌面，Super+Shift+1…9 移动当前窗口。Super+L、Alt+Tab 和系统按键保留。
+Нажмите новое сочетание	Press a new shortcut	Pulsa un atajo nuevo	Neuen Kurzbefehl drücken	Appuyez sur un nouveau raccourci	请按下新快捷键
+Esc — отмена; Backspace — выключить.	Esc cancels; Backspace turns it off.	Esc cancela; Retroceso lo desactiva.	Esc bricht ab, Rücktaste deaktiviert.	Échap annule ; Retour arrière désactive.	Esc 取消；退格键关闭。
+Добавить источник ввода	Add Input Source	Añadir fuente de entrada	Eingabequelle hinzufügen	Ajouter une source de saisie	添加输入法
+Не удалось применить раскладки: {}	Couldn’t apply keyboard layouts: {}	No se pudieron aplicar las distribuciones: {}	Tastaturbelegungen konnten nicht angewendet werden: {}	Impossible d’appliquer les dispositions : {}	无法应用键盘布局：{}
+Пробел	Space	Espacio	Leertaste	Espace	空格
+Пункт управления	Control Center	Centro de control	Kontrollzentrum	Centre de contrôle	控制中心
+Завершить программу	Quit App	Salir de la app	App beenden	Quitter l’app	退出应用
+Свернуть окно	Minimize Window	Minimizar ventana	Fenster minimieren	Réduire la fenêtre	最小化窗口
+Развернуть окно	Zoom Window	Maximizar ventana	Fenster maximieren	Agrandir la fenêtre	缩放窗口
+Скрыть программу	Hide App	Ocultar app	App ausblenden	Masquer l’app	隐藏应用
+Обзор окон и столов	Mission Control	Mission Control	Mission Control	Mission Control	调度中心
+Предыдущий стол	Previous Desktop	Escritorio anterior	Vorheriger Schreibtisch	Bureau précédent	上一个桌面
+Следующий стол	Next Desktop	Escritorio siguiente	Nächster Schreibtisch	Bureau suivant	下一个桌面
+Окно на предыдущий стол	Move Window to Previous Desktop	Mover ventana al escritorio anterior	Fenster auf vorherigen Schreibtisch	Fenêtre vers le bureau précédent	将窗口移到上一个桌面
+Окно на следующий стол	Move Window to Next Desktop	Mover ventana al escritorio siguiente	Fenster auf nächsten Schreibtisch	Fenêtre vers le bureau suivant	将窗口移到下一个桌面
+Выберите сочетание с Ctrl, Alt или Super; системные сочетания зарезервированы.	Use a shortcut with Ctrl, Alt or Super; system shortcuts are reserved.	Usa un atajo con Ctrl, Alt o Super; los atajos del sistema están reservados.	Verwenden Sie Ctrl, Alt oder Super; Systemkurzbefehle sind reserviert.	Utilisez Ctrl, Alt ou Super ; les raccourcis système sont réservés.	请使用包含 Ctrl、Alt 或 Super 的快捷键；系统快捷键已保留。
+Это сочетание занято: «{}».	This shortcut is already used by “{}”.	Este atajo ya lo usa «{}».	Dieser Kurzbefehl wird bereits von „{}“ verwendet.	Ce raccourci est déjà utilisé par « {} ».	此快捷键已被“{}”使用。
+Источник ввода	Input Source	Fuente de entrada	Eingabequelle	Source de saisie	输入法
+Переключение: {}	Switch: {}	Cambiar: {}	Wechseln: {}	Changer : {}	切换：{}
+Настройки клавиатуры…	Keyboard Settings…	Ajustes de teclado…	Tastatureinstellungen …	Réglages du clavier…	键盘设置…
+ABC — США	ABC — U.S.	ABC — EE. UU.	ABC — USA	ABC — États-Unis	ABC — 美国
+Русская	Russian	Ruso	Russisch	Russe	俄语
+РУ	RU	RU	RU	RU	RU
+Английская — Великобритания	British	Inglés (Reino Unido)	Britisch	Britannique	英国英语
+Немецкая	German	Alemán	Deutsch	Allemand	德语
+Французская	French	Francés	Französisch	Français	法语
+Испанская	Spanish	Español	Spanisch	Espagnol	西班牙语
+Итальянская	Italian	Italiano	Italienisch	Italien	意大利语
+Португальская	Portuguese	Portugués	Portugiesisch	Portugais	葡萄牙语
+Украинская	Ukrainian	Ucraniano	Ukrainisch	Ukrainien	乌克兰语
+УК	UK	UK	UK	UK	UK
+Белорусская	Belarusian	Bielorruso	Belarussisch	Biélorusse	白俄罗斯语
+БЕ	BE	BE	BE	BE	BE
+Польская	Polish	Polaco	Polnisch	Polonais	波兰语
+Турецкая	Turkish	Turco	Türkisch	Turc	土耳其语
+Не удалось подготовить раскладки клавиатуры	Couldn’t prepare keyboard layouts	No se pudieron preparar las distribuciones de teclado	Tastaturbelegungen konnten nicht vorbereitet werden	Impossible de préparer les dispositions du clavier	无法准备键盘布局
+Не удалось сохранить настройки: {}	Couldn’t save settings: {}	No se pudieron guardar los ajustes: {}	Einstellungen konnten nicht gesichert werden: {}	Impossible d’enregistrer les réglages : {}	无法保存设置：{}
+Сочетание клавиш	Keyboard Shortcut	Atajo de teclado	Tastaturkurzbefehl	Raccourci clavier	键盘快捷键
+# ── Pointer ──
+Мышью сейчас управляет внешний композитор	The host compositor controls the mouse right now	El compositor anfitrión controla ahora el ratón	Der Host-Compositor steuert gerade die Maus	Le compositeur hôte contrôle actuellement la souris	当前由宿主合成器控制鼠标
+Пёрышко запущено в окне. Настройки сохранятся и применятся при входе в сессию Пёрышка.	Umi is running in a window. Settings are saved and applied when you log in to a Umi session.	Umi se ejecuta en una ventana. Los ajustes se guardan y se aplicarán al iniciar sesión en Umi.	Umi läuft in einem Fenster. Die Einstellungen werden gesichert und bei der Anmeldung in Umi angewendet.	Umi s’exécute dans une fenêtre. Les réglages seront appliqués à l’ouverture d’une session Umi.	Umi正在窗口中运行。设置会被保存，并在登录Umi会话时生效。
+Тема	Theme	Tema	Design	Thème	主题
+Тема и размер применяются к курсору Пёрышка и к программам, открытым после изменения.	Theme and size apply to the Umi pointer and to apps opened afterwards.	El tema y el tamaño se aplican al puntero de Umi y a las apps abiertas después.	Design und Größe gelten für den Umi-Zeiger und danach geöffnete Apps.	Le thème et la taille s’appliquent au pointeur de Umi et aux apps ouvertes ensuite.	主题和大小将应用于Umi指针及之后打开的应用。
+Скорость перемещения	Tracking Speed	Velocidad del puntero	Zeigerbewegung	Vitesse de déplacement	跟踪速度
+Естественная прокрутка мыши	Natural Scrolling (Mouse)	Desplazamiento natural (ratón)	Natürliches Scrollen (Maus)	Défilement naturel (souris)	自然滚动（鼠标）
+Содержимое следует за колесом, как на трекпаде	Content follows the wheel, like on a trackpad	El contenido sigue a la rueda, como en un trackpad	Inhalt folgt dem Mausrad wie beim Trackpad	Le contenu suit la molette, comme sur un trackpad	内容随滚轮移动，与触控板一致
+Естественная прокрутка трекпада	Natural Scrolling (Trackpad)	Desplazamiento natural (trackpad)	Natürliches Scrollen (Trackpad)	Défilement naturel (trackpad)	自然滚动（触控板）
+Содержимое следует за движением пальцев	Content tracks finger movement	El contenido sigue el movimiento de los dedos	Inhalt folgt der Fingerbewegung	Le contenu suit le mouvement des doigts	内容跟随手指移动
+Касание вместо нажатия	Tap to Click	Tocar para hacer clic	Tippen zum Klicken	Toucher pour cliquer	轻点来点按
+Лёгкое касание трекпада — щелчок	Tap the trackpad lightly to click	Toca ligeramente el trackpad para hacer clic	Leichtes Tippen auf das Trackpad klickt	Touchez légèrement le trackpad pour cliquer	轻点触控板即可点按
+Основная кнопка справа	Primary Button on Right	Botón principal a la derecha	Primäre Taste rechts	Bouton principal à droite	主按钮在右侧
+Для левой руки	For left-handed use	Para zurdos	Für Linkshänder	Pour gauchers	适合左手使用
+Как в системе	System Default	Predeterminado del sistema	Systemstandard	Valeur système	系统默认
+# ── Displays ──
+Основной	Main	Principal	Hauptmonitor	Principal	主显示器
+Сделать основным	Use as Main Display	Usar como pantalla principal	Als Hauptmonitor	Écran principal	用作主显示器
+Расположение	Arrangement	Disposición	Anordnung	Disposition	排列
+Сверху	Above	Arriba	Oben	Au-dessus	上方
+Меню и Dock — на основном экране. Масштаб общий для всех дисплеев.	The menu bar and Dock are on the main display. Scaling is shared by all displays.	La barra de menús y el Dock están en la pantalla principal. La escala es común a todas.	Menüleiste und Dock befinden sich auf dem Hauptmonitor. Die Skalierung gilt für alle Displays.	La barre des menus et le Dock sont sur l’écran principal. L’échelle est commune à tous les écrans.	菜单栏和程序坞位于主显示器。所有显示器共用同一缩放。
+Масштаб интерфейса	Interface Scale	Escala de la interfaz	Skalierung der Oberfläche	Échelle de l’interface	界面缩放
+Крупнее  ·  Больше места	Larger Text  ·  More Space	Texto más grande  ·  Más espacio	Größerer Text  ·  Mehr Platz	Texte plus grand  ·  Plus d’espace	更大字体  ·  更多空间
+Режим основного дисплея	Main Display Mode	Modo de la pantalla principal	Modus des Hauptmonitors	Mode de l’écran principal	主显示器模式
+Применить режим	Apply Mode	Aplicar modo	Modus anwenden	Appliquer le mode	应用模式
+Задаётся окном	Set by window	Definido por la ventana	Vom Fenster vorgegeben	Défini par la fenêtre	由窗口决定
+Режимы экрана доступны при самостоятельном входе в Пёрышко.	Display modes are available when Umi runs as your session.	Los modos de pantalla están disponibles al iniciar sesión directamente en Umi.	Anzeigemodi sind verfügbar, wenn Umi als eigene Sitzung läuft.	Les modes d’affichage sont disponibles quand Umi est votre session.	仅在直接登录Umi会话时可更改显示模式。
+Включить сейчас	Turn On Now	Activar ahora	Jetzt einschalten	Activer maintenant	立即开启
+Тёплые цвета вечером легче для глаз	Warmer colors are easier on the eyes at night	Los colores cálidos cansan menos la vista por la noche	Wärmere Farben schonen abends die Augen	Des couleurs plus chaudes reposent les yeux le soir	夜间暖色调更护眼
+Цветовая температура	Color Temperature	Temperatura de color	Farbtemperatur	Température des couleurs	色温
+Цвета меняются плавно за несколько секунд.	Colors change smoothly over a few seconds.	Los colores cambian suavemente en unos segundos.	Die Farben ändern sich sanft innerhalb weniger Sekunden.	Les couleurs changent en douceur en quelques secondes.	颜色会在几秒内平滑过渡。
+Цвета меняются плавно за несколько секунд. Нажмите на строку, чтобы выбрать время или теплоту.	Colors change smoothly over a few seconds. Click a row to choose the time or warmth.	Los colores cambian suavemente. Haz clic en una fila para elegir la hora o la calidez.	Die Farben ändern sich sanft. Klicken Sie auf eine Zeile, um Zeit oder Wärme zu wählen.	Les couleurs changent en douceur. Cliquez sur une ligne pour choisir l’heure ou la chaleur.	颜色会平滑过渡。点按某一行以选择时间或色温。
+Ночной режим меняет цвета монитора в прямой сессии Пёрышка; в окне настройки только сохраняются.	Night Shift changes display colors in a direct Umi session; in a window the settings are only saved.	Night Shift cambia los colores en una sesión directa de Umi; en ventana solo se guardan los ajustes.	Night Shift ändert die Farben in einer direkten Umi-Sitzung; im Fenster werden nur Einstellungen gesichert.	Night Shift modifie les couleurs en session Umi directe ; en fenêtre, les réglages sont seulement enregistrés.	夜览仅在Umi直接会话中更改显示器颜色；窗口模式下仅保存设置。
+Слегка тёплые	Slightly Warm	Ligeramente cálidos	Etwas wärmer	Légèrement chaudes	略暖
+Тёплые	Warm	Cálidos	Warm	Chaudes	暖
+Очень тёплые	Very Warm	Muy cálidos	Sehr warm	Très chaudes	很暖
+Максимально тёплые	Warmest	Lo más cálidos	Am wärmsten	Les plus chaudes	最暖
+{} × {} · {} Гц	{} × {} · {} Hz	{} × {} · {} Hz	{} × {} · {} Hz	{} × {} · {} Hz	{} × {} · {} Hz
+Оконный дисплей	Window Display	Pantalla en ventana	Fensteranzeige	Écran fenêtré	窗口显示器
+Не удалось применить режим: {}	Couldn’t apply the mode: {}	No se pudo aplicar el modo: {}	Modus konnte nicht angewendet werden: {}	Impossible d’appliquer le mode : {}	无法应用模式：{}
+Режим больше недоступен	The mode is no longer available	El modo ya no está disponible	Der Modus ist nicht mehr verfügbar	Ce mode n’est plus disponible	该模式已不可用
+На экране недостаточно места для такого масштаба	Not enough screen space for this scale	No hay espacio suficiente en pantalla para esta escala	Nicht genug Platz auf dem Bildschirm für diese Skalierung	Pas assez d’espace à l’écran pour cette échelle	屏幕空间不足，无法使用此缩放
+Сохранить новый режим?	Keep the new display mode?	¿Conservar el nuevo modo de pantalla?	Neuen Anzeigemodus beibehalten?	Conserver le nouveau mode d’affichage ?	保留新的显示模式？
+Без подтверждения прежний режим вернётся через 15 секунд.	Without confirmation the previous mode returns in 15 seconds.	Sin confirmación se restaurará el modo anterior en 15 segundos.	Ohne Bestätigung wird der vorherige Modus in 15 Sekunden wiederhergestellt.	Sans confirmation, l’ancien mode reviendra dans 15 secondes.	如未确认，将在 15 秒后恢复原模式。
+Вернуть	Revert	Revertir	Zurücksetzen	Rétablir	还原
+Это место занято другим дисплеем	Another display already occupies this position	Otra pantalla ya ocupa esta posición	Diese Position ist bereits von einem anderen Display belegt	Un autre écran occupe déjà cette position	该位置已被其他显示器占用
+Яркость этого дисплея недоступна: нет подсветки и монитор не отвечает по DDC/CI	Brightness is unavailable for this display: no backlight and no DDC/CI response	El brillo no está disponible: sin retroiluminación ni respuesta DDC/CI	Helligkeit nicht verfügbar: keine Hintergrundbeleuchtung und keine DDC/CI-Antwort	Luminosité indisponible : pas de rétroéclairage ni de réponse DDC/CI	此显示器无法调节亮度：没有背光且不响应 DDC/CI
+Яркость недоступна	Brightness unavailable	Brillo no disponible	Helligkeit nicht verfügbar	Luminosité indisponible	亮度不可用
+# ── Applications / Privacy ──
+Приложения по умолчанию	Default Apps	Apps predeterminadas	Standard-Apps	Apps par défaut	默认应用
+Браузер открывает ссылки и HTML-файлы. Терминал запускается по Super+T и Super+Enter.	The browser opens links and HTML files. The terminal opens with Super+T and Super+Enter.	El navegador abre enlaces y archivos HTML. El terminal se abre con Super+T y Super+Intro.	Der Browser öffnet Links und HTML-Dateien. Das Terminal startet mit Super+T und Super+Enter.	Le navigateur ouvre les liens et fichiers HTML. Le terminal s’ouvre avec Super+T et Super+Entrée.	浏览器用于打开链接和 HTML 文件。按 Super+T 或 Super+Enter 打开终端。
+Автозапуск при входе	Open at Login	Abrir al iniciar sesión	Beim Anmelden öffnen	Ouvrir à l’ouverture de session	登录时打开
+Нет программ в автозапуске	No login items	No hay ítems de inicio	Keine Anmeldeobjekte	Aucun élément d’ouverture	没有登录项
+Добавьте приложения, которые должны открываться при входе в систему	Add apps that should open when you log in	Añade las apps que deben abrirse al iniciar sesión	Fügen Sie Apps hinzu, die beim Anmelden geöffnet werden	Ajoutez les apps à ouvrir à la connexion	添加登录时要打开的应用
+Запускается при входе	Opens at login	Se abre al iniciar sesión	Öffnet beim Anmelden	S’ouvre à la connexion	登录时打开
+Добавить в автозапуск	Add Login Item	Añadir ítem de inicio	Anmeldeobjekt hinzufügen	Ajouter un élément	添加登录项
+Установленные программы и записи ~/.config/autostart	Installed apps and ~/.config/autostart entries	Apps instaladas y entradas de ~/.config/autostart	Installierte Apps und Einträge in ~/.config/autostart	Apps installées et entrées de ~/.config/autostart	已安装应用及 ~/.config/autostart 条目
+Записи сохраняются в стандарте XDG Autostart (~/.config/autostart/*.desktop) и запускаются при входе в сессию Пёрышка.	Items are stored as XDG Autostart entries (~/.config/autostart/*.desktop) and open when you log in to Umi.	Los ítems se guardan como XDG Autostart (~/.config/autostart/*.desktop) y se abren al iniciar sesión en Umi.	Einträge werden als XDG-Autostart (~/.config/autostart/*.desktop) gespeichert und beim Anmelden in Umi geöffnet.	Les éléments sont stockés au format XDG Autostart (~/.config/autostart/*.desktop) et s’ouvrent à la connexion à Umi.	登录项以 XDG Autostart 格式保存（~/.config/autostart/*.desktop），在登录Umi时打开。
+Не найдено	Not found	No encontrado	Nicht gefunden	Introuvable	未找到
+Выберите установленное приложение	Choose an installed app	Elige una app instalada	Installierte App auswählen	Choisissez une app installée	选择已安装的应用
+Приложения не найдены	No apps found	No se han encontrado apps	Keine Apps gefunden	Aucune app trouvée	未找到应用
+Не выбрано	None	Ninguno	Keine	Aucun	无
+Терминал Feather	Umi Terminal	Terminal de Umi	Umi-Terminal	Terminal Umi	Umi终端
+Недопустимый desktop ID	Invalid desktop ID	ID de escritorio no válido	Ungültige Desktop-ID	ID desktop non valide	无效的 desktop ID
+Не удалось добавить в автозапуск: {}	Couldn’t add login item: {}	No se pudo añadir el ítem de inicio: {}	Anmeldeobjekt konnte nicht hinzugefügt werden: {}	Impossible d’ajouter l’élément : {}	无法添加登录项：{}
+Не удалось прочитать элемент автозапуска: {}	Couldn’t read login item: {}	No se pudo leer el ítem de inicio: {}	Anmeldeobjekt konnte nicht gelesen werden: {}	Impossible de lire l’élément : {}	无法读取登录项：{}
+Не удалось обновить автозапуск: {}	Couldn’t update login item: {}	No se pudo actualizar el ítem de inicio: {}	Anmeldeobjekt konnte nicht aktualisiert werden: {}	Impossible de mettre à jour l’élément : {}	无法更新登录项：{}
+Не удалось удалить из автозапуска: {}	Couldn’t remove login item: {}	No se pudo eliminar el ítem de inicio: {}	Anmeldeobjekt konnte nicht entfernt werden: {}	Impossible de supprimer l’élément : {}	无法移除登录项：{}
+Не удалось сохранить браузер: {}	Couldn’t save the browser: {}	No se pudo guardar el navegador: {}	Browser konnte nicht gesichert werden: {}	Impossible d’enregistrer le navigateur : {}	无法保存浏览器设置：{}
+Приложение больше не установлено	The app is no longer installed	La app ya no está instalada	Die App ist nicht mehr installiert	L’app n’est plus installée	该应用已不再安装
+Приложение не найдено	App not found	App no encontrada	App nicht gefunden	App introuvable	未找到应用
+Добавлять новые программы в список при обращении к порталу	Add new apps to the list when they first request access	Añadir apps nuevas a la lista cuando pidan acceso	Neue Apps bei der ersten Anfrage zur Liste hinzufügen	Ajouter les nouvelles apps à la liste lors de leur première demande	应用首次请求访问时加入列表
+Разрешать запись и снимки экрана всем программам, кроме запрещённых	Allow screen recording and screenshots for all apps except denied ones	Permitir grabación y capturas a todas las apps salvo las denegadas	Bildschirmaufnahme für alle Apps außer abgelehnten erlauben	Autoriser l’enregistrement et les captures pour toutes les apps sauf celles refusées	允许除已拒绝应用外的所有应用录屏和截屏
+Блокировать доступ к экрану для всех программ, кроме явно разрешённых	Block screen access for all apps except explicitly allowed ones	Bloquear el acceso a la pantalla salvo a las apps permitidas	Bildschirmzugriff für alle Apps außer ausdrücklich erlaubten sperren	Bloquer l’accès à l’écran sauf pour les apps autorisées	除明确允许的应用外，禁止访问屏幕
+# ── Date & Time ──
+Устанавливать время автоматически	Set time automatically	Ajustar la hora automáticamente	Zeit automatisch einstellen	Régler l’heure automatiquement	自动设置时间
+Служба времени systemd-timedated недоступна	The systemd-timedated service is unavailable	El servicio systemd-timedated no está disponible	Der Dienst systemd-timedated ist nicht verfügbar	Le service systemd-timedated est indisponible	systemd-timedated 服务不可用
+Часы синхронизированы с сервером времени	Clock is synchronized with a time server	El reloj está sincronizado con un servidor de hora	Uhr ist mit einem Zeitserver synchronisiert	L’horloge est synchronisée avec un serveur de temps	时钟已与时间服务器同步
+Синхронизация с сервером времени	Synchronizing with a time server	Sincronizando con un servidor de hora	Synchronisierung mit einem Zeitserver	Synchronisation avec un serveur de temps	正在与时间服务器同步
+Установить	Set	Ajustar	Einstellen	Régler	设置
+ГГГГ-ММ-ДД ЧЧ:ММ	YYYY-MM-DD HH:MM	AAAA-MM-DD HH:MM	JJJJ-MM-TT HH:MM	AAAA-MM-JJ HH:MM	YYYY-MM-DD HH:MM
+Часовой пояс	Time Zone	Zona horaria	Zeitzone	Fuseau horaire	时区
+Не определён	Unknown	Desconocida	Unbekannt	Inconnu	未知
+Для ручной установки отключите синхронизацию.	Turn off automatic time to set it manually.	Desactiva la hora automática para ajustarla a mano.	Deaktivieren Sie die automatische Zeit, um sie manuell einzustellen.	Désactivez l’heure automatique pour la régler manuellement.	关闭自动设置后才能手动设置时间。
+Изменение может потребовать пароль администратора.	Changes may require an administrator password.	Los cambios pueden requerir una contraseña de administrador.	Änderungen erfordern möglicherweise ein Administratorpasswort.	Les modifications peuvent exiger un mot de passe administrateur.	更改可能需要管理员密码。
+Начните вводить город или регион	Start typing a city or region	Empieza a escribir una ciudad o región	Stadt oder Region eingeben	Saisissez une ville ou une région	输入城市或地区
+Введите дату и время: ГГГГ-ММ-ДД ЧЧ:ММ	Enter the date and time as YYYY-MM-DD HH:MM	Introduce la fecha y hora: AAAA-MM-DD HH:MM	Datum und Uhrzeit eingeben: JJJJ-MM-TT HH:MM	Saisissez la date et l’heure : AAAA-MM-JJ HH:MM	请输入日期和时间：YYYY-MM-DD HH:MM
+Год должен быть между 1970 и 2100	The year must be between 1970 and 2100	El año debe estar entre 1970 y 2100	Das Jahr muss zwischen 1970 und 2100 liegen	L’année doit être comprise entre 1970 et 2100	年份必须在 1970 到 2100 之间
+Это время неоднозначно или отсутствует в данном часовом поясе	This time is ambiguous or doesn’t exist in this time zone	Esta hora es ambigua o no existe en esta zona horaria	Diese Zeit ist mehrdeutig oder existiert in dieser Zeitzone nicht	Cette heure est ambiguë ou n’existe pas dans ce fuseau	该时间在此时区中有歧义或不存在
+Неизвестный часовой пояс	Unknown time zone	Zona horaria desconocida	Unbekannte Zeitzone	Fuseau horaire inconnu	未知时区
+Сначала отключите автоматическую синхронизацию	Turn off automatic time first	Primero desactiva la hora automática	Deaktivieren Sie zuerst die automatische Zeit	Désactivez d’abord l’heure automatique	请先关闭自动设置时间
+Служба даты и времени недоступна	Date & Time service unavailable	El servicio de fecha y hora no está disponible	Datums- und Zeitdienst nicht verfügbar	Service de date et heure indisponible	日期与时间服务不可用
+# ── Desktop & Dock ──
+Расширение .{}	Extension .{}	Extensión .{}	Dateiendung .{}	Extension .{}	扩展名 .{}
+Нет действия	No Action	Ninguna acción	Keine Aktion	Aucune action	无操作
+Центр уведомлений	Notification Center	Centro de notificaciones	Mitteilungszentrale	Centre de notifications	通知中心
+Левый верхний угол	Top-left corner	Esquina superior izquierda	Obere linke Ecke	Coin supérieur gauche	左上角
+Правый верхний угол	Top-right corner	Esquina superior derecha	Obere rechte Ecke	Coin supérieur droit	右上角
+Левый нижний угол	Bottom-left corner	Esquina inferior izquierda	Untere linke Ecke	Coin inférieur gauche	左下角
+Правый нижний угол	Bottom-right corner	Esquina inferior derecha	Untere rechte Ecke	Coin inférieur droit	右下角
+Подведите указатель в угол экрана, чтобы выполнить действие.	Move the pointer into a screen corner to perform its action.	Lleva el puntero a una esquina de la pantalla para ejecutar su acción.	Bewegen Sie den Zeiger in eine Bildschirmecke, um die Aktion auszuführen.	Placez le pointeur dans un coin de l’écran pour exécuter son action.	将指针移到屏幕角落即可执行对应操作。
+Никогда	Never	Nunca	Nie	Jamais	永不
+Через {} мин	After {} min	Tras {} min	Nach {} Min.	Après {} min	{} 分钟后
+Через {} ч	After {} h	Tras {} h	Nach {} Std.	Après {} h	{} 小时后
+Блокировка экрана перед сном	Lock screen before sleep	Bloquear la pantalla antes del reposo	Bildschirm vor dem Ruhezustand sperren	Verrouiller l’écran avant la suspension	睡眠前锁定屏幕
+Стекло	Glass	Cristal	Glas	Verre	玻璃
+Капля	Drop	Gota	Tropfen	Goutte	水滴
+Не найден проигрыватель: установите pw-play или paplay	No audio player found: install pw-play or paplay	No se encontró un reproductor: instala pw-play o paplay	Kein Player gefunden: Installieren Sie pw-play oder paplay	Aucun lecteur trouvé : installez pw-play ou paplay	未找到播放器：请安装 pw-play 或 paplay
+Не удалось воспроизвести звук: {}	Couldn’t play the sound: {}	No se pudo reproducir el sonido: {}	Ton konnte nicht abgespielt werden: {}	Impossible de lire le son : {}	无法播放声音：{}
+проигрыватель завершился с ошибкой	the player exited with an error	el reproductor terminó con un error	der Player wurde mit einem Fehler beendet	le lecteur s’est terminé avec une erreur	播放器异常退出
+проигрыватель не отвечает	the player is not responding	el reproductor no responde	der Player reagiert nicht	le lecteur ne répond pas	播放器无响应
+Тема GTK меняется только в собственной сессии Пёрышка	The GTK theme can only be changed in Umi’s own session	El tema GTK solo se cambia en una sesión propia de Umi	Das GTK-Design lässt sich nur in einer eigenen Umi-Sitzung ändern	Le thème GTK ne se change que dans une session Umi	GTK 主题仅能在Umi自身会话中更改
+Служба сети недоступна	Network service unavailable	El servicio de red no está disponible	Netzwerkdienst nicht verfügbar	Service réseau indisponible	网络服务不可用
+Настройки сети	Network Settings	Ajustes de red	Netzwerkeinstellungen	Réglages réseau	网络设置
+Применение…	Applying…	Aplicando…	Wird angewendet …	Application…	正在应用…
+# ── About / hardware ──
+Не определено	Unknown	Desconocido	Unbekannt	Inconnu	未知
+{} ТБ	{} TB	{} TB	{} TB	{} To	{} TB
+{} ГБ	{} GB	{} GB	{} GB	{} Go	{} GB
+{} МБ	{} MB	{} MB	{} MB	{} Mo	{} MB
+{} (доступно {})	{} ({} available)	{} ({} disponibles)	{} ({} verfügbar)	{} ({} disponibles)	{}（可用 {}）
+{} (свободно {})	{} ({} free)	{} ({} libres)	{} ({} frei)	{} ({} libres)	{}（空闲 {}）
+{} (+ ещё {})	{} (+ {} more)	{} (+ {} más)	{} (+ {} weitere)	{} (+ {} autres)	{}（另有 {} 个）
+{} ядер	{} cores	{} núcleos	{} Kerne	{} cœurs	{} 核
+{} ядро	{} core	{} núcleo	{} Kern	{} cœur	{} 核
+{} ядра	{} cores	{} núcleos	{} Kerne	{} cœurs	{} 核
+{} ГГц	{} GHz	{} GHz	{} GHz	{} GHz	{} GHz
+{} МГц	{} MHz	{} MHz	{} MHz	{} MHz	{} MHz
+О системе Пёрышко (Feather DE)	About Umi	Acerca de Umi	Über Umi	À propos de Umi	关于Umi
+Монитор системы — Пёрышко	Activity Monitor — Umi	Monitor de actividad — Umi	Aktivitätsanzeige — Umi	Moniteur d’activité — Umi	活动监视器 — Umi
+Заметки (Alt+Shift: RU/EN)	Notes	Notas	Notizen	Notes	备忘录
+Версия 0.2 • Tahoe	Version 0.2 • Tahoe	Versión 0.2 • Tahoe	Version 0.2 • Tahoe	Version 0.2 • Tahoe	版本 0.2 • Tahoe
+событийный цикл	event loop	bucle de eventos	Ereignisschleife	boucle d’événements	事件循环
+по vblank хоста	host vblank	vblank del anfitrión	Host-VBlank	vblank de l’hôte	宿主 vblank
+неблокирующий swap	non-blocking swap	swap sin bloqueo	nicht blockierender Swap	swap non bloquant	非阻塞交换
+Окно Wayland	Wayland Window	Ventana Wayland	Wayland-Fenster	Fenêtre Wayland	Wayland 窗口
+# ── Control Center & services ──
+Пароль SAE: 1–63 байта	SAE password: 1–63 bytes	Contraseña SAE: 1–63 bytes	SAE-Passwort: 1–63 Byte	Mot de passe SAE : 1 à 63 octets	SAE 密码：1–63 字节
+Пароль: 8–63 байта или 64 hex-символа	Password: 8–63 bytes or 64 hex digits	Contraseña: 8–63 bytes o 64 dígitos hex	Passwort: 8–63 Byte oder 64 Hex-Zeichen	Mot de passe : 8 à 63 octets ou 64 chiffres hex	密码：8–63 字节或 64 位十六进制
+Подключение	Connecting	Conectando	Verbinden	Connexion	连接中
+Обновить сети ↻	Refresh Networks ↻	Actualizar redes ↻	Netzwerke aktualisieren ↻	Actualiser les réseaux ↻	刷新网络 ↻
+Подключено · нажмите, чтобы отключить	Connected · Click to disconnect	Conectado · Haz clic para desconectar	Verbunden · Zum Trennen klicken	Connecté · Cliquez pour déconnecter	已连接 · 点按以断开
+нажмите, чтобы отключить	click to disconnect	haz clic para desconectar	zum Trennen klicken	cliquez pour déconnecter	点按以断开
+Сохранённая сеть	Known Network	Red conocida	Bekanntes Netzwerk	Réseau connu	已知网络
+Открытая сеть	Open Network	Red abierta	Offenes Netzwerk	Réseau ouvert	开放网络
+Защищённая сеть	Secured Network	Red protegida	Gesichertes Netzwerk	Réseau sécurisé	安全网络
+Сети пока не найдены	No networks found yet	Todavía no se han encontrado redes	Noch keine Netzwerke gefunden	Aucun réseau trouvé pour l’instant	暂未找到网络
+Поиск устройств… (нажмите, чтобы остановить)	Searching for devices… (click to stop)	Buscando dispositivos… (haz clic para detener)	Suche nach Geräten … (zum Beenden klicken)	Recherche d’appareils… (cliquez pour arrêter)	正在搜索设备…（点按以停止）
+Поиск устройств ↻	Search for Devices ↻	Buscar dispositivos ↻	Nach Geräten suchen ↻	Rechercher des appareils ↻	搜索设备 ↻
+Сопряжено	Paired	Enlazado	Gekoppelt	Jumelé	已配对
+Устройства пока не найдены	No devices found yet	Todavía no se han encontrado dispositivos	Noch keine Geräte gefunden	Aucun appareil trouvé pour l’instant	暂未找到设备
+Включить звук	Unmute	Activar sonido	Ton einschalten	Réactiver le son	取消静音
+Выключить звук	Mute	Silenciar	Ton aus	Couper le son	静音
+Устройство вывода	Output Device	Dispositivo de salida	Ausgabegerät	Périphérique de sortie	输出设备
+Введите пароль сети	Enter the network password	Introduce la contraseña de la red	Netzwerkpasswort eingeben	Saisissez le mot de passe du réseau	输入网络密码
+Enter — подключить · Esc — отмена	Enter — Join · Esc — Cancel	Intro — Conectar · Esc — Cancelar	Enter — Verbinden · Esc — Abbrechen	Entrée — Rejoindre · Échap — Annuler	Enter — 加入 · Esc — 取消
+Нет устройств вывода	No output devices	Sin dispositivos de salida	Keine Ausgabegeräte	Aucun périphérique de sortie	无输出设备
+{}% · Устройства ›	{}% · Devices ›	{}% · Dispositivos ›	{}% · Geräte ›	{}% · Appareils ›	{}% · 设备 ›
+Устройства ›	Devices ›	Dispositivos ›	Geräte ›	Appareils ›	设备 ›
+Нет устройств ›	No Devices ›	Sin dispositivos ›	Keine Geräte ›	Aucun appareil ›	无设备 ›
+Звук недоступен	Sound unavailable	Sonido no disponible	Ton nicht verfügbar	Son indisponible	声音不可用
+Без звука	Muted	Silenciado	Stumm	Muet	已静音
+Служба звука недоступна	Sound service unavailable	El servicio de sonido no está disponible	Audiodienst nicht verfügbar	Service audio indisponible	声音服务不可用
+Звуковая служба недоступна	Sound service unavailable	El servicio de sonido no está disponible	Audiodienst nicht verfügbar	Service audio indisponible	声音服务不可用
+Микрофоны не найдены	No microphones found	No se han encontrado micrófonos	Keine Mikrofone gefunden	Aucun micro trouvé	未找到麦克风
+Служба занята. Повторите действие.	The service is busy. Try again.	El servicio está ocupado. Inténtalo de nuevo.	Der Dienst ist beschäftigt. Versuchen Sie es erneut.	Le service est occupé. Réessayez.	服务繁忙，请重试。
+Сеть занята. Повторите действие.	The network is busy. Try again.	La red está ocupada. Inténtalo de nuevo.	Das Netzwerk ist beschäftigt. Versuchen Sie es erneut.	Le réseau est occupé. Réessayez.	网络繁忙，请重试。
+Bluetooth занят. Повторите действие.	Bluetooth is busy. Try again.	Bluetooth está ocupado. Inténtalo de nuevo.	Bluetooth ist beschäftigt. Versuchen Sie es erneut.	Bluetooth est occupé. Réessayez.	蓝牙繁忙，请重试。
+Звук занят. Повторите действие.	Sound is busy. Try again.	El sonido está ocupado. Inténtalo de nuevo.	Ton ist beschäftigt. Versuchen Sie es erneut.	Le son est occupé. Réessayez.	声音服务繁忙，请重试。
+Служба звука не отвечает	Sound service is not responding	El servicio de sonido no responde	Audiodienst reagiert nicht	Le service audio ne répond pas	声音服务无响应
+Не найден pactl (пакет libpulse)	pactl not found (libpulse package)	No se encontró pactl (paquete libpulse)	pactl nicht gefunden (Paket libpulse)	pactl introuvable (paquet libpulse)	未找到 pactl（libpulse 软件包）
+Не удалось читать ответ звука	Couldn’t read the sound service reply	No se pudo leer la respuesta del sonido	Antwort des Audiodienstes nicht lesbar	Impossible de lire la réponse du service audio	无法读取声音服务响应
+Слишком большой ответ службы звука	Sound service reply is too large	Respuesta del servicio de sonido demasiado grande	Antwort des Audiodienstes zu groß	Réponse du service audio trop volumineuse	声音服务响应过大
+Служба звука отклонила действие	The sound service rejected the action	El servicio de sonido rechazó la acción	Der Audiodienst hat die Aktion abgelehnt	Le service audio a refusé l’action	声音服务拒绝了该操作
+Не удалось дождаться службы звука	Timed out waiting for the sound service	Tiempo de espera agotado con el servicio de sonido	Zeitüberschreitung beim Audiodienst	Délai dépassé pour le service audio	等待声音服务超时
+Некорректный ответ службы звука	Invalid sound service reply	Respuesta del servicio de sonido no válida	Ungültige Antwort des Audiodienstes	Réponse du service audio non valide	声音服务响应无效
+Некорректный список устройств звука	Invalid sound device list	Lista de dispositivos de sonido no válida	Ungültige Liste der Audiogeräte	Liste des périphériques audio non valide	音频设备列表无效
+Устройство без имени	Unnamed device	Dispositivo sin nombre	Unbenanntes Gerät	Appareil sans nom	未命名设备
+Нет громкости устройства	Device has no volume	El dispositivo no tiene volumen	Gerät hat keine Lautstärke	L’appareil n’a pas de volume	设备无音量信息
+Некорректная громкость	Invalid volume	Volumen no válido	Ungültige Lautstärke	Volume non valide	音量无效
+Нет индекса устройства	Device has no index	El dispositivo no tiene índice	Gerät hat keinen Index	L’appareil n’a pas d’index	设备无索引
+Устройство отключено	Device disconnected	Dispositivo desconectado	Gerät getrennt	Appareil déconnecté	设备已断开
+Микрофон отключён	Microphone disconnected	Micrófono desconectado	Mikrofon getrennt	Micro déconnecté	麦克风已断开
+Некорректный список потоков	Invalid stream list	Lista de flujos no válida	Ungültige Stream-Liste	Liste de flux non valide	音频流列表无效
+Устройство выбрано; не все потоки успели перейти	Device selected; not all streams moved yet	Dispositivo seleccionado; no todos los flujos se movieron	Gerät ausgewählt; nicht alle Streams wurden verschoben	Appareil sélectionné ; tous les flux n’ont pas encore basculé	已选择设备；部分音频流尚未切换
+Нет устройства вывода звука	No sound output device	No hay dispositivo de salida de sonido	Kein Audioausgabegerät	Aucun périphérique de sortie audio	无声音输出设备
+Не удалось подписаться на звук	Couldn’t subscribe to sound events	No se pudo suscribir a los eventos de sonido	Audioereignisse konnten nicht abonniert werden	Impossible de s’abonner aux événements audio	无法订阅声音事件
+Не удалось читать события звука	Couldn’t read sound events	No se pudieron leer los eventos de sonido	Audioereignisse konnten nicht gelesen werden	Impossible de lire les événements audio	无法读取声音事件
+Наушники	Headphones	Auriculares	Kopfhörer	Écouteurs	耳机
+Аудиоустройство	Audio Device	Dispositivo de audio	Audiogerät	Appareil audio	音频设备
+Мышь или трекпад	Mouse or Trackpad	Ratón o trackpad	Maus oder Trackpad	Souris ou trackpad	鼠标或触控板
+Геймпад	Game Controller	Mando	Gamecontroller	Manette	游戏手柄
+Телефон	Phone	Teléfono	Telefon	Téléphone	手机
+Устройство Bluetooth	Bluetooth Device	Dispositivo Bluetooth	Bluetooth-Gerät	Appareil Bluetooth	蓝牙设备
+Служба недоступна	Service unavailable	Servicio no disponible	Dienst nicht verfügbar	Service indisponible	服务不可用
+Нет адаптера	No adapter	Sin adaptador	Kein Adapter	Aucun adaptateur	无适配器
+Служба Bluetooth (BlueZ) недоступна	Bluetooth service (BlueZ) unavailable	El servicio Bluetooth (BlueZ) no está disponible	Bluetooth-Dienst (BlueZ) nicht verfügbar	Service Bluetooth (BlueZ) indisponible	蓝牙服务（BlueZ）不可用
+Bluetooth-адаптер не найден	Bluetooth adapter not found	No se encontró el adaptador Bluetooth	Bluetooth-Adapter nicht gefunden	Adaptateur Bluetooth introuvable	未找到蓝牙适配器
+Bluetooth-адаптер недоступен	Bluetooth adapter unavailable	Adaptador Bluetooth no disponible	Bluetooth-Adapter nicht verfügbar	Adaptateur Bluetooth indisponible	蓝牙适配器不可用
+Включите Bluetooth перед подключением	Turn on Bluetooth before connecting	Activa Bluetooth antes de conectar	Schalten Sie Bluetooth vor dem Verbinden ein	Activez Bluetooth avant de vous connecter	连接前请先开启蓝牙
+Список устройств Bluetooth изменился. Выберите устройство снова.	The Bluetooth device list changed. Choose the device again.	La lista de dispositivos Bluetooth cambió. Vuelve a elegir el dispositivo.	Die Bluetooth-Geräteliste hat sich geändert. Wählen Sie das Gerät erneut.	La liste des appareils Bluetooth a changé. Choisissez à nouveau l’appareil.	蓝牙设备列表已更改，请重新选择设备。
+Устройство недоступно	Device unavailable	Dispositivo no disponible	Gerät nicht verfügbar	Appareil indisponible	设备不可用
+Не удалось выполнить сопряжение с устройством Bluetooth.	Couldn’t pair with the Bluetooth device.	No se pudo enlazar con el dispositivo Bluetooth.	Kopplung mit dem Bluetooth-Gerät fehlgeschlagen.	Impossible de jumeler l’appareil Bluetooth.	无法与蓝牙设备配对。
+Ключ сопряжения отклонён устройством. Нажмите «Забыть», переведите аксессуар в режим сопряжения и подключите заново.	The pairing key was rejected by the device. Click “Forget”, put the accessory in pairing mode, and connect again.	El dispositivo rechazó la clave de enlace. Haz clic en «Olvidar», pon el accesorio en modo de emparejamiento y vuelve a conectar.	Der Kopplungsschlüssel wurde vom Gerät abgelehnt. Klicken Sie auf „Ignorieren“, versetzen Sie das Zubehör in den Kopplungsmodus und verbinden Sie es erneut.	La clé de jumelage a été refusée par l’appareil. Cliquez sur « Oublier », mettez l’accessoire en mode jumelage et reconnectez-le.	设备拒绝了配对密钥。请点击“忽略”，将配件设为配对模式后重新连接。
+Устройство уже отключено	Device is already disconnected	El dispositivo ya está desconectado	Gerät ist bereits getrennt	L’appareil est déjà déconnecté	设备已断开连接
+Сохранённое устройство уже удалено	The saved device was already removed	El dispositivo guardado ya se eliminó	Das gespeicherte Gerät wurde bereits entfernt	L’appareil enregistré a déjà été supprimé	已保存的设备已被移除
+Некорректный путь	Invalid path	Ruta no válida	Ungültiger Pfad	Chemin non valide	路径无效
+BlueZ отклонил действие. Проверьте, что устройство включено и находится рядом.	BlueZ rejected the action. Make sure the device is on and nearby.	BlueZ rechazó la acción. Comprueba que el dispositivo esté encendido y cerca.	BlueZ hat die Aktion abgelehnt. Prüfen Sie, ob das Gerät eingeschaltet und in der Nähe ist.	BlueZ a refusé l’action. Vérifiez que l’appareil est allumé et à proximité.	BlueZ 拒绝了该操作。请确认设备已开启并在附近。
+Служба Bluetooth недоступна	Bluetooth service unavailable	El servicio Bluetooth no está disponible	Bluetooth-Dienst nicht verfügbar	Service Bluetooth indisponible	蓝牙服务不可用
+Открытая	Open	Abierta	Offen	Ouvert	开放
+Заблокирован	Blocked	Bloqueado	Gesperrt	Bloqué	已阻止
+Выключен	Off	Desactivado	Aus	Désactivé	已关闭
+Не подключён	Not connected	Sin conexión	Nicht verbunden	Non connecté	未连接
+# ── Desktop, Dock, menus, shell ──
+Ярлык не создан	Shortcut not created	No se creó el acceso directo	Verknüpfung nicht erstellt	Raccourci non créé	未创建快捷方式
+«{}» — встроенное окно Пёрышка	“{}” is a built-in Umi window	«{}» es una ventana integrada de Umi	„{}“ ist ein integriertes Umi-Fenster	« {} » est une fenêtre intégrée de Umi	“{}”是Umi的内置窗口
+Ярлык не запущен	Shortcut not launched	No se abrió el acceso directo	Verknüpfung nicht gestartet	Raccourci non lancé	未启动快捷方式
+«{}» не помечен как исполняемый. Разрешите запуск в его свойствах.	“{}” is not marked as executable. Allow launching in its properties.	«{}» no está marcado como ejecutable. Permite su ejecución en sus propiedades.	„{}“ ist nicht als ausführbar markiert. Erlauben Sie das Starten in den Eigenschaften.	« {} » n’est pas exécutable. Autorisez son lancement dans ses propriétés.	“{}”未标记为可执行。请在其属性中允许运行。
+Показать в «Файлах»	Show in Files	Mostrar en Archivos	In „Dateien“ zeigen	Afficher dans Fichiers	在“文件”中显示
+Переименовать…	Rename…	Cambiar nombre…	Umbenennen …	Renommer…	重命名…
+Скопировать	Copy	Copiar	Kopieren	Copier	拷贝
+Вставить	Paste	Pegar	Einsetzen	Coller	粘贴
+Открыть «Рабочий стол» в «Файлах»	Open Desktop in Files	Abrir Escritorio en Archivos	Schreibtisch in „Dateien“ öffnen	Ouvrir Bureau dans Fichiers	在“文件”中打开桌面
+Открыть в терминале	Open in Terminal	Abrir en Terminal	Im Terminal öffnen	Ouvrir dans le Terminal	在终端中打开
+Упорядочить значки	Clean Up	Ordenar	Aufräumen	Ranger	整理
+Сменить обои	Change Wallpaper…	Cambiar fondo de pantalla…	Hintergrundbild ändern …	Changer le fond d’écran…	更改墙纸…
+Удалено из Dock	Removed from Dock	Eliminado del Dock	Aus dem Dock entfernt	Supprimé du Dock	已从程序坞移除
+Очистить Корзину…	Empty Trash…	Vaciar Papelera…	Papierkorb entleeren …	Vider la corbeille…	清倒废纸篓…
+Открепить от Dock	Remove from Dock	Eliminar del Dock	Aus dem Dock entfernen	Supprimer du Dock	从程序坞中移除
+Закрепить в Dock	Keep in Dock	Mantener en el Dock	Im Dock behalten	Garder dans le Dock	在程序坞中保留
+Завершить	Quit	Salir	Beenden	Quitter	退出
+✓ Заблокировать Dock	✓ Lock Dock	✓ Bloquear Dock	✓ Dock fixieren	✓ Verrouiller le Dock	✓ 锁定程序坞
+Заблокировать Dock	Lock Dock	Bloquear Dock	Dock fixieren	Verrouiller le Dock	锁定程序坞
+Запуск: {}	Opening {}	Abriendo {}	{} wird geöffnet	Ouverture de {}	正在打开 {}
+Команда `{}` запущена на {}	Command `{}` started on {}	Comando `{}` iniciado en {}	Befehl `{}` auf {} gestartet	Commande `{}` lancée sur {}	已在 {1} 上启动命令 `{0}`
+Не удалось запустить {}	Couldn’t open {}	No se pudo abrir {}	{} konnte nicht geöffnet werden	Impossible d’ouvrir {}	无法打开 {}
+Проверьте наличие пакета `{}` в системе	Check that the `{}` package is installed	Comprueba que el paquete `{}` esté instalado	Prüfen Sie, ob das Paket `{}` installiert ist	Vérifiez que le paquet `{}` est installé	请检查是否已安装 `{}` 软件包
+Масштаб HiDPI Retina: {}%	HiDPI Retina scale: {}%	Escala HiDPI Retina: {}%	HiDPI-Retina-Skalierung: {}%	Échelle HiDPI Retina : {}%	HiDPI Retina 缩放：{}%
+Векторный интерфейс и wp_fractional_scale_v1 обновлены на лету	Vector UI and wp_fractional_scale_v1 updated live	Interfaz vectorial y wp_fractional_scale_v1 actualizadas al momento	Vektor-UI und wp_fractional_scale_v1 live aktualisiert	Interface vectorielle et wp_fractional_scale_v1 mises à jour à la volée	矢量界面和 wp_fractional_scale_v1 已实时更新
+Горячие клавиши	Keyboard Shortcuts	Atajos de teclado	Tastaturkurzbefehle	Raccourcis clavier	键盘快捷键
+Super+Space поиск • Super+A приложения • Alt+Tab • Alt+` окна программы • Ctrl+Alt+←/→ столы • Ctrl+Alt+↑ Mission Control • Super+Q/W/H/M/F	Super+Space Search • Super+A Apps • Alt+Tab • Alt+` App Windows • Ctrl+Alt+←/→ Desktops • Ctrl+Alt+↑ Mission Control • Super+Q/W/H/M/F	Super+Espacio Buscar • Super+A Apps • Alt+Tab • Alt+` Ventanas de la app • Ctrl+Alt+←/→ Escritorios • Ctrl+Alt+↑ Mission Control • Super+Q/W/H/M/F	Super+Leertaste Suche • Super+A Apps • Alt+Tab • Alt+` App-Fenster • Ctrl+Alt+←/→ Schreibtische • Ctrl+Alt+↑ Mission Control • Super+Q/W/H/M/F	Super+Espace Recherche • Super+A Apps • Alt+Tab • Alt+` Fenêtres de l’app • Ctrl+Alt+←/→ Bureaux • Ctrl+Alt+↑ Mission Control • Super+Q/W/H/M/F	Super+Space 搜索 • Super+A 应用 • Alt+Tab • Alt+` 应用窗口 • Ctrl+Alt+←/→ 桌面 • Ctrl+Alt+↑ 调度中心 • Super+Q/W/H/M/F
+Оболочка перезагружена	Shell reloaded	Interfaz recargada	Shell neu geladen	Interface rechargée	外壳已重新载入
+Список приложений, иконки и оформление обновлены без закрытия окон	App list, icons and appearance updated without closing windows	Lista de apps, iconos y aspecto actualizados sin cerrar ventanas	App-Liste, Symbole und Erscheinungsbild aktualisiert, ohne Fenster zu schließen	Liste des apps, icônes et apparence mises à jour sans fermer les fenêtres	已更新应用列表、图标和外观，无需关闭窗口
+Нет пунктов	No Items	Sin elementos	Keine Objekte	Aucun élément	无项目
+Загрузка…	Loading…	Cargando…	Wird geladen …	Chargement…	正在载入…
+{} мин назад	{} min ago	hace {} min	vor {} Min.	il y a {} min	{} 分钟前
+вчера	yesterday	ayer	gestern	hier	昨天
+Поиск Spotlight	Spotlight Search	Búsqueda de Spotlight	Spotlight-Suche	Recherche Spotlight	聚焦搜索
+Рабочий стол {}	Desktop {}	Escritorio {}	Schreibtisch {}	Bureau {}	桌面 {}
+Разработка Пёрышко DE на ходу	Developing Umi on the go	Desarrollo de Umi sobre la marcha	Umi unterwegs entwickeln	Développement de Umi en direct	随时开发Umi桌面
+# ── Authentication & lock ──
+«{}» хочет внести изменения	“{}” wants to make changes	«{}» quiere realizar cambios	„{}“ möchte Änderungen vornehmen	« {} » veut apporter des modifications	“{}”想要进行更改
+Требуется подтверждение	Authentication Required	Se requiere autenticación	Authentifizierung erforderlich	Authentification requise	需要验证
+Действие: {}	Action: {}	Acción: {}	Aktion: {}	Action : {}	操作：{}
+Команда	Command	Comando	Befehl	Commande	命令
+Пароль	Password	Contraseña	Passwort	Mot de passe	密码
+Скрыть подробности	Hide Details	Ocultar detalles	Details ausblenden	Masquer les détails	隐藏详细信息
+Проверка…	Checking…	Comprobando…	Wird geprüft …	Vérification…	正在验证…
+Разрешить	Allow	Permitir	Erlauben	Autoriser	允许
+Неверный пароль. Попробуйте ещё раз.	Incorrect password. Try again.	Contraseña incorrecta. Inténtalo de nuevo.	Falsches Passwort. Versuchen Sie es erneut.	Mot de passe incorrect. Réessayez.	密码不正确，请重试。
+Отменено пользователем	Cancelled by user	Cancelado por el usuario	Vom Benutzer abgebrochen	Annulé par l’utilisateur	已被用户取消
+Установите службу PAM feather-lock	Install the feather-lock PAM service	Instala el servicio PAM feather-lock	Installieren Sie den PAM-Dienst feather-lock	Installez le service PAM feather-lock	请安装 feather-lock PAM 服务
+Не удалось определить учётную запись	Couldn’t determine the user account	No se pudo determinar la cuenta	Benutzeraccount konnte nicht ermittelt werden	Impossible de déterminer le compte	无法确定用户账户
+Не найдена библиотека PAM	PAM library not found	No se encontró la biblioteca PAM	PAM-Bibliothek nicht gefunden	Bibliothèque PAM introuvable	未找到 PAM 库
+PAM недоступен	PAM unavailable	PAM no disponible	PAM nicht verfügbar	PAM indisponible	PAM 不可用
+Не удалось начать проверку PAM	Couldn’t start PAM authentication	No se pudo iniciar la autenticación PAM	PAM-Authentifizierung konnte nicht gestartet werden	Impossible de démarrer l’authentification PAM	无法开始 PAM 验证
+Введите пароль вашей учётной записи	Enter your account password	Introduce la contraseña de tu cuenta	Geben Sie Ihr Accountpasswort ein	Saisissez le mot de passe de votre compte	输入您的账户密码
+Включён Caps Lock	Caps Lock is on	Bloq Mayús activado	Feststelltaste aktiv	Verr. Maj activé	大写锁定已开启
+Неверный пароль или вход недоступен	Incorrect password or login unavailable	Contraseña incorrecta o inicio de sesión no disponible	Falsches Passwort oder Anmeldung nicht verfügbar	Mot de passe incorrect ou connexion indisponible	密码不正确或无法登录
+Не удалось начать проверку	Couldn’t start authentication	No se pudo iniciar la autenticación	Authentifizierung konnte nicht gestartet werden	Impossible de démarrer l’authentification	无法开始验证
+видеокарта не найдена	no graphics card found	no se encontró la tarjeta gráfica	keine Grafikkarte gefunden	aucune carte graphique trouvée	未找到显卡
+нет подключённого монитора	no monitor connected	no hay ningún monitor conectado	kein Monitor angeschlossen	aucun écran branché	未连接显示器
+# ── Screenshots, screen recording, trash ──
+Записи экрана	Screen Recordings	Grabaciones de pantalla	Bildschirmaufnahmen	Enregistrements d’écran	屏幕录制
+Не удалось запустить поток кодирования видео	Couldn’t start the video encoder thread	No se pudo iniciar el codificador de vídeo	Video-Encoder konnte nicht gestartet werden	Impossible de démarrer l’encodeur vidéo	无法启动视频编码线程
+Не удалось сохранить видеофайл	Couldn’t save the video file	No se pudo guardar el vídeo	Videodatei konnte nicht gesichert werden	Impossible d’enregistrer la vidéo	无法保存视频文件
+Сохранено в файл {} ({} с)	Saved to {} ({} s)	Guardado en {} ({} s)	Gesichert unter {} ({} s)	Enregistré dans {} ({} s)	已保存到 {}（{} 秒）
+Снимок экрана	Screenshot	Captura de pantalla	Bildschirmfoto	Capture d’écran	截屏
+Не удалось прочитать изображение	Couldn’t read the image	No se pudo leer la imagen	Bild konnte nicht gelesen werden	Impossible de lire l’image	无法读取图像
+Не удалось запустить сохранение	Couldn’t start saving	No se pudo iniciar el guardado	Sichern konnte nicht gestartet werden	Impossible de lancer l’enregistrement	无法开始保存
+Не удалось закодировать PNG	Couldn’t encode PNG	No se pudo codificar el PNG	PNG konnte nicht kodiert werden	Impossible d’encoder le PNG	无法编码 PNG
+В буфере обмена и в файле {}	Copied to the clipboard and saved to {}	Copiada al portapapeles y guardada en {}	In der Zwischenablage und unter {} gesichert	Copiée dans le presse-papiers et enregistrée dans {}	已拷贝到剪贴板并保存到 {}
+Скопирован в буфер обмена	Copied to the clipboard	Copiada al portapapeles	In die Zwischenablage kopiert	Copiée dans le presse-papiers	已拷贝到剪贴板
+Корзина очищена не полностью	Trash was not fully emptied	La papelera no se vació por completo	Papierkorb wurde nicht vollständig entleert	La corbeille n’a pas été entièrement vidée	废纸篓未完全清倒
+Не удалось удалить объектов: {}	Couldn’t delete {} items	No se pudieron eliminar {} elementos	{} Objekte konnten nicht gelöscht werden	Impossible de supprimer {} éléments	有 {} 个项目无法删除
+Не все объекты перемещены в Корзину	Not all items were moved to the Trash	No todos los elementos se movieron a la papelera	Nicht alle Objekte wurden in den Papierkorb gelegt	Tous les éléments n’ont pas été placés dans la corbeille	并非所有项目都已移到废纸篓
+Ошибок: {}	Errors: {}	Errores: {}	Fehler: {}	Erreurs : {}	错误：{}
+Удалить объекты из Корзины безвозвратно?	Permanently erase the items in the Trash?	¿Eliminar definitivamente los elementos de la papelera?	Objekte im Papierkorb endgültig löschen?	Supprimer définitivement les éléments de la corbeille ?	要永久抹掉废纸篓中的项目吗？
+Это действие нельзя отменить.	You can’t undo this action.	Esta acción no se puede deshacer.	Dieser Vorgang kann nicht widerrufen werden.	Cette action est irréversible.	此操作无法撤销。
+# ── Files & pickers ──
+Слишком большой запрос выбора файла	The file chooser request is too large	La solicitud del selector de archivos es demasiado grande	Die Dateiauswahl-Anfrage ist zu groß	La demande du sélecteur de fichiers est trop volumineuse	文件选择请求过大
+Неверный путь	Invalid path	Ruta no válida	Ungültiger Pfad	Chemin non valide	路径无效
+Сохранить файл	Save File	Guardar archivo	Datei sichern	Enregistrer le fichier	存储文件
+Выберите файл	Choose a File	Elige un archivo	Datei auswählen	Choisissez un fichier	选择文件
+Не удалось открыть Файлы: {}	Couldn’t open Files: {}	No se pudo abrir Archivos: {}	„Dateien“ konnte nicht geöffnet werden: {}	Impossible d’ouvrir Fichiers : {}	无法打开“文件”：{}
+Не удалось передать запрос Файлам	Couldn’t send the request to Files	No se pudo enviar la solicitud a Archivos	Anfrage konnte nicht an „Dateien“ gesendet werden	Impossible d’envoyer la demande à Fichiers	无法将请求发送给“文件”
+Диалог выбора файла завершился с ошибкой	The file chooser failed	El selector de archivos falló	Die Dateiauswahl ist fehlgeschlagen	Le sélecteur de fichiers a échoué	文件选择器出错
+Домой	Home	Inicio	Benutzerordner	Départ	个人
+Компьютер	Computer	Ordenador	Computer	Ordinateur	电脑
+Места	Locations	Ubicaciones	Orte	Emplacements	位置
+байт	bytes	bytes	Byte	octets	字节
+{} байт	{} bytes	{} bytes	{} Byte	{} octets	{} 字节
+{} КБ	{} KB	{} KB	{} KB	{} Ko	{} KB
+Сегодня, {}	Today, {}	Hoy, {}	Heute, {}	Aujourd’hui, {}	今天 {}
+Вчера, {}	Yesterday, {}	Ayer, {}	Gestern, {}	Hier, {}	昨天 {}
+Вчера	Yesterday	Ayer	Gestern	Hier	昨天
+Перемещение	Moving	Moviendo	Bewegen	Déplacement	正在移动
+Копирование	Copying	Copiando	Kopieren	Copie	正在拷贝
+Перемещение в Корзину	Moving to Trash	Moviendo a la papelera	In den Papierkorb legen	Placement dans la corbeille	正在移到废纸篓
+Возврат из Корзины	Putting Back	Recuperando	Zurücklegen	Remise en place	正在放回原处
+Удаление	Deleting	Eliminando	Löschen	Suppression	正在删除
+Очистка Корзины	Emptying Trash	Vaciando la papelera	Papierkorb wird entleert	Vidage de la corbeille	正在清倒废纸篓
+Ссылка	Alias	Alias	Alias	Alias	替身
+{} — Файлы	{} — Files	{} — Archivos	{} — Dateien	{} — Fichiers	{} — 文件
+Введите имя файла без символа /	Enter a file name without “/”	Introduce un nombre sin «/»	Dateiname ohne „/“ eingeben	Saisissez un nom sans « / »	请输入不含“/”的文件名
+Можно выбрать не более 64 папок	You can select up to 64 folders	Puedes seleccionar hasta 64 carpetas	Sie können bis zu 64 Ordner auswählen	Vous pouvez sélectionner jusqu’à 64 dossiers	最多可选择 64 个文件夹
+Можно выбрать не более 64 файлов	You can select up to 64 files	Puedes seleccionar hasta 64 archivos	Sie können bis zu 64 Dateien auswählen	Vous pouvez sélectionner jusqu’à 64 fichiers	最多可选择 64 个文件
+Тип файлов: {}  ▾	File type: {}  ▾	Tipo de archivo: {}  ▾	Dateityp: {}  ▾	Type de fichier : {}  ▾	文件类型：{}  ▾
+Проверка файла…	Checking file…	Comprobando archivo…	Datei wird geprüft …	Vérification du fichier…	正在检查文件…
+Файл существует. Заменить?	The file already exists. Replace it?	El archivo ya existe. ¿Reemplazarlo?	Die Datei existiert bereits. Ersetzen?	Le fichier existe déjà. Le remplacer ?	文件已存在。要替换吗？
+Выбрано: {}	Selected: {}	Seleccionado: {}	Ausgewählt: {}	Sélection : {}	已选择：{}
+Не удалось открыть предпросмотр: {}	Couldn’t open the preview: {}	No se pudo abrir la vista previa: {}	Vorschau konnte nicht geöffnet werden: {}	Impossible d’ouvrir l’aperçu : {}	无法打开预览：{}
+Предпросмотр этого объекта недоступен	No preview available for this item	No hay vista previa para este elemento	Für dieses Objekt ist keine Vorschau verfügbar	Aucun aperçu disponible pour cet élément	此项目无法预览
+Файл изменился во время открытия	The file changed while opening	El archivo cambió mientras se abría	Die Datei wurde beim Öffnen geändert	Le fichier a changé pendant l’ouverture	文件在打开时发生了更改
+Изображение слишком велико для быстрого просмотра	The image is too large for Quick Look	La imagen es demasiado grande para la vista rápida	Das Bild ist zu groß für die Übersicht	L’image est trop volumineuse pour Coup d’œil	图像过大，无法快速查看
+Пустое изображение	Empty image	Imagen vacía	Leeres Bild	Image vide	空图像
+Повреждённый SVG-файл	Damaged SVG file	Archivo SVG dañado	Beschädigte SVG-Datei	Fichier SVG endommagé	SVG 文件已损坏
+{} копия	{} copy	{} copia	{} Kopie	{} copie	{} 副本
+# ── Notes / Preview ──
+Нет дополнительного текста	No additional text	Sin texto adicional	Kein weiterer Text	Aucun texte supplémentaire	无附加文本
+Выберите заметку или создайте новую (Ctrl+N)	Select a note or create a new one (Ctrl+N)	Selecciona una nota o crea una nueva (Ctrl+N)	Wählen Sie eine Notiz aus oder erstellen Sie eine neue (Ctrl+N)	Sélectionnez une note ou créez-en une (Ctrl+N)	选择备忘录或新建一个（Ctrl+N）
+Заголовок	Title	Título	Titel	Titre	标题
+{} × {} пикс.	{} × {} px	{} × {} px	{} × {} px	{} × {} px	{} × {} 像素
+Не удалось открыть документ: {}	Couldn’t open the document: {}	No se pudo abrir el documento: {}	Dokument konnte nicht geöffnet werden: {}	Impossible d’ouvrir le document : {}	无法打开文档：{}
+Выбрана папка, а не файл	A folder was selected, not a file	Se seleccionó una carpeta, no un archivo	Ein Ordner wurde ausgewählt, keine Datei	Un dossier a été sélectionné, pas un fichier	选择的是文件夹而不是文件
+Объект не является обычным файлом	The item is not a regular file	El elemento no es un archivo normal	Das Objekt ist keine normale Datei	L’élément n’est pas un fichier ordinaire	该项目不是普通文件
+PDF-документ превышает лимит 64 МБ	The PDF exceeds the 64 MB limit	El PDF supera el límite de 64 MB	Das PDF überschreitet das Limit von 64 MB	Le PDF dépasse la limite de 64 Mo	PDF 超过 64 MB 限制
+SVG-файл слишком велик	The SVG file is too large	El archivo SVG es demasiado grande	Die SVG-Datei ist zu groß	Le fichier SVG est trop volumineux	SVG 文件过大
+Изображение превышает лимит 48 МБ	The image exceeds the 48 MB limit	La imagen supera el límite de 48 MB	Das Bild überschreitet das Limit von 48 MB	L’image dépasse la limite de 48 Mo	图像超过 48 MB 限制
+Неподдерживаемый формат файла	Unsupported file format	Formato de archivo no compatible	Nicht unterstütztes Dateiformat	Format de fichier non pris en charge	不支持的文件格式
+Недопустимый размер изображения	Invalid image size	Tamaño de imagen no válido	Ungültige Bildgröße	Taille d’image non valide	图像尺寸无效
+Не удалось создать буфер SVG	Couldn’t create the SVG buffer	No se pudo crear el búfer SVG	SVG-Puffer konnte nicht erstellt werden	Impossible de créer le tampon SVG	无法创建 SVG 缓冲区
+Файл не является документом PDF	The file is not a PDF document	El archivo no es un documento PDF	Die Datei ist kein PDF-Dokument	Le fichier n’est pas un document PDF	该文件不是 PDF 文档
+Не удалось создать буфер страницы PDF	Couldn’t create the PDF page buffer	No se pudo crear el búfer de la página PDF	PDF-Seitenpuffer konnte nicht erstellt werden	Impossible de créer le tampon de page PDF	无法创建 PDF 页面缓冲区
+PDF · Страница {}	PDF · Page {}	PDF · Página {}	PDF · Seite {}	PDF · Page {}	PDF · 第 {} 页
+Страница {}	Page {}	Página {}	Seite {}	Page {}	第 {} 页
+{} — Просмотр	{} — Preview	{} — Vista Previa	{} — Vorschau	{} — Aperçu	{} — 预览
+Открыть в Просмотре	Open in Preview	Abrir en Vista Previa	In Vorschau öffnen	Ouvrir dans Aperçu	在“预览”中打开
+Изображения и PDF	Images and PDF	Imágenes y PDF	Bilder und PDF	Images et PDF	图像和 PDF
+Нет совпадений	No matches	Sin coincidencias	Keine Treffer	Aucune correspondance	无匹配项
+# ── Labels ──
+{} ({} %)	{} ({} %)	{} ({} %)	{} ({} %)	{} ({} %)	{}（{}%）
+Вкл.	On	Sí	Ein	Oui	开
+Выкл.	Off	No	Aus	Non	关
+Tahoe День	Tahoe Day	Tahoe Día	Tahoe Tag	Tahoe Jour	Tahoe 白天
+Tahoe Ночь	Tahoe Night	Tahoe Noche	Tahoe Nacht	Tahoe Nuit	Tahoe 夜晚
+Русский	Russian	Ruso	Russisch	Russe	俄语
+Английский	English	Inglés	Englisch	Anglais	英语
+Испанский	Spanish	Español	Spanisch	Espagnol	西班牙语
+Немецкий	German	Alemán	Deutsch	Allemand	德语
+Французский	French	Francés	Französisch	Français	法语
+Китайский	Chinese	Chino	Chinesisch	Chinois	中文
+Встроенные динамики	Built-in Speakers	Altavoces integrados	Integrierte Lautsprecher	Haut-parleurs intégrés	内建扬声器
+Встроенный микрофон	Built-in Microphone	Micrófono integrado	Integriertes Mikrofon	Micro intégré	内建麦克风
+Подключение…	Connecting…	Conectando…	Verbinden …	Connexion…	正在连接…
+копия	copy	copia	Kopie	copie	副本
+%Y-%m-%d в %H.%M.%S	%Y-%m-%d at %H.%M.%S	%Y-%m-%d a las %H.%M.%S	%Y-%m-%d um %H.%M.%S	%Y-%m-%d à %H.%M.%S	%Y-%m-%d %H.%M.%S
+Запись экрана	Screen Recording	Grabación de pantalla	Bildschirmaufnahme	Enregistrement de l’écran	屏幕录制
+{} рад	{} rad	{} rad	{} rad	{} rad	{} 弧度
+Переключатель включает автоподключение к сети. «Забыть» удаляет профиль и пароль из NetworkManager.	The switch turns on Auto-Join for the network. Forget removes the profile and password from NetworkManager.	El interruptor activa la conexión automática. «Olvidar» elimina el perfil y la contraseña de NetworkManager.	Der Schalter aktiviert das automatische Verbinden. „Ignorieren“ entfernt Profil und Passwort aus NetworkManager.	L’interrupteur active la connexion automatique. « Oublier » supprime le profil et le mot de passe de NetworkManager.	开关用于启用自动加入。“忽略”会从 NetworkManager 中删除配置和密码。
+# ── Package installer (umi-installer) ──
+Установка программы	Install Software	Instalar software	Software installieren	Installer un logiciel	安装软件
+Ожидание пароля администратора…	Waiting for the administrator password…	Esperando la contraseña de administrador…	Warten auf das Administratorpasswort …	En attente du mot de passe administrateur…	正在等待管理员密码…
+Установка отменена	Installation cancelled	Instalación cancelada	Installation abgebrochen	Installation annulée	安装已取消
+Переустановить	Reinstall	Reinstalar	Neu installieren	Réinstaller	重新安装
+Установить старую версию	Install Older Version	Instalar versión anterior	Ältere Version installieren	Installer l’ancienne version	安装旧版本
+Повторить	Try Again	Reintentar	Erneut versuchen	Réessayer	重试
+Версия	Version	Versión	Version	Version	版本
+Разработчик:	Developer:	Desarrollador:	Entwickler:	Développeur :	开发者：
+Эта версия уже установлена	This version is already installed	Esta versión ya está instalada	Diese Version ist bereits installiert	Cette version est déjà installée	此版本已安装
+Будет обновлена версия	Updates the installed version	Se actualizará la versión	Aktualisiert die installierte Version	Met à jour la version	将更新已安装的版本
+Установлена более новая версия	A newer version is installed:	Hay una versión más reciente instalada:	Eine neuere Version ist installiert:	Une version plus récente est installée :	已安装较新版本：
+Установка…	Installing…	Instalando…	Installieren …	Installation…	正在安装…
+установлена	is installed	está instalado	ist installiert	est installé	已安装
+Откройте пакет .deb из браузера или Файлов	Open a .deb package from the browser or Files	Abre un paquete .deb desde el navegador o Archivos	Öffne ein .deb-Paket aus dem Browser oder Dateien	Ouvrez un paquet .deb depuis le navigateur ou Fichiers	从浏览器或“文件”打开 .deb 软件包
+Это не пакет .deb, или файл повреждён	This is not a .deb package, or the file is damaged	No es un paquete .deb o el archivo está dañado	Dies ist kein .deb-Paket oder die Datei ist beschädigt	Ce n’est pas un paquet .deb, ou le fichier est endommagé	这不是 .deb 软件包，或文件已损坏
+Не найдена программа dpkg-deb	dpkg-deb was not found	No se encontró dpkg-deb	dpkg-deb wurde nicht gefunden	dpkg-deb est introuvable	未找到 dpkg-deb
+Нет прав администратора, или пароль не принят	No administrator rights, or the password was not accepted	Sin permisos de administrador o contraseña no aceptada	Keine Administratorrechte oder Passwort nicht akzeptiert	Pas de droits administrateur, ou mot de passe refusé	没有管理员权限，或密码未被接受
+Установка не удалась	Installation failed	La instalación falló	Installation fehlgeschlagen	L’installation a échoué	安装失败
+Не найдена программа pkexec (пакет pkexec)	pkexec was not found (package pkexec)	No se encontró pkexec (paquete pkexec)	pkexec wurde nicht gefunden (Paket pkexec)	pkexec est introuvable (paquet pkexec)	未找到 pkexec（pkexec 软件包）
+Не удалось прочитать пакет: {}	Could not read the package: {}	No se pudo leer el paquete: {}	Paket konnte nicht gelesen werden: {}	Impossible de lire le paquet : {}	无法读取软件包：{}
+Ошибка в сценарии установки пакета {}	The package installation script of {} failed	Falló el script de instalación del paquete {}	Das Installationsskript des Pakets {} ist fehlgeschlagen	Le script d’installation du paquet {} a échoué	软件包 {} 的安装脚本失败
+Ошибка в сценарии установки пакета	The package installation script failed	Falló el script de instalación del paquete	Das Installationsskript des Pakets ist fehlgeschlagen	Le script d’installation du paquet a échoué	软件包安装脚本失败
+Вместе с ним будет установлено пакетов: {}	Packages installed along with it: {}	Paquetes que se instalarán con él: {}	Mitinstallierte Pakete: {}	Paquets installés avec lui : {}	将一同安装的软件包：{}
+Пакет не подходит для этой системы, нет: {}	This package does not fit this system, missing: {}	Este paquete no es compatible con este sistema, falta: {}	Dieses Paket passt nicht zu diesem System, es fehlt: {}	Ce paquet ne convient pas à ce système, il manque : {}	此软件包不适用于本系统，缺少：{}
+Проверка совместимости…	Checking compatibility…	Comprobando la compatibilidad…	Kompatibilität wird geprüft …	Vérification de la compatibilité…	正在检查兼容性…
+и ещё	and	y	und	et	以及
+apt не может установить этот пакет	apt cannot install this package	apt no puede instalar este paquete	apt kann dieses Paket nicht installieren	apt ne peut pas installer ce paquet	apt 无法安装此软件包
+Не найдена программа apt-get	apt-get was not found	No se encontró apt-get	apt-get wurde nicht gefunden	apt-get est introuvable	未找到 apt-get
+Сжать «{}»	Compress “{}”	Comprimir «{}»	„{}“ komprimieren	Compresser « {} »	压缩“{}”
+Сжать объекты ({})	Compress {} Items	Comprimir {} elementos	{} Objekte komprimieren	Compresser {} éléments	压缩 {} 个项目
+Распаковать	Extract	Extraer	Entpacken	Extraire	解压
+Сжатие…	Compressing…	Comprimiendo…	Komprimieren …	Compression…	正在压缩…
+Распаковка…	Extracting…	Extrayendo…	Entpacken …	Extraction…	正在解压…
+Распаковка «{}»…	Extracting “{}”…	Extrayendo «{}»…	„{}“ wird entpackt …	Extraction de « {} »…	正在解压“{}”…
+Создан архив «{}»	Created archive “{}”	Archivo «{}» creado	Archiv „{}“ erstellt	Archive « {} » créée	已创建归档“{}”
+Распаковано: «{}»	Extracted: “{}”	Extraído: «{}»	Entpackt: „{}“	Extrait : « {} »	已解压：“{}”
+# ── Store (umi-store) ──
+Магазин	Store	Tienda	Store	Boutique	应用商店
+Каталог программ: поиск, установка и удаление	Catalog of apps: search, install and remove	Catálogo de aplicaciones: buscar, instalar y quitar	Programmkatalog: suchen, installieren und entfernen	Catalogue d’applications : rechercher, installer et supprimer	应用目录：搜索、安装和移除
+Главная	Discover	Inicio	Entdecken	Découvrir	发现
+Интернет	Internet	Internet	Internet	Internet	互联网
+Офис	Office	Oficina	Büro	Bureautique	办公
+Графика и фото	Graphics & Photo	Gráficos y fotos	Grafik & Foto	Graphisme et photo	图形和照片
+Музыка и видео	Music & Video	Música y vídeo	Musik & Video	Musique et vidéo	音乐和视频
+Игры	Games	Juegos	Spiele	Jeux	游戏
+Разработка	Development	Desarrollo	Entwicklung	Développement	开发
+Образование и наука	Education & Science	Educación y ciencia	Bildung & Wissenschaft	Éducation et science	教育和科学
+Утилиты	Utilities	Utilidades	Dienstprogramme	Utilitaires	实用工具
+Система	System	Sistema	System	Système	系统
+Установленные	Installed	Instaladas	Installiert	Installées	已安装
+Поиск	Search	Buscar	Suche	Recherche	搜索
+Поиск:	Search:	Buscar:	Suche:	Recherche :	搜索：
+Поиск программ	Search Apps	Buscar aplicaciones	Apps suchen	Rechercher des apps	搜索应用
+Загрузка каталога…	Loading the catalog…	Cargando el catálogo…	Katalog wird geladen …	Chargement du catalogue…	正在加载目录…
+Каталог программ пуст	The catalog of apps is empty	El catálogo de aplicaciones está vacío	Der Programmkatalog ist leer	Le catalogue d’applications est vide	应用目录为空
+Он появится после обновления списков программ: sudo apt update (нужен пакет appstream)	It appears after the package lists are updated: sudo apt update (needs the appstream package)	Aparecerá tras actualizar las listas de paquetes: sudo apt update (requiere el paquete appstream)	Er erscheint nach dem Aktualisieren der Paketlisten: sudo apt update (benötigt das Paket appstream)	Il apparaîtra après la mise à jour des listes de paquets : sudo apt update (paquet appstream requis)	更新软件包列表后显示：sudo apt update（需要 appstream 软件包）
+Подборка Пёрышка	Umi Picks	Selección de Umi	Umi-Auswahl	La sélection Umi	Umi 精选
+Проверенные программы для работы, творчества и отдыха. Установка в один щелчок, обновления вместе с системой.	Proven apps for work, creativity and leisure. One click to install, updated along with the system.	Aplicaciones probadas para trabajar, crear y descansar. Se instalan con un clic y se actualizan con el sistema.	Bewährte Programme für Arbeit, Kreativität und Freizeit. Mit einem Klick installiert, aktualisiert mit dem System.	Des applications éprouvées pour travailler, créer et se détendre. Installation en un clic, mises à jour avec le système.	适合工作、创作和娱乐的可靠应用。一键安装，随系统更新。
+Программ в каталоге:	Apps in the catalog:	Aplicaciones en el catálogo:	Programme im Katalog:	Applications dans le catalogue :	目录中的应用：
+Выбор редакции	Editors’ Choice	Selección del editor	Empfehlungen der Redaktion	Choix de la rédaction	编辑推荐
+Ничего не найдено	Nothing found	No se encontró nada	Nichts gefunden	Aucun résultat	未找到任何内容
+Нет установленных программ из каталога	No apps from the catalog are installed	No hay aplicaciones del catálogo instaladas	Keine Programme aus dem Katalog installiert	Aucune application du catalogue n’est installée	未安装目录中的应用
+В этом разделе пока нет программ	No apps in this section yet	Aún no hay aplicaciones en esta sección	Noch keine Programme in diesem Bereich	Pas encore d’applications dans cette section	此分类中暂无应用
+Открыть	Open	Abrir	Öffnen	Ouvrir	打开
+Удалить	Remove	Quitar	Entfernen	Supprimer	移除
+Описание	Description	Descripción	Beschreibung	Description	描述
+Сведения	Information	Información	Informationen	Informations	信息
+Разработчик	Developer	Desarrollador	Entwickler	Développeur	开发者
+Лицензия	License	Licencia	Lizenz	Licence	许可证
+Пакет	Package	Paquete	Paket	Paquet	软件包
+Разделы	Categories	Categorías	Kategorien	Catégories	分类
+Сайт	Website	Sitio web	Website	Site web	网站
+Вместе с	Along with	Junto con	Zusammen mit	Avec	与
+будут удалены:	these will be removed:	se quitarán:	wird entfernt:	seront supprimés :	一同移除的有：
+Удалить всё	Remove All	Quitar todo	Alle entfernen	Tout supprimer	全部移除
+Отмена	Cancel	Cancelar	Abbrechen	Annuler	取消
+Подготовка…	Preparing…	Preparando…	Vorbereitung …	Préparation…	正在准备…
+У этой программы нет ярлыка для запуска	This app has no launcher	Esta aplicación no tiene lanzador	Dieses Programm hat keinen Starter	Cette application n’a pas de lanceur	此应用没有启动器
+Не удалось установить	Could not install	No se pudo instalar	Installation nicht möglich:	Impossible d’installer	无法安装
+Не удалось удалить	Could not remove	No se pudo quitar	Entfernen nicht möglich:	Impossible de supprimer	无法移除
+Ожидание другой установки или обновления…	Waiting for another installation or update…	Esperando otra instalación o actualización…	Warten auf eine andere Installation oder Aktualisierung …	En attente d’une autre installation ou mise à jour…	正在等待其他安装或更新…
+Обновление списка программ…	Updating the list of apps…	Actualizando la lista de aplicaciones…	Programmliste wird aktualisiert …	Mise à jour de la liste des applications…	正在更新应用列表…
+Проверка зависимостей…	Checking dependencies…	Comprobando dependencias…	Abhängigkeiten werden geprüft …	Vérification des dépendances…	正在检查依赖关系…
+Проверка подписей…	Checking signatures…	Comprobando firmas…	Signaturen werden geprüft …	Vérification des signatures…	正在检查签名…
+Удаление…	Removing…	Quitando…	Entfernen …	Suppression…	正在移除…
+Завершение…	Finishing…	Finalizando…	Abschließen …	Finalisation…	正在完成…
+Не удалось скачать пакеты. Проверьте подключение к интернету	Could not download the packages. Check the Internet connection	No se pudieron descargar los paquetes. Comprueba la conexión a Internet	Pakete konnten nicht heruntergeladen werden. Prüfe die Internetverbindung	Impossible de télécharger les paquets. Vérifiez la connexion Internet	无法下载软件包。请检查网络连接
+Сейчас идёт другая установка или обновление. Повторите позже	Another installation or update is running. Try again later	Hay otra instalación o actualización en curso. Inténtalo más tarde	Eine andere Installation oder Aktualisierung läuft. Später erneut versuchen	Une autre installation ou mise à jour est en cours. Réessayez plus tard	另一个安装或更新正在进行。请稍后重试
+Недостаточно места на диске	Not enough disk space	No hay suficiente espacio en disco	Nicht genügend Speicherplatz	Espace disque insuffisant	磁盘空间不足
+Это часть системы, её нельзя удалить	This is part of the system and cannot be removed	Forma parte del sistema y no se puede quitar	Dies ist Teil des Systems und kann nicht entfernt werden	Cela fait partie du système et ne peut pas être supprimé	这是系统的一部分，无法移除
+Операция не удалась	The operation failed	La operación falló	Der Vorgang ist fehlgeschlagen	L’opération a échoué	操作失败
+Служба PackageKit недоступна (пакет packagekit)	The PackageKit service is unavailable (package packagekit)	El servicio PackageKit no está disponible (paquete packagekit)	Der PackageKit-Dienst ist nicht verfügbar (Paket packagekit)	Le service PackageKit est indisponible (paquet packagekit)	PackageKit 服务不可用（packagekit 软件包）
+Пакет {} не найден в источниках программ	Package {} was not found in the software sources	No se encontró el paquete {} en las fuentes de software	Paket {} wurde in den Softwarequellen nicht gefunden	Paquet {} introuvable dans les sources de logiciels	在软件源中未找到软件包 {}
+Пакет {} не установлен	Package {} is not installed	El paquete {} no está instalado	Paket {} ist nicht installiert	Le paquet {} n’est pas installé	软件包 {} 未安装
+Не удаётся подобрать зависимости: {}	Dependencies cannot be resolved: {}	No se pueden resolver las dependencias: {}	Abhängigkeiten können nicht aufgelöst werden: {}	Impossible de résoudre les dépendances : {}	无法解析依赖关系：{}
+# ── Activity Monitor (umi-monitor, Ctrl+Alt+Del) ──
+Диспетчер задач: процессы, ЦП, память, диск и сеть (Ctrl+Alt+Del)	Task manager: processes, CPU, memory, disk and network (Ctrl+Alt+Del)	Administrador de tareas: procesos, CPU, memoria, disco y red (Ctrl+Alt+Del)	Task-Manager: Prozesse, CPU, Speicher, Festplatte und Netzwerk (Strg+Alt+Entf)	Gestionnaire des tâches : processus, processeur, mémoire, disque et réseau (Ctrl+Alt+Suppr)	任务管理器：进程、CPU、内存、磁盘和网络 (Ctrl+Alt+Del)
+Процессы	Processes	Procesos	Prozesse	Processus	进程
+Производительность	Performance	Rendimiento	Leistung	Performances	性能
+Поиск процесса	Search processes	Buscar procesos	Prozesse suchen	Rechercher un processus	搜索进程
+ЦП	CPU	CPU	CPU	Processeur	CPU
+Диск	Disk	Disco	Festplatte	Disque	磁盘
+Нет подходящих процессов	No matching processes	No hay procesos coincidentes	Keine passenden Prozesse	Aucun processus correspondant	没有匹配的进程
+завершается…	ending…	finalizando…	wird beendet…	arrêt…	正在结束…
+Все пользователи	All users	Todos los usuarios	Alle Benutzer	Tous les utilisateurs	所有用户
+Процессов: {}	Processes: {}	Procesos: {}	Prozesse: {}	Processus : {}	进程：{}
+Нет прав завершить «{}»	Not allowed to end “{}”	Sin permiso para finalizar «{}»	Keine Berechtigung, „{}“ zu beenden	Non autorisé à arrêter « {} »	无权结束“{}”
+Снять задачу	End Task	Finalizar tarea	Task beenden	Fin de tâche	结束任务
+Завершить сразу	Kill Now	Forzar cierre	Sofort beenden	Forcer l’arrêt	立即终止
+Это сам Пёрышко: все окна закроются и сеанс завершится.	This is Umi itself: all windows will close and the session will end.	Es el propio Umi: se cerrarán todas las ventanas y la sesión terminará.	Das ist Umi selbst: Alle Fenster werden geschlossen und die Sitzung endet.	C’est Umi lui-même : toutes les fenêtres se fermeront et la session prendra fin.	这是Umi本身：所有窗口将关闭，会话将结束。
+Без «{}» могут перестать работать окна, звук или сеанс.	Without “{}”, windows, sound or the session may stop working.	Sin «{}», las ventanas, el sonido o la sesión pueden dejar de funcionar.	Ohne „{}“ können Fenster, Ton oder die Sitzung ausfallen.	Sans « {} », les fenêtres, le son ou la session peuvent cesser de fonctionner.	没有“{}”，窗口、声音或会话可能停止工作。
+Загрузка за 60 секунд	Utilization over 60 seconds	Uso en 60 segundos	Auslastung über 60 Sekunden	Utilisation sur 60 secondes	60 秒内的使用率
+Использование памяти	Memory usage	Uso de memoria	Speichernutzung	Utilisation de la mémoire	内存使用
+Скорость чтения и записи	Read and write speed	Velocidad de lectura y escritura	Lese- und Schreibrate	Vitesse de lecture et d’écriture	读写速度
+Скорость приёма и передачи	Receive and send speed	Velocidad de recepción y envío	Empfangs- und Senderate	Vitesse de réception et d’envoi	接收和发送速度
+60 секунд	60 seconds	60 segundos	60 Sekunden	60 secondes	60 秒
+Загрузка	Utilization	Uso	Auslastung	Utilisation	使用率
+Процессов	Processes	Procesos	Prozesse	Processus	进程
+Потоков	Threads	Hilos	Threads	Threads	线程
+Логических ядер	Logical cores	Núcleos lógicos	Logische Kerne	Cœurs logiques	逻辑核心
+Время работы	Uptime	Tiempo activo	Betriebszeit	Temps de fonctionnement	运行时间
+Используется	In use	En uso	Belegt	Utilisée	已使用
+Доступно	Available	Disponible	Verfügbar	Disponible	可用
+Кэш	Cached	En caché	Im Cache	En cache	缓存
+Всего	Total	Total	Gesamt	Total	总计
+Подкачка	Swap	Intercambio	Auslagerung	Swap	交换空间
+нет	none	ninguno	keine	aucun	无
+Чтение	Read	Lectura	Lesen	Lecture	读取
+Запись	Write	Escritura	Schreiben	Écriture	写入
+Приём	Receive	Recepción	Empfangen	Réception	接收
+Передача	Send	Envío	Senden	Envoi	发送
+{} КБ/с	{} KB/s	{} KB/s	{} KB/s	{} Ko/s	{} KB/s
+{} МБ/с	{} MB/s	{} MB/s	{} MB/s	{} Mo/s	{} MB/s
+{} ГБ/с	{} GB/s	{} GB/s	{} GB/s	{} Go/s	{} GB/s
+Окно влево	Tile Window Left	Ventana a la izquierda	Fenster nach links	Fenêtre à gauche	窗口靠左
+Окно вправо	Tile Window Right	Ventana a la derecha	Fenster nach rechts	Fenêtre à droite	窗口靠右
+Окно вверх	Tile Window Up	Ventana arriba	Fenster nach oben	Fenêtre en haut	窗口靠上
+Окно вниз	Tile Window Down	Ventana abajo	Fenster nach unten	Fenêtre en bas	窗口靠下
+Заполнить экран	Fill	Rellenar	Füllen	Remplir	填充
+Левая половина	Left	Izquierda	Links	Gauche	左半屏
+Правая половина	Right	Derecha	Rechts	Droite	右半屏
+Верхняя половина	Top	Arriba	Oben	Haut	上半屏
+Нижняя половина	Bottom	Abajo	Unten	Bas	下半屏
+Левая верхняя четверть	Top Left	Arriba a la izquierda	Oben links	En haut à gauche	左上角
+Правая верхняя четверть	Top Right	Arriba a la derecha	Oben rechts	En haut à droite	右上角
+Левая нижняя четверть	Bottom Left	Abajo a la izquierda	Unten links	En bas à gauche	左下角
+Правая нижняя четверть	Bottom Right	Abajo a la derecha	Unten rechts	En bas à droite	右下角
+Вернуть прежний размер	Return to Previous Size	Volver al tamaño anterior	Vorherige Größe	Taille précédente	恢复之前大小
+Открывать программы прошлого сеанса	Reopen Programs from Last Session	Reabrir programas de la última sesión	Programme der letzten Sitzung öffnen	Rouvrir les programmes de la session précédente	重新打开上次会话的程序
+При входе программы вернутся на свои столы и места	At login, programs return to their desktops and places	Al iniciar sesión, los programas vuelven a sus escritorios	Beim Anmelden kehren Programme an ihre Plätze zurück	À la connexion, les programmes reprennent leur place	登录时程序回到原来的桌面和位置
+Открытое окно	Open Window	Ventana abierta	Geöffnetes Fenster	Fenêtre ouverte	已打开的窗口
+Заметка	Note	Nota	Notiz	Note	备忘录
+История буфера обмена	Clipboard History	Historial del portapapeles	Zwischenablage-Verlauf	Historique du presse-papiers	剪贴板历史
+История буфера обмена пуста	Clipboard history is empty	El historial está vacío	Verlauf ist leer	Historique vide	剪贴板历史为空
+Поиск в истории буфера обмена	Search clipboard history	Buscar en el historial	Verlauf durchsuchen	Rechercher dans l'historique	搜索剪贴板历史
+Панель эмодзи	Emoji Panel	Panel de emojis	Emoji-Auswahl	Panneau d'emojis	表情面板
+Поиск эмодзи	Search emoji	Buscar emoji	Emoji suchen	Rechercher un emoji	搜索表情
+Буфер обмена	Clipboard	Portapapeles	Zwischenablage	Presse-papiers	剪贴板
+Только в памяти, без картинок и паролей. Открывается по Super + Shift + V	In memory only, no images or passwords. Opens with Super + Shift + V	Solo en memoria, sin imágenes ni contraseñas. Se abre con Super + Mayús + V	Nur im Speicher, ohne Bilder und Passwörter. Öffnen mit Super + Umschalt + V	En mémoire seulement, sans images ni mots de passe. S'ouvre avec Super + Maj + V	仅保存在内存中,不含图片和密码。按 Super + Shift + V 打开
+симв.	chars	car.	Zeichen	car.	字符
+заряжена	charged	cargada	geladen	chargée	已充满
+заряжается	charging	cargando	wird geladen	en charge	正在充电
+от батареи	on battery	con batería	im Akkubetrieb	sur batterie	使用电池
+осталось	left	restante	übrig	restant	剩余
+Батарея почти разряжена	Battery Is Low	Batería baja	Akku fast leer	Batterie faible	电池电量低
+Батарея	Battery	Batería	Akku	Batterie	电池
+Обновления	Updates	Actualizaciones	Updates	Mises à jour	更新
+Проверка обновлений…	Checking for updates…	Buscando actualizaciones…	Suche nach Updates…	Recherche de mises à jour…	正在检查更新…
+Не удалось проверить обновления	Couldn’t check for updates	No se pudieron buscar actualizaciones	Updates konnten nicht geprüft werden	Impossible de vérifier les mises à jour	无法检查更新
+Всё обновлено	Everything is up to date	Todo está actualizado	Alles ist aktuell	Tout est à jour	已是最新
+Доступно обновлений:	Updates available:	Actualizaciones disponibles:	Verfügbare Updates:	Mises à jour disponibles :	可用更新：
+Проверить	Check	Buscar	Prüfen	Vérifier	检查
+Обновить всё	Update All	Actualizar todo	Alle aktualisieren	Tout mettre à jour	全部更新
+безопасность	security	seguridad	Sicherheit	sécurité	安全
+Обновления установлены	Updates installed	Actualizaciones instaladas	Updates installiert	Mises à jour installées	更新已安装
+Не удалось обновить	Couldn’t update	No se pudo actualizar	Aktualisierung fehlgeschlagen	Échec de la mise à jour	更新失败
+Подложка	Scratchpad	Bloc de ventanas	Ablage	Bloc-notes de fenêtres	暂存区
+Окно на подложку и обратно	Move Window to Scratchpad and Back	Mover ventana al bloc y volver	Fenster in die Ablage und zurück	Fenêtre vers le bloc et retour	窗口移入或移出暂存区
+Подложка пуста	Scratchpad is empty	El bloc está vacío	Ablage ist leer	Le bloc est vide	暂存区为空
+Super + Shift + S переносит сюда окно с фокусом	Super + Shift + S moves the focused window here	Super + Mayús + S mueve aquí la ventana activa	Super + Umschalt + S legt das aktive Fenster hier ab	Super + Maj + S y déplace la fenêtre active	Super + Shift + S 将当前窗口移到此处
+Окно на подложке	Window moved to scratchpad	Ventana en el bloc	Fenster in der Ablage	Fenêtre dans le bloc	窗口已移入暂存区
+Super + S показывает и прячет подложку	Super + S shows and hides the scratchpad	Super + S muestra y oculta el bloc	Super + S zeigt und verbirgt die Ablage	Super + S affiche et masque le bloc	Super + S 显示或隐藏暂存区
+Режим повышенной бодрости включён	Extra alertness mode is on	Modo de alerta activado	Wachmodus ist an	Mode éveil activé	已开启提神模式
+Режим повышенной бодрости выключен	Extra alertness mode is off	Modo de alerta desactivado	Wachmodus ist aus	Mode éveil désactivé	已关闭提神模式
+Компьютер не уснёт, экран не погаснет	The computer won’t sleep, the screen stays on	El equipo no dormirá y la pantalla seguirá encendida	Der Computer schläft nicht, der Bildschirm bleibt an	L’ordinateur ne dormira pas, l’écran reste allumé	电脑不会休眠，屏幕保持开启
+Сон и гашение экрана снова по расписанию	Sleep and screen off follow your schedule again	El reposo y el apagado vuelven a su horario	Ruhezustand und Abschalten wieder nach Zeitplan	Veille et extinction selon le réglage habituel	休眠和关屏恢复按计划执行
+# ── Per-Desktop Layout Modes (Free / Tile / Tape) ──
+Режим рабочего стола	Desktop Layout Mode	Modo del escritorio	Schreibtischmodus	Mode du bureau	桌面布局模式
+Свободные окна	Floating Windows	Ventanas libres	Freie Fenster	Fenêtres libres	自由窗口
+Авто-плитка	Auto-Tiling	Mosaico automático	Auto-Kacheln	Mosaïque automatique	自动平铺
+Бесконечная лента	Scrollable Ribbon	Cinta desplazable	Endlosband	Ruban déroulant	滚动长卷
+Окна	Free	Libre	Frei	Libre	自由
+Плитка	Tile	Mosaico	Kachel	Mosaïque	平铺
+Лента	Ribbon	Cinta	Band	Ruban	长卷
+Ширина колонки	Column Width	Ancho de columna	Spaltenbreite	Largeur de colonne	列宽预设
+Выровнять пропорции	Equalize Proportions	Igualar proporciones	Proportionen angleichen	Égaliser les proportions	均分比例
+Окна свободно перемещаются и прилипают к краям	Windows float freely and snap to screen edges	Las ventanas flotan libremente y se ajustan a los bordes	Fenster bewegen sich frei und rasten an Kanten ein	Les fenêtres flottent librement et s’aimantent aux bords	窗口自由移动并吸附屏幕边缘
+Окна делят стол автоматически · Super + стрелки	Windows share the desktop automatically · Super + Arrows	Las ventanas dividen el escritorio · Super + flechas	Fenster teilen den Schreibtisch automatisch · Super + Pfeile	Les fenêtres partagent le bureau · Super + flèches	窗口自动平铺桌面 · Super + 方向键
+Горизонтальная лента окон · Super + ←/→ и колесо	Horizontal window ribbon · Super + ←/→ and wheel	Cinta horizontal de ventanas · Super + ←/→ y rueda	Horizontales Fensterband · Super + ←/→ und Mausrad	Ruban horizontal de fenêtres · Super + ←/→ et molette	横向滚动窗口长卷 · Super + ←/→ 与滚轮
+# ── Glass Drop Shelf (Полка перетаскивания) ──
+Полка перетаскивания	Drop Shelf	Estante de arrastre	Ablageleiste	Étagère de dépôt	拖拽暂存架
+Полка	Shelf	Estante	Leiste	Étagère	暂存架
+Очистить	Clear	Vaciar	Leeren	Vider	清空
+Перетащите файлы сюда	Drop files here	Arrastra archivos aquí	Dateien hier ablegen	Déposez des fichiers ici	将文件拖放到此处
+или встряхните курсор	or shake the cursor	o sacude el cursor	oder Mauszeiger schütteln	ou secouez le curseur	或晃动鼠标指针
+Перетащить все	Drag All	Arrastrar todo	Alle ziehen	Tout glisser	全部拖出
+Скопировано в буфер	Copied to Clipboard	Copiado al portapapeles	In die Zwischenablage kopiert	Copié dans le presse-papiers	已复制到剪贴板
+Веб-ссылка	Web Link	Enlace web	Weblink	Lien web	网页链接
+Папка	Folder	Carpeta	Ordner	Dossier	文件夹
+Изображение	Image	Imagen	Bild	Image	图像
+Архив	Archive	Archivo comprimido	Archiv	Archive	压缩包
+Файл	File	Archivo	Datei	Fichier	文件
+# ── Menu HUD (Поиск по командам меню) ──
+Поиск по меню	Menu Search	Búsqueda en menús	Menüsuche	Recherche dans les menus	菜单搜索
+Поиск по меню…	Search Menus…	Buscar en los menús…	Menüs durchsuchen …	Rechercher dans les menus…	搜索菜单…
+Поиск команд меню…	Search menu commands…	Buscar comandos de menú…	Menübefehle suchen …	Rechercher des commandes de menu…	搜索菜单命令…
+Нет доступных команд меню	No menu commands available	No hay comandos de menú disponibles	Keine Menübefehle verfügbar	Aucune commande de menu disponible	暂无可用菜单命令
+Команды активного окна	Active window commands	Comandos de la ventana activa	Befehle des aktiven Fensters	Commandes de la fenêtre active	当前窗口命令
+# ── Ghost PiP («Картинка в картинке» и сквозь курсор) ──
+Картинка в картинке (PiP)	Picture in Picture (PiP)	Imagen dentro de imagen (PiP)	Bild-in-Bild (PiP)	Image dans l’image (PiP)	画中画 (PiP)
+Поверх всех столов	Above all desktops	Sobre todos los escritorios	Über allen Schreibtischen	Au-dessus de tous les bureaux	置于所有桌面之上
+Сквозь курсор (призрачное окно)	Click-Through (Ghost Window)	Clic a través (ventana fantasma)	Klickdurchlässig (Geisterfenster)	Clic traversant (fenêtre fantôme)	鼠标穿透（幽灵窗口）
+Призрачный режим (сквозь курсор)	Ghost Mode (Click-Through)	Modo fantasma (clic a través)	Geistermodus (klickdurchlässig)	Mode fantôme (clic traversant)	幽灵模式（鼠标穿透）
+Призрачный PiP · Сквозь курсор	Ghost PiP · Click-Through	PiP fantasma · Clic a través	Geister-PiP · Klickdurchlässig	PiP fantôme · Clic traversant	幽灵画中画 · 鼠标穿透
+Клики проходят насквозь · Super — захват окна	Clicks pass through · Hold Super to grab	Los clics pasan a través · Super para mover	Klicks gehen hindurch · Super zum Greifen	Les clics traversent · Super pour saisir	点击穿透窗口 · 按住 Super 拖动
+Поверх всех столов · ⌥⌘P — сквозь курсор	Above all desktops · ⌥⌘P for click-through	Sobre todos los escritorios · ⌥⌘P clic a través	Über allen Schreibtischen · ⌥⌘P Klickdurchlass	Au-dessus des bureaux · ⌥⌘P clic traversant	置于所有桌面之上 · ⌥⌘P 鼠标穿透
+Обычное окно	Normal Window	Ventana normal	Normales Fenster	Fenêtre normale	普通窗口
+Закрепление поверх всех столов снято	Unpinned from above all desktops	Se quitó la fijación sobre todos los escritorios	Anheftung über allen Schreibtischen aufgehoben	Épinglage au-dessus des bureaux retiré	已取消置顶于所有桌面
+# ── Per-App Audio Mixer (Пооконный микшер звука) ──
+Программы	Apps	Aplicaciones	Apps	Applications	应用程序
+Настройки звука…	Sound Settings…	Ajustes de sonido…	Toneinstellungen …	Réglages Son…	声音设置…
+Вывод	Output	Salida	Ausgabe	Sortie	输出
+По умолчанию	Default	Predeterminado	Standard	Par défaut	默认
+Громкость программ	App Volume	Volumen de aplicaciones	App-Lautstärke	Volume des applications	应用音量
+Сейчас ни одна программа не воспроизводит звук.	No apps are currently playing audio.	Ninguna aplicación está reproduciendo audio ahora mismo.	Derzeit gibt keine App Ton wieder.	Aucune application ne lit d’audio en ce moment.	当前没有应用正在播放音频。
+Выключить звук программы	Mute App Audio	Silenciar audio de la aplicación	App-Ton stummschalten	Couper le son de l’application	静音此应用
+Окно перенесено на этот стол	Window moved to this desktop	Ventana movida a este escritorio	Fenster auf diesen Schreibtisch verschoben	Fenêtre déplacée vers ce bureau	已将窗口移至此桌面
+# ── Keyboard Shortcuts Cheat Sheet (Памятка горячих клавиш) ──
+Горячие клавиши…	Keyboard Shortcuts…	Funciones rápidas de teclado…	Tastaturkurzbefehle …	Raccourcis clavier…	键盘快捷键…
+Горячие клавиши Пёрышка	Umi Keyboard Shortcuts	Atajos de teclado de Umi	Umi-Tastaturkurzbefehle	Raccourcis clavier de Umi	Umi 键盘快捷键
+Памятка горячих клавиш	Keyboard Shortcuts Guide	Guía de atajos de teclado	Kurzbefehle-Übersicht	Guide des raccourcis clavier	快捷键速查表
+Памятка по управлению системой, окнами и тайлингом (Super+Shift+/)	Cheat sheet for system, window, and tiling controls (Super+Shift+/)	Guía rápida del sistema, ventanas y mosaico (Super+Shift+/)	Übersicht für System, Fenster und Kacheln (Super+Shift+/)	Aide-mémoire système, fenêtres et pavage (Super+Shift+/)	系统、窗口与平铺控制速查表 (Super+Shift+/)
+Все клавиши…	All Shortcuts…	Todos los atajos…	Alle Kurzbefehle …	Tous les raccourcis…	全部快捷键…
+Памятка по всем клавишам и жестам системы	Cheat sheet for all system keys and gestures	Guía de todas las teclas y gestos del sistema	Übersicht aller Tasten und Gesten	Aide-mémoire de toutes les touches et gestes	全部系统按键与手势速查表
+Режим стола: Свободные окна, Авто-плитка, Лента	Desktop mode: Free Windows, Auto-Tile, Ribbon	Modo de escritorio: libre, mosaico, cinta	Schreibtischmodus: Frei, Kacheln, Band	Mode du bureau : libre, pavage, ruban	桌面模式：自由窗口、自动平铺、无限卷轴
+Все	All	Todos	Alle	Tous	全部
+Оболочка и шторки	Shell & Drawers	Shell y paneles	Shell & Schubladen	Shell et tiroirs	外壳与抽屉
+Столы и тайлинг	Spaces & Tiling	Escritorios y mosaico	Schreibtische & Kacheln	Bureaux et pavage	桌面与平铺
+Окна и PiP	Windows & PiP	Ventanas y PiP	Fenster & PiP	Fenêtres et PiP	窗口与画中画
+Захват и система	Capture & System	Captura y sistema	Aufnahme & System	Capture et système	截图录屏与系统
+Все горячие клавиши	All Keyboard Shortcuts	Todos los atajos de teclado	Alle Tastaturkurzbefehle	Tous les raccourcis clavier	全部键盘快捷键
+Оболочка, поиск и выдвижные шторки	Shell, Search & Pull-Down Drawers	Shell, búsqueda y paneles desplegables	Shell, Suche & Auszieh-Schubladen	Shell, recherche et tiroirs déroulants	桌面外壳、搜索与下拉抽屉
+Рабочие столы, Авто-плитка и Бесконечная лента	Desktops, Auto-Tile & Infinite Ribbon	Escritorios, mosaico automático y cinta infinita	Schreibtische, Auto-Kacheln & Endlosband	Bureaux, pavage auto et ruban infini	虚拟桌面、自动平铺与无限卷轴
+Окна, прижатие к краям и Призрачный PiP	Windows, Edge Snap & Ghost PiP	Ventanas, ajuste a bordes y PiP fantasma	Fenster, Kanten-Einrasten & Geister-PiP	Fenêtres, aimantation et PiP fantôme	窗口管理、边缘贴靠与幽灵画中画
+Снимки, запись экрана и система	Screenshots, Screen Recording & System	Capturas, grabación de pantalla y sistema	Bildschirmfotos, Aufnahme & System	Captures, enregistrement d’écran et système	截图、屏幕录制与系统
+Быстрый запуск и встроенные программы	Quick Launch & Built-in Apps	Inicio rápido y apps integradas	Schnellstart & integrierte Apps	Lancement rapide et apps intégrées	快速启动与内置应用
+Настроить…	Customize…	Personalizar…	Anpassen …	Personnaliser…	自定义…
+Работают в любой раскладке (RU / EN) · Печатайте для поиска	Works in any keyboard layout · Type anywhere to search	Funciona en cualquier distribución · Escriba para buscar	Funktioniert in jedem Tastaturlayout · Zum Suchen tippen	Fonctionne dans toute disposition · Tapez pour rechercher	兼容任意键盘布局 · 直接输入即可搜索
+Поиск клавиши или действия…	Search shortcut or action…	Buscar tecla o acción…	Taste oder Aktion suchen …	Rechercher une touche ou action…	搜索按键或操作…
+Попробуйте другой запрос или выберите вкладку «Все»	Try another search term or switch to the “All” tab	Pruebe otra búsqueda o elija la pestaña «Todos»	Versuchen Sie einen anderen Begriff oder den Tab „Alle“	Essayez un autre terme ou l’onglet « Tous »	请尝试其他关键词或切换到“全部”标签
+Выключено	Disabled	Desactivado	Deaktiviert	Désactivé	已禁用
+Колесо / Трекпад	Wheel / Trackpad	Rueda / Trackpad	Mausrad / Trackpad	Molette / Trackpad	滚轮 / 触控板
+ЛКМ / ПКМ	Left / Right Click	Clic izq. / der.	Links- / Rechtsklick	Clic gauche / droit	左键 / 右键
+Кольцо программ	App Ring	Anillo de aplicaciones	App-Ring	Anneau d’applications	应用圆环
+Круговое меню у курсора; двойное нажатие Super — возврат к прошлому окну	Radial launcher at cursor; double-tap Super switches back to previous window	Menú radial en el cursor; doble Super vuelve a la ventana anterior	Radiales Menü am Zeiger; Doppel-Super wechselt zum vorigen Fenster	Menu radial sous le curseur ; double Super revient à la fenêtre précédente	光标处环形菜单；双击 Super 返回上一个窗口
+Spotlight и быстрый калькулятор	Spotlight & Instant Calculator	Spotlight y calculadora rápida	Spotlight & Schnellrechner	Spotlight et calculatrice instantanée	Spotlight 搜索与即时计算器
+Мгновенный поиск программ, файлов, настроек и вычисления прямо в строке	Instant search for apps, files, settings, and live math expressions	Búsqueda instantánea de apps, archivos, ajustes y cálculos	Sofortsuche nach Apps, Dateien, Einstellungen und Rechnungen	Recherche instantanée d’apps, fichiers, réglages et calculs	即时搜索应用、文件、系统设置并直接计算表达式
+Поиск по командам меню (Menu HUD)	Menu Command Search (Menu HUD)	Búsqueda de comandos de menú (Menu HUD)	Menübefehl-Suche (Menu HUD)	Recherche de commandes de menu (Menu HUD)	菜单命令搜索 (Menu HUD)
+Мгновенный поиск любого пункта верхнего меню активной программы и оболочки	Instantly search and run any menu bar command of the focused app or shell	Busque y ejecute cualquier comando del menú superior	Jeden Menübefehl der aktiven App oder Shell sofort finden	Recherchez toute commande du menu supérieur de l’app active	即时搜索并执行当前应用或系统的任意顶部菜单项
+Открыть или скрыть это окно со всеми сочетаниями (также работает Super + F1)	Toggle this keyboard shortcuts window (Super + F1 also works)	Mostrar u ocultar esta ventana de atajos (también Super + F1)	Dieses Kurzbefehle-Fenster ein-/ausblenden (auch Super + F1)	Afficher ou masquer cette fenêtre (Super + F1 fonctionne aussi)	打开或隐藏此快捷键速查窗口（也可按 Super + F1）
+Launchpad (сетка приложений)	Launchpad (App Grid)	Launchpad (cuadrícula de apps)	Launchpad (App-Raster)	Launchpad (grille d’apps)	Launchpad（应用网格）
+Полноэкранная сетка всех установленных программ с поиском и страницами	Full-screen grid of all installed applications with search and pages	Cuadrícula a pantalla completa de todas las aplicaciones	Vollbild-Raster aller installierten Programme mit Suche	Grille plein écran de toutes les applications installées	全屏展示所有已安装应用，支持分页与直接输入搜索
+Верхняя шторка (Пункт управления)	Top Drawer (Control Center)	Panel superior (Centro de control)	Obere Schublade (Kontrollzentrum)	Tiroir supérieur (Centre de contrôle)	顶部控制中心抽屉
+Wi-Fi, Bluetooth, звук, микшер громкости по программам, яркость и экран	Wi-Fi, Bluetooth, sound, per-app volume mixer, brightness, and display	Wi-Fi, Bluetooth, sonido, mezclador por app, brillo y pantalla	WLAN, Bluetooth, Ton, App-Lautstärkemixer, Helligkeit & Bild	Wi-Fi, Bluetooth, son, mixeur par app, luminosité et écran	Wi-Fi、蓝牙、声音、单应用音量混音器、亮度与显示器
+Шторка-Подложка (Scratchpad)	Scratchpad Drawer	Panel Scratchpad	Scratchpad-Schublade	Tiroir Scratchpad	下拉暂存抽屉 (Scratchpad)
+Выдвижной рабочий слой поверх любого стола для мессенджера, заметок или терминала	Pull-down workspace layer above any desktop for chat, notes, or terminal	Capa desplegable sobre cualquier escritorio para notas o terminal	Ausziehbare Arbeitsebene über jedem Schreibtisch	Couche de travail déroulante au-dessus de tout bureau	在任意桌面上方一键拉出的暂存工作层，适合终端、笔记或聊天
+Убрать окно на Подложку и обратно	Move Window to / from Scratchpad	Mover ventana al Scratchpad o devolverla	Fenster aufs Scratchpad verschieben / zurückholen	Envoyer ou retirer la fenêtre du Scratchpad	将窗口移入或移出暂存抽屉
+Перенести активное окно на шторку-Подложку или вернуть на текущий рабочий стол	Send focused window to the Scratchpad drawer or bring it back to current desktop	Envía la ventana activa al Scratchpad o la devuelve al escritorio	Aktives Fenster aufs Scratchpad legen oder zurückholen	Déplace la fenêtre active vers le Scratchpad ou la ramène	将当前窗口放入下拉暂存抽屉，或带回当前工作桌面
+Полка перетаскивания (Drop Shelf)	Drop Shelf	Estante de arrastre (Drop Shelf)	Ablageleiste (Drop Shelf)	Étagère de dépôt (Drop Shelf)	拖拽暂存架 (Drop Shelf)
+Временный буфер файлов и текста; также открывается встряхиванием курсора с файлом	Temporary holding shelf for dragged files; also opens by shaking cursor while dragging	Estante temporal de archivos; también se abre agitando el cursor	Temporäre Dateiablage; öffnet sich auch durch Schütteln beim Ziehen	Étagère temporaire de fichiers ; s’ouvre aussi en secouant le curseur	跨桌面文件与文本暂存架；拖拽文件时轻晃鼠标亦可自动呼出
+Список недавно скопированных текстов и быстрая вставка выбранного фрагмента	Browse recently copied text items and paste with one keystroke	Lista de textos copiados recientemente para pegado rápido	Zuletzt kopierte Texte durchsuchen und sofort einfügen	Historique des textes copiés récemment et collage rapide	查看最近复制的文本记录并一键粘贴
+Панель эмодзи и символов	Emoji & Symbols Picker	Panel de emojis y símbolos	Emoji- & Symbolauswahl	 Sélecteur d’émojis et symboles	表情符号与特殊字符面板
+Поиск смайлов и спецсимволов по названию и вставка в активное поле ввода	Search emojis and symbols by name and insert into the active text field	Busque emojis por nombre e insértelos en el campo activo	Emojis nach Namen suchen und ins aktive Feld einfügen	Recherchez des émojis par nom et insérez-les	按名称搜索表情与符号并直接输入到当前文本框
+Прямой переход на стол 1…9	Jump Directly to Desktop 1…9	Ir directamente al escritorio 1…9	Direkt zu Schreibtisch 1…9 wechseln	Aller directement au bureau 1…9	直接切换到桌面 1…9
+Мгновенное переключение на нужный рабочий стол с карточкой-индикатором по центру	Instant switch to target desktop with a centered HUD indicator card	Cambio instantáneo al escritorio con indicador central	Sofortwechsel zum Zielschreibtisch mit HUD-Anzeige	Passage instantané au bureau cible avec indicateur central	瞬间切换至指定工作桌面，并在屏幕中央显示桌面指示卡
+Перенести окно на стол 1…9	Move Window to Desktop 1…9	Mover ventana al escritorio 1…9	Fenster auf Schreibtisch 1…9 verschieben	Déplacer la fenêtre vers le bureau 1…9	将窗口移至桌面 1…9
+Отправить активное окно на выбранный рабочий стол и сразу перейти за ним	Move the focused window to the target desktop and follow it	Envía la ventana activa al escritorio elegido y cambia a él	Aktives Fenster auf den Zielschreibtisch mitnehmen	Déplace la fenêtre active vers le bureau choisi et la suit	将当前激活窗口移至目标桌面并立即跟随切换
+Соседний рабочий стол	Adjacent Desktop	Escritorio adyacente	Benachbarter Schreibtisch	Bureau adjacent	相邻工作桌面
+Шаг влево или вправо между столами (или горизонтальный свайп 3 пальцами по трекпаду)	Step left or right across desktops (or 3-finger horizontal trackpad swipe)	Cambiar a izquierda o derecha (o deslizar 3 dedos en el trackpad)	Nach links/rechts wechseln (oder 3-Finger-Wischen am Trackpad)	Aller à gauche ou à droite (ou balayage à 3 doigts)	左右切换相邻桌面（或使用触控板三指横向滑动）
+Окно на соседний рабочий стол	Carry Window to Adjacent Desktop	Llevar ventana al escritorio vecino	Fenster auf Nachbarschreibtisch mitnehmen	Déplacer la fenêtre vers le bureau voisin	携窗口移至相邻桌面
+Перенести активное окно на стол слева или справа вместе с фокусом	Carry the focused window one desktop left or right	Mueve la ventana activa al escritorio izquierdo o derecho	Aktives Fenster einen Schreibtisch weiter verschieben	Déplace la fenêtre active vers le bureau gauche ou droit	将当前窗口移至左侧或右侧相邻桌面并保持焦点
+Обзор окон и столов (Mission Control)	Mission Control Overview	Vista general (Mission Control)	Übersicht (Mission Control)	Vue d’ensemble (Mission Control)	全局窗口与桌面总览 (Mission Control)
+Все открытые окна и полоса рабочих столов сверху (или свайп 3 пальцами вверх)	Overview of all open windows and desktops bar (or 3-finger swipe up)	Todas las ventanas abiertas y barra de escritorios (o 3 dedos arriba)	Alle offenen Fenster und Schreibtischleiste (oder 3 Finger hoch)	Toutes les fenêtres et barre des bureaux (ou 3 doigts vers le haut)	平铺预览所有打开窗口与顶部桌面栏（或触控板三指上滑）
+Режим раскладки рабочего стола	Desktop Layout Mode	Modo de disposición del escritorio	Schreibtisch-Layoutmodus	Mode d’agencement du bureau	当前桌面布局模式
+Переключить текущий стол: Свободные окна → Авто-плитка → Бесконечная лента	Cycle current desktop: Free Windows → Auto-Tile → Infinite Ribbon	Alternar escritorio: Ventanas libres → Mosaico → Cinta infinita	Modus wechseln: Freie Fenster → Auto-Kacheln → Endlosband	Alterner : Fenêtres libres → Pavage auto → Ruban infini	循环切换当前桌面：自由窗口 → 自动平铺 → 无限滚动卷轴
+Фокус соседней плитки или колонки	Focus Adjacent Tile or Column	Enfocar mosaico o columna vecina	Benachbarte Kachel oder Spalte fokussieren	Cibler la tuile ou colonne voisine	聚焦相邻平铺窗格或卷轴列
+Переход между окнами по стрелкам в режимах Авто-плитки, Ленты и на Подложке	Move focus directionally in Auto-Tile, Infinite Ribbon, and Scratchpad	Cambiar foco con flechas en Mosaico, Cinta y Scratchpad	Fokus per Pfeiltasten in Kacheln, Band und Scratchpad bewegen	Changer le focus avec les flèches en Pavage, Ruban et Scratchpad	在自动平铺、无限卷轴与暂存抽屉中按方向键切换焦点窗口
+Обмен окон / поворот оси сплита	Swap Windows / Rotate Split Axis	Intercambiar ventanas / rotar división	Fenster tauschen / Teilungsachse drehen	Échanger les fenêtres / pivoter la division	交换窗口位置 / 旋转分割方向
+Переставить колонки в Ленте или поменять местами окна и развернуть ось в Авто-плитке	Reorder columns in Ribbon or swap tiles and rotate split axis in Auto-Tile	Reordenar columnas en Cinta o intercambiar ventanas en Mosaico	Spalten im Band tauschen oder Kachel-Teilung drehen	Réordonner les colonnes du Ruban ou échanger deux tuiles	在卷轴中调换列顺序，或在自动平铺中交换窗口并旋转分割轴
+Изменить размер плитки или колонки	Resize Tile or Ribbon Column	Redimensionar mosaico o columna	Kachel- oder Spaltengröße ändern	Redimensionner la tuile ou la colonne	调整平铺分栏或卷轴列宽
+Плавно сдвинуть границу сплита (также перетаскиванием зазора между окнами мышью)	Adjust split ratio or column width (or drag the gap between windows with mouse)	Ajustar proporción (o arrastrar el espacio entre ventanas)	Teilung anpassen (oder Spalt zwischen Fenstern mit der Maus ziehen)	Ajuster la proportion (ou glisser l’espace entre fenêtres)	平滑缩放窗口比例（也可直接用鼠标拖动窗口间缝隙）
+Прокрутка Бесконечной ленты	Scroll Infinite Ribbon	Desplazar Cinta infinita	Endlosband scrollen	Faire défiler le Ruban infini	滚动无限窗口卷轴
+Плавный горизонтальный скроллинг ленты окон колесом мыши или трекпадом	Smoothly pan the horizontal window ribbon with mouse wheel or trackpad	Desplazamiento horizontal suave con rueda o trackpad	Horizontales Fensterband per Mausrad oder Trackpad verschieben	Défilement horizontal fluide à la molette ou au trackpad	按住 Super 使用鼠标滚轮或触控板平滑横向滑动窗口卷轴
+Ширина колонки в Бесконечной ленте	Cycle Ribbon Column Width	Ancho de columna en Cinta	Spaltenbreite im Endlosband	Largeur de colonne du Ruban	循环切换卷轴列宽预设
+Переключить пресет ширины активного окна по кругу: 50 % → 67 % → 100 % → 33 %	Cycle focused column width preset: 50% → 67% → 100% → 33%	Alternar ancho de columna activa: 50 % → 67 % → 100 % → 33 %	Spaltenbreite durchschalten: 50 % → 67 % → 100 % → 33 %	Alterner la largeur : 50 % → 67 % → 100 % → 33 %	循环切换当前窗口列宽：50% → 67% → 100% → 33%
+Края ленты и выравнивание 50 / 50	Ribbon Edges & Equalize 50 / 50	Extremos de cinta e igualar 50 / 50	Band-Enden & 50/50 ausgleichen	Extrémités du ruban et égaliser 50 / 50	跳转卷轴首尾与重置等宽比例
+Super + Home / End — к первому или последнему окну ленты; Super + 0 — сброс пропорций	Super + Home / End jumps to first or last column; Super + 0 equalizes proportions	Super + Inicio / Fin salta al extremo; Super + 0 iguala proporciones	Super + Pos1 / Ende springt zum Rand; Super + 0 gleicht aus	Super + Début / Fin va aux bords ; Super + 0 égalise	Super + Home / End 跳至首尾窗口；Super + 0 恢复均分比例
+Переключатель программ	Application Switcher	Selector de aplicaciones	Programmumschalter	Changeur d’applications	应用程序切换器
+Быстрый переход между открытыми приложениями (также работает Super + Tab)	Switch between running apps in MRU order (Super + Tab also works)	Cambiar entre aplicaciones abiertas (también Super + Tab)	Zwischen laufenden Apps wechseln (auch Super + Tab)	Basculer entre les apps ouvertes (Super + Tab fonctionne aussi)	按最近使用顺序切换运行中的应用（Super + Tab 同样可用）
+Окна текущей программы	Cycle Windows of Current App	Ventanas de la aplicación actual	Fenster der aktuellen App wechseln	Fenêtres de l’application active	在同一应用的多个窗口间切换
+Переключение только между окнами активного приложения (также Super + `)	Cycle exclusively among windows of the focused application (also Super + `)	Alternar solo entre ventanas de la app activa (también Super + `)	Nur zwischen Fenstern des aktiven Programms wechseln (auch Super + `)	Alterner uniquement entre les fenêtres de l’app active	仅在当前聚焦应用自身的多个窗口之间快速轮换
+Прижать окно к половине или четверти	Snap Window to Half or Quarter	Ajustar ventana a mitad o cuarto	Fenster an Hälfte oder Viertel einrasten	Aimanter la fenêtre en moitié ou quart	将窗口贴靠至半屏或四分之一屏
+На свободном столе: прижать к краю экрана; повтор со смежной стрелкой — в угол (1/4)	In Free mode: snap to screen half; press adjacent arrow for quarter corner	En modo libre: mitad de pantalla; flecha contigua para esquina (1/4)	Im freien Modus: Bildschirmhälfte; Nachbarpfeil für Viertel-Ecke	En mode libre : moitié d’écran ; flèche voisine pour un quart	自由桌面下贴靠屏幕边缘，再按相邻方向键即可贴靠四角 (1/4)
+Перетащить / изменить размер за любую точку	Move / Resize from Anywhere Inside Window	Mover / redimensionar desde cualquier punto	Überall im Fenster verschieben / skalieren	Déplacer / redimensionner depuis n’importe où	在窗口内任意位置拖动或缩放
+Зажмите Super: левая кнопка мыши двигает окно, правая кнопка меняет его размер	Hold Super: left-drag moves any window, right-drag resizes it effortlessly	Mantenga Super: clic izq. mueve la ventana y clic der. cambia su tamaño	Super halten: Links ziehen bewegt, Rechts ziehen ändert die Größe	Maintenez Super : clic gauche déplace, clic droit redimensionne	按住 Super：鼠标左键直接移动窗口，右键直接调整窗口大小
+Закрепить компактное окно поверх всех рабочих столов с прилипанием к углам экрана	Pin a compact floating window above all desktops with magnetic corner snap	Fija una ventana compacta sobre todos los escritorios	Kompaktes Fenster über allen Schreibtischen anheften	Épingle une mini-fenêtre au-dessus de tous les bureaux	将小窗固定在所有桌面最上层，自动磁吸贴靠屏幕四角
+Призрачный PiP («Сквозь курсор»)	Ghost PiP (Click-Through)	PiP fantasma (clic a través)	Geister-PiP (klickdurchlässig)	PiP fantôme (clic traversant)	幽灵画中画（鼠标点击穿透）
+Полупрозрачное окно пропускает все клики насквозь; зажмите Super, чтобы перетащить	Translucent PiP lets all clicks pass through; hold Super to grab or move	La ventana translúcida deja pasar los clics; mantenga Super para moverla	Halbtransparentes Fenster lässt Klicks durch; Super zum Bewegen halten	La fenêtre translucide laisse passer les clics ; Super pour déplacer	半透明置顶小窗让鼠标点击完全穿透；按住 Super 可临时抓取移动
+Развернуть / увеличить окно	Maximize / Zoom Window	Maximizar / ampliar ventana	Fenster maximieren / zoomen	Agrandir / zoomer la fenêtre	最大化 / 缩放窗口
+Развернуть окно на рабочую область (в Авто-плитке и Ленте — временный зум на весь стол)	Fill the desktop work area (toggles full-space zoom in Auto-Tile and Ribbon)	Ocupar el área de trabajo (zoom completo en Mosaico y Cinta)	Arbeitsbereich füllen (Vollflächen-Zoom in Kacheln und Band)	Occuper tout l’espace de travail (zoom en Pavage et Ruban)	铺满桌面工作区（在自动平铺与卷轴模式下切换单窗全屏放大）
+Свернуть окно в Dock	Minimize Window to Dock	Minimizar ventana al Dock	Fenster im Dock ablegen	Réduire la fenêtre dans le Dock	最小化窗口至 Dock
+Плавно убрать активное окно в правую секцию панели Dock	Smoothly minimize the active window into the right side of the Dock	Minimiza suavemente la ventana activa en el Dock	Aktives Fenster sanft rechts im Dock ablegen	Réduit la fenêtre active dans la partie droite du Dock	将当前窗口平滑收入底部 Dock 栏右侧区域
+Скрыть программу (Super + Alt + H — остальные)	Hide App (Super + Alt + H Hides Others)	Ocultar app (Super + Alt + H oculta el resto)	App ausblenden (Super + Alt + H blendet andere aus)	Masquer l’app (Super + Alt + H masque les autres)	隐藏当前应用（Super + Alt + H 隐藏其他应用）
+Спрятать все окна активного приложения или оставить на экране только его	Hide all windows of the focused app, or hide every other app	Oculta todas las ventanas de la app activa o deja solo esa	Alle Fenster der aktiven App oder alle übrigen ausblenden	Masque toutes les fenêtres de l’app active ou toutes les autres	隐藏当前应用的全部窗口，或隐藏其余所有窗口专注工作
+Закрыть активное окно	Close Focused Window	Cerrar ventana activa	Aktives Fenster schließen	Fermer la fenêtre active	关闭当前窗口
+Закрыть текущее окно, не завершая остальные окна программы	Close the frontmost window without quitting other windows of the app	Cierra la ventana actual sin salir de la aplicación	Aktuelles Fenster schließen, ohne die App zu beenden	Ferme la fenêtre actuelle sans quitter l’application	仅关闭当前聚焦窗口，保留该应用的其他窗口运行
+Закрыть все окна активного приложения	Quit all windows of the focused application	Cerrar todas las ventanas de la aplicación activa	Alle Fenster des aktiven Programms beenden	Fermer toutes les fenêtres de l’application active	关闭当前聚焦应用的全部窗口并退出程序
+Снимок всего экрана	Full-Screen Screenshot	Captura de pantalla completa	Ganzer Bildschirm (Foto)	Capture de tout l’écran	截取全屏截图
+Сохранить PNG в папку снимков и сразу скопировать изображение в буфер обмена	Save PNG to Screenshots folder and copy image to clipboard	Guarda PNG en Capturas y copia la imagen al portapapeles	PNG im Ordner speichern und in die Zwischenablage kopieren	Enregistre un PNG et copie l’image dans le presse-papiers	保存 PNG 至截图文件夹，并同时复制图像到剪贴板
+Снимок выбранной области	Area Selection Screenshot	Captura de área seleccionada	Bereichsaufnahme	Capture d’une zone sélectionnée	截取框选区域截图
+Выделить прямоугольник на экране мышью (Esc — отменить выделение)	Drag a rectangle with the cursor (press Esc to cancel selection)	Seleccione un rectángulo con el ratón (Esc para cancelar)	Rechteck mit der Maus aufziehen (Esc bricht ab)	Tracez un rectangle à la souris (Échap pour annuler)	用鼠标拖出矩形区域截图（按 Esc 取消框选）
+Снимок активного окна	Focused Window Screenshot	Captura de la ventana activa	Aktives Fenster fotografieren	Capture de la fenêtre active	截取当前激活窗口
+Чистый кадр сфокусированного окна без лишнего фона	Capture a clean shot of the focused window	Captura limpia de la ventana enfocada	Saubere Aufnahme des fokussierten Fensters	Capture propre de la fenêtre active sans arrière-plan	单独截取当前聚焦窗口画面，不含多余桌面背景
+Панель записи видео с экрана	Screen Video Recording HUD	Panel de grabación de pantalla	Bildschirmaufnahme-Leiste	Barre d’enregistrement vidéo	屏幕视频录制控制栏
+Запись экрана, окна или области в MP4 со звуком (также Ctrl + Shift + Print)	Record screen, window, or region to MP4 with audio (also Ctrl + Shift + Print)	Grabe pantalla, ventana o región en MP4 con audio	Bildschirm, Fenster oder Bereich als MP4 mit Ton aufnehmen	Enregistrez écran, fenêtre ou zone en MP4 avec son	录制全屏、单窗口或自定义区域 MP4 视频与音频（亦支持 Ctrl+Shift+Print）
+Смена раскладки клавиатуры	Switch Keyboard Layout	Cambiar distribución de teclado	Tastaturbelegung wechseln	Changer de disposition clavier	切换键盘输入布局
+Переключение языка ввода (RU / EN); сочетание выбирается в «Настройках → Клавиатура»	Switch input language; customize chord in System Settings → Keyboard	Cambia el idioma de entrada; configurable en Ajustes → Teclado	Eingabesprache wechseln; einstellbar unter Einstellungen → Tastatur	Change la langue de saisie ; réglable dans Réglages → Clavier	切换输入语言布局；可在“系统设置 → 键盘”中自由更改组合键
+Заблокировать экран	Lock Screen	Bloquear pantalla	Bildschirm sperren	Verrouiller l’écran	立即锁定屏幕
+Мгновенно закрыть сеанс экраном блокировки с часами и вводом пароля	Immediately lock the session with clock and password prompt	Bloquea la sesión al instante con reloj y contraseña	Sitzung sofort mit Uhr und Passworteingabe sperren	Verrouille immédiatement la session par mot de passe	立即唤起带时钟与密码验证的锁屏界面保护会话
+Мониторинг системы (Диспетчер задач)	Activity Monitor (Task Manager)	Monitor del sistema	Aktivitätsanzeige (Task-Manager)	Moniteur d’activité	系统监视器（任务管理器）
+Нагрузка на ЦП и память, список процессов и принудительное завершение зависших задач	CPU & memory usage, process list, and force-quitting unresponsive tasks	Uso de CPU y memoria, procesos y cierre de tareas bloqueadas	CPU- & Speicherauslastung, Prozesse und Sofort-Beenden	Charge CPU/mémoire, processus et arrêt forcé	查看 CPU 与内存占用、进程列表并强制结束无响应程序
+Масштаб интерфейса (HiDPI)	Interface Scale (HiDPI)	Escala de interfaz (HiDPI)	Oberflächenskalierung (HiDPI)	Échelle d’interface (HiDPI)	界面清晰缩放比例 (HiDPI)
+Быстрое переключение чёткого масштаба экрана на лету	Cycle crisp display scaling factors on the fly	Alternar escala nítida de pantalla al instante	Scharfe Bildschirmskalierung direkt umschalten	Alterner l’échelle d’affichage HiDPI à la volée	实时切换高分屏界面缩放倍率
+Перезагрузить оболочку / Выйти из сеанса	Reload Shell / Log Out	Recargar shell / Cerrar sesión	Shell neu laden / Abmelden	Recharger le shell / Se déconnecter	热重载桌面外壳 / 退出会话
+Super + Shift + R обновляет панель без закрытия окон; Ctrl + Alt + Backspace — выход	Super + Shift + R hot-reloads UI keeping windows open; Ctrl + Alt + Backspace logs out	Super + Shift + R recarga la interfaz; Ctrl + Alt + Retroceso cierra sesión	Super + Shift + R lädt UI neu; Ctrl + Alt + Rücktaste meldet ab	Super + Shift + R recharge l’UI ; Ctrl + Alt + Retour quitte la session	Super+Shift+R 无损刷新界面不关窗口；Ctrl+Alt+Backspace 退出会话
+Открыть Терминал	Open Terminal	Abrir Terminal	Terminal öffnen	Ouvrir le Terminal	打开终端
+Запуск терминала (также работает Super + T; внутри терминала Ctrl + Shift + T — вкладка)	Launch Terminal (Super + T also works; Ctrl + Shift + T opens a new tab)	Abre la terminal (también Super + T; Ctrl + Shift + T nueva pestaña)	Terminal starten (auch Super + T; Ctrl + Shift + T neuer Tab)	Lance le terminal (aussi Super + T ; Ctrl + Shift + T nouvel onglet)	启动终端（Super + T 同样有效；终端内按 Ctrl + Shift + T 新建标签页）
+Открыть Файлы	Open Files	Abrir Archivos	Dateien öffnen	Ouvrir Fichiers	打开文件管理器
+Запуск файлового менеджера Пёрышка	Launch Umi File Manager	Abre el gestor de archivos de Umi	Umi-Dateimanager öffnen	Ouvre le gestionnaire de fichiers de Umi	启动 Umi 文件管理器浏览目录
+Файлы: Быстрый просмотр и навигация	Files: Quick Look & Navigation	Archivos: Vista rápida y navegación	Dateien: Übersicht & Navigation	Fichiers : Coup d’œil et navigation	文件：空格快速预览与导航
+Пробел — предпросмотр файла, Ctrl + L — путь, Ctrl + H — скрытые файлы, F2 — имя	Space previews file, Ctrl + L edits path, Ctrl + H toggles dotfiles, F2 renames	Espacio previsualiza, Ctrl + L ruta, Ctrl + H ocultos, F2 renombrar	Leertaste Vorschau, Ctrl + L Pfad, Ctrl + H Versteckte, F2 Umbenennen	Espace aperçu, Ctrl + L chemin, Ctrl + H cachés, F2 renommer	空格快速预览文件，Ctrl+L 输入路径，Ctrl+H 显示隐藏文件，F2 重命名
+Терминал: буфер обмена и поиск	Terminal: Clipboard & Search	Terminal: portapapeles y búsqueda	Terminal: Zwischenablage & Suche	Terminal : presse-papiers et recherche	终端：复制粘贴与输出搜索
+Ctrl + Shift + C / V — копировать и вставить, Ctrl + Shift + F — поиск по выводу	Ctrl + Shift + C / V copies and pastes, Ctrl + Shift + F searches scrollback	Ctrl + Shift + C / V copia y pega, Ctrl + Shift + F busca en la salida	Ctrl + Shift + C / V kopiert/fügt ein, Ctrl + Shift + F durchsucht Ausgabe	Ctrl + Shift + C / V copie/colle, Ctrl + Shift + F cherche dans la sortie	Ctrl + Shift + C / V 复制与粘贴文本，Ctrl + Shift + F 搜索终端历史
+Текстовый редактор и Заметки	TextEdit & Notes	Editor de texto y Notas	Texteditor & Notizen	Éditeur de texte et Notes	文本编辑器与备忘录
+Ctrl + N — новый документ, Ctrl + S — сохранить, Ctrl + F — поиск, Ctrl + Z — отменить	Ctrl + N new file, Ctrl + S save, Ctrl + F find, Ctrl + Z undo	Ctrl + N nuevo, Ctrl + S guardar, Ctrl + F buscar, Ctrl + Z deshacer	Ctrl + N neu, Ctrl + S sichern, Ctrl + F suchen, Ctrl + Z widerrufen	Ctrl + N nouveau, Ctrl + S enregistrer, Ctrl + F chercher, Ctrl + Z annuler	Ctrl + N 新建，Ctrl + S 保存，Ctrl + F 查找，Ctrl + Z 撤销
+Рабочий стол ИИ-помощника (Ларвис)	AI Assistant Desktop (Larvis)	Escritorio del asistente IA (Larvis)	KI-Assistenten-Schreibtisch (Larvis)	Bureau de l’assistant IA (Larvis)	AI 助手独立桌面 (Larvis)
+Переключиться на изолированный рабочий стол автономного агента и вернуться обратно	Toggle the isolated nested desktop for autonomous AI agent workflows	Alternar el escritorio aislado del agente autónomo	Zum isolierten Schreibtisch des KI-Agenten wechseln und zurück	Basculer vers le bureau isolé de l’agent IA et revenir	一键切入或切出自主 AI 代理专属隔离桌面
+# ── Software Store: Flathub ──
+Каталог Flathub	Flathub Catalog	Catálogo de Flathub	Flathub-Katalog	Catalogue Flathub	Flathub 软件目录
+Подключить Flathub	Connect Flathub	Conectar Flathub	Flathub verbinden	Connecter Flathub	连接 Flathub
+Тысячи дополнительных программ в свежих версиях: браузеры, мессенджеры, редакторы и игры.	Thousands of extra apps in their latest versions: browsers, messengers, editors and games.	Miles de aplicaciones adicionales en sus versiones más recientes: navegadores, mensajería, editores y juegos.	Tausende zusätzliche Programme in aktuellen Versionen: Browser, Messenger, Editoren und Spiele.	Des milliers d’applications supplémentaires dans leurs dernières versions : navigateurs, messageries, éditeurs et jeux.	数千款最新版本的精选扩展应用：浏览器、通讯工具、编辑器与游戏。
+Каталог Flathub подключён	Flathub catalog connected	Catálogo de Flathub conectado	Flathub-Katalog verbunden	Catalogue Flathub connecté	Flathub 软件目录已连接
+Не удалось подключить Flathub	Could not connect Flathub	No se pudo conectar Flathub	Flathub konnte nicht verbunden werden	Impossible de connecter Flathub	无法连接 Flathub
+Популярное во Flathub	Popular on Flathub	Popular en Flathub	Beliebt auf Flathub	Populaire sur Flathub	Flathub 热门应用
+системные пакеты и Flathub	system packages & Flathub	paquetes del sistema y Flathub	Systempakete & Flathub	paquets système et Flathub	系统软件包与 Flathub
+Источник	Source	Origen	Quelle	Source	软件源
+Источник:	Source:	Origen:	Quelle:	Source :	软件源：
+Системный пакет	System Package	Paquete del sistema	Systempaket	Paquet système	系统软件包
+Flathub (Flatpak)	Flathub (Flatpak)	Flathub (Flatpak)	Flathub (Flatpak)	Flathub (Flatpak)	Flathub (Flatpak)
+Установка поддержки Flatpak…	Installing Flatpak support…	Instalando soporte para Flatpak…	Flatpak-Unterstützung wird installiert …	Installation de la prise en charge Flatpak…	正在安装 Flatpak 支持…
+Подключение репозитория Flathub…	Connecting the Flathub repository…	Conectando el repositorio de Flathub…	Flathub-Repository wird verbunden …	Connexion au dépôt Flathub…	正在连接 Flathub 软件仓库…
+Загрузка каталога программ Flathub…	Downloading the Flathub app catalog…	Descargando el catálogo de Flathub…	Flathub-Programmkatalog wird heruntergeladen …	Téléchargement du catalogue Flathub…	正在下载 Flathub 应用目录…
+Не удалось найти команду flatpak после установки	Could not find the flatpak command after installation	No se encontró el comando flatpak tras la instalación	Der Befehl flatpak wurde nach der Installation nicht gefunden	Commande flatpak introuvable après l’installation	安装后未找到 flatpak 命令
+Не удалось загрузить каталог Flathub. Проверьте подключение к интернету	Could not load the Flathub catalog. Check your Internet connection	No se pudo cargar el catálogo de Flathub. Comprueba la conexión a Internet	Flathub-Katalog konnte nicht geladen werden. Prüfe die Internetverbindung	Impossible de charger le catalogue Flathub. Vérifiez la connexion Internet	无法加载 Flathub 目录。请检查网络连接
+Flatpak не установлен	Flatpak is not installed	Flatpak no está instalado	Flatpak ist nicht installiert	Flatpak n’est pas installé	未安装 Flatpak
+Не удалось запустить Flatpak	Could not start Flatpak	No se pudo iniciar Flatpak	Flatpak konnte nicht gestartet werden	Impossible de lancer Flatpak	无法启动 Flatpak
+# ── File manager: menus, dialogs, status ──
+Вырезать	Cut	Cortar	Ausschneiden	Couper	剪切
+Открыть с помощью…	Open With…	Abrir con…	Öffnen mit …	Ouvrir avec…	打开方式…
+Открыть в приложении	Open in Application	Abrir en la aplicación	In Anwendung öffnen	Ouvrir dans l’application	在应用程序中打开
+Другое приложение…	Other Application…	Otra aplicación…	Andere Anwendung…	Autre application…	其他应用程序…
+Выберите программу или введите команду / путь	Choose an application or enter a command / path	Elige una aplicación o introduce un comando / ruta	Wähle ein Programm oder gib einen Befehl / Pfad ein	Choisissez une application ou saisissez une commande / un chemin	选择应用程序或输入命令 / 路径
+Команда, путь или поиск…	Command, path or search…	Comando, ruta o búsqueda…	Befehl, Pfad oder Suche …	Commande, chemin ou recherche…	命令、路径或搜索…
+Совпадений в списке нет — нажмите «Открыть» для запуска команды	No matches in the list — click Open to run the command	No hay coincidencias en la lista: pulsa Abrir para ejecutar el comando	Keine Treffer in der Liste – klicke auf „Öffnen“, um den Befehl auszuführen	Aucune correspondance dans la liste — cliquez sur « Ouvrir » pour lancer la commande	列表中没有匹配项——点按“打开”以运行命令
+Свойства папки	Get Info	Obtener información	Informationen	Lire les informations	显示简介
+Скрытые файлы	Hidden Files	Archivos ocultos	Versteckte Dateien	Fichiers masqués	隐藏文件
+Значки	Icons	Iconos	Symbole	Icônes	图标
+Список	List	Lista	Liste	Liste	列表
+Упорядочить	Sort By	Ordenar por	Sortieren nach	Trier par	排序方式
+Дата изменения	Date Modified	Fecha de modificación	Änderungsdatum	Date de modification	修改日期
+Удалить навсегда…	Delete Permanently…	Eliminar permanentemente…	Endgültig löschen …	Supprimer définitivement…	永久删除…
+Содержит	Contains	Contiene	Enthält	Contient	包含
+Создан	Created	Creado	Erstellt	Création	创建时间
+Открыт	Opened	Abierto	Geöffnet	Ouverture	打开时间
+Права	Permissions	Permisos	Zugriffsrechte	Permissions	权限
+Подсчёт…	Calculating…	Calculando…	Wird berechnet …	Calcul en cours…	正在计算…
+Папка пуста	Folder is Empty	La carpeta está vacía	Der Ordner ist leer	Le dossier est vide	文件夹为空
+Пустой файл	Empty File	Archivo vacío	Leere Datei	Fichier vide	空文件
+Показана начальная часть файла	Showing the beginning of the file	Se muestra el principio del archivo	Dateianfang wird angezeigt	Début du fichier affiché	显示文件开头部分
+Не удаётся открыть папку	Can’t open the folder	No se puede abrir la carpeta	Der Ordner kann nicht geöffnet werden	Impossible d’ouvrir le dossier	无法打开文件夹
+Нечего отменять	Nothing to undo	Nada que deshacer	Nichts zum Widerrufen	Rien à annuler	没有可撤销的操作
+Не удалось отменить: файл не найден	Couldn’t undo: file not found	No se pudo deshacer: archivo no encontrado	Widerrufen nicht möglich: Datei nicht gefunden	Annulation impossible : fichier introuvable	无法撤销：找不到文件
+Папка уже удалена	The folder has already been deleted	La carpeta ya se ha eliminado	Der Ordner wurde bereits gelöscht	Le dossier a déjà été supprimé	文件夹已被删除
+Переименование отменено	Rename undone	Cambio de nombre deshecho	Umbenennen widerrufen	Renommage annulé	已撤销重命名
+Создание папки отменено	Folder creation undone	Creación de carpeta deshecha	Ordnererstellung widerrufen	Création du dossier annulée	已撤销新建文件夹
+Папка перемещена в Корзину	Folder moved to Trash	Carpeta movida a la Papelera	Ordner in den Papierkorb gelegt	Dossier placé dans la Corbeille	文件夹已移到废纸篓
+Отмена создания папки	Undoing folder creation	Deshaciendo la creación de la carpeta	Ordnererstellung wird widerrufen	Annulation de la création du dossier	正在撤销新建文件夹
+Возврат из Корзины…	Restoring from Trash…	Restaurando desde la Papelera…	Wird aus dem Papierkorb zurückgelegt …	Remise depuis la Corbeille…	正在从废纸篓恢复…
+Отмена копирования	Undoing copy	Deshaciendo la copia	Kopieren wird widerrufen	Annulation de la copie	正在撤销拷贝
+Отмена копирования…	Undoing copy…	Deshaciendo la copia…	Kopieren wird widerrufen …	Annulation de la copie…	正在撤销拷贝…
+Отмена перемещения	Undoing move	Deshaciendo el movimiento	Bewegen wird widerrufen	Annulation du déplacement	正在撤销移动
+Отмена перемещения…	Undoing move…	Deshaciendo el movimiento…	Bewegen wird widerrufen …	Annulation du déplacement…	正在撤销移动…
+Корзина очищается…	Emptying Trash…	Vaciando la Papelera…	Papierkorb wird entleert …	Vidage de la Corbeille…	正在清倒废纸篓…
+Остановка…	Stopping…	Deteniendo…	Wird angehalten …	Arrêt…	正在停止…
+Применить ко всем	Apply to All	Aplicar a todos	Auf alle anwenden	Appliquer à tous	应用到全部
+Оставить оба	Keep Both	Conservar ambos	Beide behalten	Conserver les deux	保留两者
+Прервать	Stop	Detener	Abbrechen	Arrêter	停止
+Не закрывать	Don’t Close	No cerrar	Nicht schließen	Ne pas fermer	不要关闭
+Копирование ещё не закончено	Copying isn’t finished yet	La copia aún no ha terminado	Das Kopieren ist noch nicht abgeschlossen	La copie n’est pas terminée	拷贝尚未完成
+Если закрыть окно, копирование прервётся. Недокопированный файл будет удалён.	If you close the window, copying will stop. The partly copied file will be deleted.	Si cierras la ventana, la copia se detendrá. El archivo copiado parcialmente se eliminará.	Wenn du das Fenster schließt, wird das Kopieren abgebrochen. Die teilweise kopierte Datei wird gelöscht.	Si vous fermez la fenêtre, la copie s’arrêtera. Le fichier partiellement copié sera supprimé.	如果关闭窗口，拷贝将中止，未拷贝完的文件将被删除。
+Распаковка ещё не закончена	Extraction isn’t finished yet	La extracción aún no ha terminado	Das Entpacken ist noch nicht abgeschlossen	L’extraction n’est pas terminée	解压尚未完成
+Если закрыть окно, распаковка прервётся. Уже распакованное будет удалено.	If you close the window, extraction will stop. Files already extracted will be deleted.	Si cierras la ventana, la extracción se detendrá. Lo ya extraído se eliminará.	Wenn du das Fenster schließt, wird das Entpacken abgebrochen. Bereits entpackte Dateien werden gelöscht.	Si vous fermez la fenêtre, l’extraction s’arrêtera. Les fichiers déjà extraits seront supprimés.	如果关闭窗口，解压将中止，已解压的文件将被删除。
+Распаковка	Extracting	Extrayendo	Entpacken	Extraction	正在解压
+Объект будет удалён сразу. Это действие нельзя отменить.	The item will be deleted immediately. This action can’t be undone.	El elemento se eliminará de inmediato. Esta acción no se puede deshacer.	Das Objekt wird sofort gelöscht. Dieser Vorgang kann nicht widerrufen werden.	L’élément sera supprimé immédiatement. Cette action est irréversible.	该项目将被立即删除。此操作无法撤销。
+Объекты будут удалены сразу. Это действие нельзя отменить.	The items will be deleted immediately. This action can’t be undone.	Los elementos se eliminarán de inmediato. Esta acción no se puede deshacer.	Die Objekte werden sofort gelöscht. Dieser Vorgang kann nicht widerrufen werden.	Les éléments seront supprimés immédiatement. Cette action est irréversible.	这些项目将被立即删除。此操作无法撤销。
+Архив защищён паролем.	The archive is password-protected.	El archivo está protegido con contraseña.	Das Archiv ist passwortgeschützt.	L’archive est protégée par mot de passe.	归档受密码保护。
+Архив защищён паролем	The archive is password-protected	El archivo está protegido con contraseña	Das Archiv ist passwortgeschützt	L’archive est protégée par mot de passe	归档受密码保护
+Архив повреждён	The archive is damaged	El archivo está dañado	Das Archiv ist beschädigt	L’archive est endommagée	归档已损坏
+Архив пуст	The archive is empty	El archivo está vacío	Das Archiv ist leer	L’archive est vide	归档为空
+Нечего сжимать	Nothing to compress	Nada que comprimir	Nichts zu komprimieren	Rien à compresser	没有可压缩的项目
+Распаковка остановлена	Extraction stopped	Extracción detenida	Entpacken angehalten	Extraction interrompue	解压已停止
+Не удалось распаковать этот архив	Couldn’t extract this archive	No se pudo extraer este archivo	Dieses Archiv konnte nicht entpackt werden	Impossible d’extraire cette archive	无法解压此归档
+Для распаковки этого архива не хватает памяти	Not enough memory to extract this archive	No hay memoria suficiente para extraer este archivo	Zu wenig Speicher zum Entpacken dieses Archivs	Mémoire insuffisante pour extraire cette archive	内存不足，无法解压此归档
+Не хватает места на диске	Not enough disk space	No hay suficiente espacio en el disco	Nicht genug Speicherplatz	Espace disque insuffisant	磁盘空间不足
+Нет прав на запись в эту папку	No permission to write to this folder	No tienes permiso para escribir en esta carpeta	Keine Schreibberechtigung für diesen Ordner	Pas d’autorisation d’écriture dans ce dossier	没有写入此文件夹的权限
+Для дисков нужен пакет udisks2	Disks require the udisks2 package	Los discos requieren el paquete udisks2	Für Laufwerke wird das Paket udisks2 benötigt	Les disques nécessitent le paquet udisks2	磁盘功能需要 udisks2 软件包
+# ── System Settings: wallpaper, keyboard, notifications, sound ──
+Bluetooth и гарнитуры сразу после подключения	Bluetooth devices and headsets right after they connect	Dispositivos Bluetooth y auriculares justo después de conectarse	Bluetooth-Geräte und Headsets direkt nach dem Verbinden	Appareils Bluetooth et casques dès leur connexion	蓝牙设备和耳机连接后立即切换
+Автоповтор применяется сразу во всех программах. В кольце программы выбирают стрелками, Tab, колесом, первой буквой или движением мыши; Enter или щелчок — перейти, Esc — закрыть. Типографская раскладка Ильи Бирмана: с правым Alt набираются типографские символы, с Shift + правый Alt — дополнительные.	Key repeat applies immediately in all apps. In the app ring, choose with arrow keys, Tab, the scroll wheel, the first letter or the mouse; Enter or a click switches, Esc closes. The Ilya Birman typography layout: the right Alt types typographic characters, Shift + right Alt types extra ones.	La repetición de teclas se aplica al instante en todas las aplicaciones. En el anillo de aplicaciones se elige con las flechas, Tab, la rueda, la primera letra o el ratón; Intro o un clic cambia, Esc cierra. Distribución tipográfica de Ilya Birman: con Alt derecho se escriben caracteres tipográficos, con Mayús + Alt derecho, otros adicionales.	Die Tastenwiederholung gilt sofort in allen Programmen. Im Programmring wählst du mit Pfeiltasten, Tab, Mausrad, dem Anfangsbuchstaben oder der Maus; Enter oder Klick wechselt, Esc schließt. Typografisches Layout von Ilja Birman: Mit der rechten Alt-Taste tippst du typografische Zeichen, mit Umschalt + rechter Alt-Taste weitere.	La répétition des touches s’applique immédiatement dans toutes les applications. Dans l’anneau des applications, choisissez avec les flèches, Tab, la molette, la première lettre ou la souris ; Entrée ou un clic bascule, Échap ferme. Disposition typographique d’Ilya Birman : Alt droit saisit les caractères typographiques, Maj + Alt droit en ajoute d’autres.	按键重复会立即应用于所有应用程序。在应用程序环中可用方向键、Tab、滚轮、首字母或鼠标选择；按 Enter 或点按即可切换，按 Esc 关闭。伊利亚·比尔曼印刷排版布局：右 Alt 输入排版符号，Shift + 右 Alt 输入更多符号。
+Автосмена перебирает коллекцию Пёрышка по таймеру или при входе.	Auto-change cycles through the Umi collection on a timer or at login.	El cambio automático recorre la colección de Umi con un temporizador o al iniciar sesión.	Der automatische Wechsel durchläuft die Umi-Sammlung per Timer oder bei der Anmeldung.	Le changement automatique parcourt la collection Umi selon un minuteur ou à l’ouverture de session.	自动更换会按定时或在登录时轮换Umi图库中的图片。
+Без файла	No File	Sin archivo	Keine Datei	Sans fichier	无文件
+Браузер открывает ссылки и HTML-файлы. Терминал запускается по Super+T и Super+Enter. Файловый менеджер открывает папки и «Показать в папке» из программ.	The browser opens links and HTML files. The terminal opens with Super+T and Super+Enter. The file manager opens folders and “Show in Folder” from apps.	El navegador abre enlaces y archivos HTML. El terminal se abre con Super+T y Super+Intro. El gestor de archivos abre carpetas y «Mostrar en la carpeta» desde las aplicaciones.	Der Browser öffnet Links und HTML-Dateien. Das Terminal startet mit Super+T und Super+Enter. Der Dateimanager öffnet Ordner und „Im Ordner zeigen“ aus Programmen.	Le navigateur ouvre les liens et fichiers HTML. Le terminal s’ouvre avec Super+T et Super+Entrée. Le gestionnaire de fichiers ouvre les dossiers et « Afficher dans le dossier » depuis les applications.	浏览器用于打开链接和 HTML 文件。按 Super+T 或 Super+Enter 打开终端。文件管理器用于打开文件夹以及应用程序中的“在文件夹中显示”。
+В случайном порядке	In Random Order	En orden aleatorio	In zufälliger Reihenfolge	Dans un ordre aléatoire	随机顺序
+Всё уходит в центр уведомлений, без баннеров	Everything goes to Notification Center, no banners	Todo va al Centro de notificaciones, sin avisos emergentes	Alles geht an die Mitteilungszentrale, keine Banner	Tout va dans le Centre de notifications, sans bannières	所有通知进入通知中心，不显示横幅
+Градиент, рисуется под экран	Gradient, drawn to fit the screen	Degradado, se dibuja según la pantalla	Verlauf, passend zum Bildschirm gezeichnet	Dégradé, dessiné à la taille de l’écran	渐变，按屏幕尺寸绘制
+Градиенты	Gradients	Degradados	Verläufe	Dégradés	渐变
+Иначе по порядку коллекции	Otherwise in collection order	Si no, en el orden de la colección	Sonst in der Reihenfolge der Sammlung	Sinon dans l’ordre de la collection	否则按图库顺序
+Коллекция Пёрышка	Umi Collection	Colección de Umi	Umi-Sammlung	Collection Umi	Umi图库
+Короткое нажатие Cmd (Super) без других клавиш	A short press of Cmd (Super) with no other keys	Pulsación corta de Cmd (Super) sin otras teclas	Kurzes Drücken von Cmd (Super) ohne weitere Tasten	Appui bref sur Cmd (Super) sans autre touche	单独短按 Cmd（Super）键
+Меню: светлый текст	Menu: light text	Menú: texto claro	Menü: heller Text	Menu : texte clair	菜单：浅色文字
+Меню: тёмный текст	Menu: dark text	Menú: texto oscuro	Menü: dunkler Text	Menu : texte sombre	菜单：深色文字
+Менять обои	Change Wallpaper	Cambiar fondo	Hintergrund wechseln	Changer le fond d’écran	更换壁纸
+Нажмите Caps Lock, чтобы сменить язык; удерживайте, чтобы включить заглавные буквы. Сменить язык можно также в меню источников ввода в строке меню.	Press Caps Lock to switch language; hold it to turn on capital letters. You can also switch language from the input sources menu in the menu bar.	Pulsa Bloq Mayús para cambiar de idioma; mantenla pulsada para activar las mayúsculas. También puedes cambiar de idioma en el menú de fuentes de entrada de la barra de menús.	Drücke die Feststelltaste, um die Sprache zu wechseln; halte sie gedrückt, um Großbuchstaben zu aktivieren. Die Sprache lässt sich auch im Menü der Eingabequellen in der Menüleiste wechseln.	Appuyez sur Verr. maj pour changer de langue ; maintenez-la pour activer les majuscules. Vous pouvez aussi changer de langue depuis le menu des sources de saisie dans la barre des menus.	按 Caps Lock 切换语言；按住可开启大写。也可在菜单栏的输入源菜单中切换语言。
+Новая картинка из коллекции при каждом входе в систему.	A new picture from the collection at every login.	Una imagen nueva de la colección en cada inicio de sesión.	Bei jeder Anmeldung ein neues Bild aus der Sammlung.	Une nouvelle image de la collection à chaque ouverture de session.	每次登录时从图库中选取一张新图片。
+Обычная	Normal	Normal	Normal	Normale	正常
+Оригинальные значки трея вместо монохромных	Original tray icons instead of monochrome ones	Iconos originales de la bandeja en lugar de monocromos	Originale Tray-Symbole statt einfarbiger	Icônes d’origine de la zone de notification au lieu de monochromes	使用原始托盘图标而非单色图标
+Переключаться на наушники	Switch to Headphones	Cambiar a los auriculares	Auf Kopfhörer umschalten	Basculer sur le casque	切换到耳机
+Правый Alt: «ёлочки», — тире, ₽, ≠, ©, →	Right Alt: «guillemets», — dash, ₽, ≠, ©, →	Alt derecho: «comillas», — raya, ₽, ≠, ©, →	Rechte Alt-Taste: «Anführungszeichen», — Gedankenstrich, ₽, ≠, ©, →	Alt droit : « guillemets », — tiret, ₽, ≠, ©, →	右 Alt：«引号»、— 破折号、₽、≠、©、→
+Пробиваются через «Не беспокоить»	Break through Do Not Disturb	Atraviesan «No molestar»	Werden trotz „Nicht stören“ zugestellt	Passent outre « Ne pas déranger »	不受“勿扰模式”限制
+Процедурный	Procedural	Procedural	Prozedural	Procédural	程序生成
+Свои изображения PNG, JPEG и WebP до 32 МБ. Градиенты рисуются на лету под разрешение экрана и не занимают места на диске.	Your own PNG, JPEG and WebP images up to 32 MB. Gradients are drawn on the fly for the screen resolution and take no disk space.	Tus propias imágenes PNG, JPEG y WebP de hasta 32 MB. Los degradados se dibujan al vuelo según la resolución de la pantalla y no ocupan espacio en disco.	Eigene PNG-, JPEG- und WebP-Bilder bis 32 MB. Verläufe werden bei Bedarf passend zur Bildschirmauflösung gezeichnet und belegen keinen Speicherplatz.	Vos propres images PNG, JPEG et WebP jusqu’à 32 Mo. Les dégradés sont dessinés à la volée selon la résolution de l’écran et n’occupent pas d’espace disque.	可使用自己的 PNG、JPEG 和 WebP 图片，最大 32 MB。渐变会按屏幕分辨率即时绘制，不占用磁盘空间。
+Скорость анимаций	Animation Speed	Velocidad de las animaciones	Animationsgeschwindigkeit	Vitesse des animations	动画速度
+Следующая смена через {}. Отсчёт сохраняется между перезапусками; в ожидании ничего не работает.	Next change in {}. The countdown persists across restarts; nothing runs while waiting.	Próximo cambio en {}. La cuenta atrás se conserva entre reinicios; mientras espera no se ejecuta nada.	Nächster Wechsel in {}. Der Countdown bleibt über Neustarts erhalten; im Wartezustand läuft nichts.	Prochain changement dans {}. Le compte à rebours est conservé entre les redémarrages ; rien ne s’exécute pendant l’attente.	下次更换将在 {} 后进行。倒计时会在重启后保留；等待期间不会运行任何进程。
+Следующие	Next	Siguiente	Nächstes	Suivant	下一张
+Срочные уведомления	Urgent Notifications	Notificaciones urgentes	Dringende Mitteilungen	Notifications urgentes	紧急通知
+Типографская раскладка	Typographic Layout	Distribución tipográfica	Typografisches Layout	Disposition typographique	印刷排版布局
+Только для изображений	Pictures only	Solo para imágenes	Nur für Bilder	Uniquement pour les images	仅适用于图片
+Требуется повторное сопряжение	Needs to be paired again	Requiere volver a emparejar	Muss erneut gekoppelt werden	Nouvel appairage requis	需要重新配对
+Цветные значки в строке меню	Colored Icons in the Menu Bar	Iconos de color en la barra de menús	Farbige Symbole in der Menüleiste	Icônes en couleur dans la barre des menus	菜单栏彩色图标
+меньше минуты	less than a minute	menos de un minuto	weniger als eine Minute	moins d’une minute	不到一分钟
+Не исполняется	Not Running	No se está ejecutando	Läuft nicht	Inactif	未运行
+{} мин	{} min	{} min	{} Min.	{} min	{} 分钟
+{} ч {} мин	{0} h {1} min	{0} h {1} min	{0} Std. {1} Min.	{0} h {1} min	{0} 小时 {1} 分钟
+Основной цвет #{}	Dominant Color #{}	Color principal #{}	Hauptfarbe #{}	Couleur dominante #{}	主色 #{}
+# ── Composed messages (templates) ──
+Вырезано: {}	Cut: {}	Cortado: {}	Ausgeschnitten: {}	Coupé : {}	已剪切：{}
+Скопировано: {}	Copied: {}	Copiado: {}	Kopiert: {}	Copié : {}	已拷贝：{}
+Перемещено: {}	Moved: {}	Movido: {}	Bewegt: {}	Déplacé : {}	已移动：{}
+Удалено: {}	Deleted: {}	Eliminado: {}	Gelöscht: {}	Supprimé : {}	已删除：{}
+В Корзину: {}	Moved to Trash: {}	A la Papelera: {}	In den Papierkorb: {}	Dans la Corbeille : {}	已移到废纸篓：{}
+Возвращено: {}	Restored: {}	Restaurado: {}	Zurückgelegt: {}	Remis en place : {}	已恢复：{}
+Не удалось подключить «{}»: {}	Couldn’t mount “{}”: {}	No se pudo montar «{}»: {}	„{}“ konnte nicht eingebunden werden: {}	Impossible de monter « {} » : {}	无法装载“{}”：{}
+«{}» можно отключить	“{}” can now be ejected	«{}» ya se puede expulsar	„{}“ kann jetzt ausgeworfen werden	« {} » peut maintenant être éjecté	现在可以推出“{}”
+Не удалось извлечь «{}»: {}	Couldn’t eject “{}”: {}	No se pudo expulsar «{}»: {}	„{}“ konnte nicht ausgeworfen werden: {}	Impossible d’éjecter « {} » : {}	无法推出“{}”：{}
+Подключение «{}»…	Mounting “{}”…	Montando «{}»…	„{}“ wird eingebunden …	Montage de « {} »…	正在装载“{}”…
+Открывается «{}»	Opening “{}”	Abriendo «{}»	„{}“ wird geöffnet	Ouverture de « {} »	正在打开“{}”
+Не удалось сжать: {}	Couldn’t compress: {}	No se pudo comprimir: {}	Komprimieren nicht möglich: {}	Impossible de compresser : {}	无法压缩：{}
+Не удалось распаковать: {}	Couldn’t extract: {}	No se pudo extraer: {}	Entpacken nicht möglich: {}	Impossible d’extraire : {}	无法解压：{}
+Не удалось отменить: «{}» уже существует	Couldn’t undo: “{}” already exists	No se pudo deshacer: «{}» ya existe	Widerrufen nicht möglich: „{}“ existiert bereits	Annulation impossible : « {} » existe déjà	无法撤销：“{}”已存在
+Не удалось отменить переименование: {}	Couldn’t undo the rename: {}	No se pudo deshacer el cambio de nombre: {}	Umbenennen konnte nicht widerrufen werden: {}	Impossible d’annuler le renommage : {}	无法撤销重命名：{}
+Не удалось переименовать: {}	Couldn’t rename: {}	No se pudo cambiar el nombre: {}	Umbenennen nicht möglich: {}	Impossible de renommer : {}	无法重命名：{}
+Не удалось создать папку: {}	Couldn’t create the folder: {}	No se pudo crear la carpeta: {}	Ordner konnte nicht angelegt werden: {}	Impossible de créer le dossier : {}	无法新建文件夹：{}
+Не удалось запустить «{}»: {}	Couldn’t launch “{}”: {}	No se pudo abrir «{}»: {}	„{}“ konnte nicht gestartet werden: {}	Impossible de lancer « {} » : {}	无法启动“{}”：{}
+Папка «{}» не найдена	Folder “{}” not found	No se encuentra la carpeta «{}»	Ordner „{}“ nicht gefunden	Dossier « {} » introuvable	找不到文件夹“{}”
+«{}» уже существует	“{}” already exists	«{}» ya existe	„{}“ existiert bereits	« {} » existe déjà	“{}”已存在
+{}: не удалось для {}	{0}: failed for {1}	{0}: error en {1}	{0}: fehlgeschlagen für {1}	{0} : échec pour {1}	{0}：{1} 个失败
+{} остановлено	{} stopped	{} detenido	{} angehalten	{} interrompu	{}已停止
+{} «{}» в «{}»	{0} “{1}” to “{2}”	{0} «{1}» en «{2}»	{0} „{1}“ nach „{2}“	{0} « {1} » vers « {2} »	{0}“{1}”到“{2}”
+{} {} в «{}»	{0} {1} to “{2}”	{0} {1} en «{2}»	{0} {1} nach „{2}“	{0} {1} vers « {2} »	{0} {1} 到“{2}”
+{} из {}	{} of {}	{} de {}	{} von {}	{} sur {}	{}，共 {}
+{} из {} — осталось {}	{0} of {1} — {2} remaining	{0} de {1} — quedan {2}	{0} von {1} — noch {2}	{0} sur {1} — {2} restantes	{0}，共 {1} — 剩余 {2}
+около {} с	about {} sec	unos {} s	etwa {} Sek.	environ {} s	约 {} 秒
+около {} мин	about {} min	unos {} min	etwa {} Min.	environ {} min	约 {} 分钟
+более {}	more than {}	más de {}	mehr als {}	plus de {}	超过 {}
+Выбрано {} из {}	{} of {} selected	{} de {} seleccionados	{} von {} ausgewählt	{} sur {} sélectionnés	已选择 {}/{}
+Диск {}	Disk {}	Disco {}	Datenträger {}	Disque {}	磁盘 {}
+Удалить «{}» безвозвратно?	Delete “{}” permanently?	¿Eliminar «{}» permanentemente?	„{}“ endgültig löschen?	Supprimer « {} » définitivement ?	要永久删除“{}”吗？
+Удалить безвозвратно {}?	Delete {} permanently?	¿Eliminar {} permanentemente?	{} endgültig löschen?	Supprimer {} définitivement ?	要永久删除 {} 吗？
+{} будут удалены. Это действие нельзя отменить.	{} will be deleted. This action can’t be undone.	Se eliminarán {}. Esta acción no se puede deshacer.	{} werden gelöscht. Dieser Vorgang kann nicht widerrufen werden.	{} seront supprimés. Cette action est irréversible.	将删除 {}。此操作无法撤销。
+Введите пароль для «{}»	Enter the password for “{}”	Introduce la contraseña de «{}»	Passwort für „{}“ eingeben	Saisissez le mot de passe de « {} »	请输入“{}”的密码
+Открыть «{}»	Open “{}”	Abrir «{}»	„{}“ öffnen	Ouvrir « {} »	打开“{}”
+{}. Для RAR нужна программа unar (пакет unar)	{}. RAR needs the unar program (the unar package)	{}. RAR requiere el programa unar (paquete unar)	{}. Für RAR wird das Programm unar benötigt (Paket unar)	{}. RAR nécessite le programme unar (paquet unar)	{}。RAR 需要 unar 程序（unar 软件包）
+# ── Units, counts, dates ──
+КБ	KB	KB	KB	Ko	KB
+МБ	MB	MB	MB	Mo	MB
+ГБ	GB	GB	GB	Go	GB
+ТБ	TB	TB	TB	To	TB
+ГГц	GHz	GHz	GHz	GHz	GHz
+МГц	MHz	MHz	MHz	MHz	MHz
+свёрнуто	minimized	minimizada	minimiert	réduite	已最小化
+# ── Calendar ──
+Январь	January	Enero	Januar	Janvier	一月
+Февраль	February	Febrero	Februar	Février	二月
+Март	March	Marzo	März	Mars	三月
+Апрель	April	Abril	April	Avril	四月
+Май	May	Mayo	Mai	Mai	五月
+Июнь	June	Junio	Juni	Juin	六月
+Июль	July	Julio	Juli	Juillet	七月
+Август	August	Agosto	August	Août	八月
+Сентябрь	September	Septiembre	September	Septembre	九月
+Октябрь	October	Octubre	Oktober	Octobre	十月
+Ноябрь	November	Noviembre	November	Novembre	十一月
+Декабрь	December	Diciembre	Dezember	Décembre	十二月
+Пн	Mo	L	Mo	lu	一
+Вт	Tu	M	Di	ma	二
+Ср	We	X	Mi	me	三
+Чт	Th	J	Do	je	四
+Пт	Fr	V	Fr	ve	五
+Сб	Sa	S	Sa	sa	六
+Вс	Su	D	So	di	日
+# ── Shell ──
+Без звука ›	Muted ›	Silenciado ›	Stummgeschaltet ›	Muet ›	静音 ›
+Яркость этого дисплея недоступна	Brightness is unavailable for this display	El brillo de esta pantalla no está disponible	Die Helligkeit dieses Displays ist nicht verfügbar	La luminosité de cet écran n’est pas disponible	此显示器的亮度不可用
+Ларвис	Larvis	Larvis	Larvis	Larvis	Larvis
+Полноэкранный режим	Full Screen	Pantalla completa	Vollbildmodus	Plein écran	全屏幕
+Развернуть активное окно на весь экран (скрывает Dock и верхнюю панель) и вернуть обратно	Expand the active window to the full screen (hides the Dock and the menu bar) and back	Ampliar la ventana activa a pantalla completa (oculta el Dock y la barra de menús) y volver	Das aktive Fenster im Vollbild anzeigen (blendet Dock und Menüleiste aus) und wieder zurück	Passer la fenêtre active en plein écran (masque le Dock et la barre des menus) et revenir	将活跃窗口扩展到全屏幕（隐藏程序坞和菜单栏）并还原
+Пёрышко Неон	Umi Neon	Umi Neón	Umi Neon	Umi Néon	Umi霓虹
+Экран Пёрышка	Umi Screen	Pantalla de Umi	Umi-Bildschirm	Écran Umi	Umi屏幕
+Слишком много демонстраций экрана	Too many screen shares	Demasiadas pantallas compartidas	Zu viele Bildschirmfreigaben	Trop de partages d’écran	屏幕共享过多
+Не удалось закодировать снимок окна	Couldn’t encode the window screenshot	No se pudo codificar la captura de la ventana	Das Fensterfoto konnte nicht kodiert werden	Impossible d’encoder la capture de la fenêtre	无法编码窗口截图
+Окно слишком велико для распознавания	The window is too large for recognition	La ventana es demasiado grande para reconocerla	Das Fenster ist zu groß für die Erkennung	La fenêtre est trop grande pour la reconnaissance	窗口过大，无法识别
+Снимок не удалось сохранить в файл	Couldn’t save the screenshot to a file	No se pudo guardar la captura en un archivo	Das Bildschirmfoto konnte nicht gespeichert werden	Impossible d’enregistrer la capture dans un fichier	无法将截图存储为文件
+X11-программы недоступны	X11 apps are unavailable	Las aplicaciones X11 no están disponibles	X11-Programme sind nicht verfügbar	Les applications X11 sont indisponibles	X11 应用程序不可用
+Для Steam и Wine установите пакет xwayland-satellite и войдите заново.	For Steam and Wine, install the xwayland-satellite package and log in again.	Para Steam y Wine, instala el paquete xwayland-satellite y vuelve a iniciar sesión.	Für Steam und Wine installiere das Paket xwayland-satellite und melde dich erneut an.	Pour Steam et Wine, installez le paquet xwayland-satellite et reconnectez-vous.	如需使用 Steam 和 Wine，请安装 xwayland-satellite 软件包并重新登录。
+# ── Wallpaper ──
+Волны	Waves	Olas	Wellen	Vagues	波浪
+Вписать	Fit	Ajustar	Einpassen	Ajuster	适合
+Выберите обои	Choose a Wallpaper	Elige un fondo	Hintergrund wählen	Choisissez un fond d’écran	选取壁纸
+Выбрать обои	Choose Wallpaper	Elegir fondo	Hintergrund wählen	Choisir le fond d’écran	选取壁纸
+Графит	Graphite	Grafito	Graphit	Graphite	石墨
+День	Day	Día	Tag	Jour	白天
+Дюны	Dunes	Dunas	Dünen	Dunes	沙丘
+Заполнить	Fill	Rellenar	Füllen	Remplir	填充
+Изображения PNG, JPEG, WebP	PNG, JPEG, WebP images	Imágenes PNG, JPEG, WebP	PNG-, JPEG-, WebP-Bilder	Images PNG, JPEG, WebP	PNG、JPEG、WebP 图像
+Изумруд	Emerald	Esmeralda	Smaragd	Émeraude	祖母绿
+Не удалось загрузить изображение. Выберите PNG, JPEG или WebP до 32 МБ.	Couldn’t load the image. Choose a PNG, JPEG or WebP up to 32 MB.	No se pudo cargar la imagen. Elige un PNG, JPEG o WebP de hasta 32 MB.	Das Bild konnte nicht geladen werden. Wähle ein PNG, JPEG oder WebP bis 32 MB.	Impossible de charger l’image. Choisissez un PNG, JPEG ou WebP jusqu’à 32 Mo.	无法载入图像。请选取不超过 32 MB 的 PNG、JPEG 或 WebP 图片。
+Нет	None	Ninguno	Keine	Aucun	无
+При входе	At Login	Al iniciar sesión	Bei der Anmeldung	À l’ouverture de session	登录时
+Растянуть	Stretch	Estirar	Strecken	Étirer	拉伸
+Хребты	Ridges	Crestas	Gebirgskämme	Crêtes	山脊
+Час	Hour	Hora	Stunde	Heure	每小时
+# ── Network errors ──
+NetworkManager недоступен	NetworkManager is unavailable	NetworkManager no está disponible	NetworkManager ist nicht verfügbar	NetworkManager est indisponible	NetworkManager 不可用
+NetworkManager отклонил действие. Проверьте пароль и разрешения в настройках сети.	NetworkManager rejected the action. Check the password and permissions in Network settings.	NetworkManager rechazó la acción. Comprueba la contraseña y los permisos en los ajustes de Red.	NetworkManager hat die Aktion abgelehnt. Prüfe Passwort und Berechtigungen in den Netzwerkeinstellungen.	NetworkManager a refusé l’action. Vérifiez le mot de passe et les autorisations dans les réglages Réseau.	NetworkManager 拒绝了该操作。请在“网络”设置中检查密码和权限。
+Wi‑Fi-адаптер недоступен или заблокирован	The Wi‑Fi adapter is unavailable or blocked	El adaptador Wi‑Fi no está disponible o está bloqueado	Der WLAN-Adapter ist nicht verfügbar oder gesperrt	L’adaptateur Wi‑Fi est indisponible ou bloqué	Wi‑Fi 适配器不可用或已被阻止
+Адаптер отключён	The adapter is turned off	El adaptador está desactivado	Der Adapter ist ausgeschaltet	L’adaptateur est désactivé	适配器已关闭
+Для этой сети откройте расширенные настройки	Open advanced settings for this network	Abre los ajustes avanzados de esta red	Öffne die erweiterten Einstellungen für dieses Netzwerk	Ouvrez les réglages avancés pour ce réseau	请为此网络打开高级设置
+Кабель не подключён или состояние адаптера изменилось	The cable is unplugged or the adapter state changed	El cable está desconectado o el estado del adaptador cambió	Das Kabel ist nicht angeschlossen oder der Adapterstatus hat sich geändert	Le câble est débranché ou l’état de l’adaptateur a changé	网线未连接或适配器状态已更改
+Не удалось найти Wi‑Fi	Couldn’t find Wi‑Fi	No se encontró Wi‑Fi	WLAN wurde nicht gefunden	Wi‑Fi introuvable	找不到 Wi‑Fi
+Не удалось прочитать профиль	Couldn’t read the profile	No se pudo leer el perfil	Das Profil konnte nicht gelesen werden	Impossible de lire le profil	无法读取配置文件
+Некорректная длина пароля Wi‑Fi	Invalid Wi‑Fi password length	Longitud de contraseña Wi‑Fi no válida	Ungültige WLAN-Passwortlänge	Longueur du mot de passe Wi‑Fi non valide	Wi‑Fi 密码长度无效
+Нет Wi‑Fi	No Wi‑Fi	Sin Wi‑Fi	Kein WLAN	Pas de Wi‑Fi	无 Wi‑Fi
+Нужен пароль сети	The network password is required	Se necesita la contraseña de la red	Netzwerkpasswort erforderlich	Le mot de passe du réseau est requis	需要网络密码
+Подключение VPN уже закрыто	The VPN connection is already closed	La conexión VPN ya está cerrada	Die VPN-Verbindung ist bereits getrennt	La connexion VPN est déjà fermée	VPN 连接已关闭
+Подключение уже изменилось	The connection has already changed	La conexión ya ha cambiado	Die Verbindung hat sich bereits geändert	La connexion a déjà changé	连接已更改
+Профиль VPN удалён	The VPN profile was deleted	Se eliminó el perfil VPN	Das VPN-Profil wurde gelöscht	Le profil VPN a été supprimé	VPN 配置文件已删除
+Профиль удалён	The profile was deleted	Se eliminó el perfil	Das Profil wurde gelöscht	Le profil a été supprimé	配置文件已删除
+Профиль уже удалён	The profile was already deleted	El perfil ya se eliminó	Das Profil wurde bereits gelöscht	Le profil a déjà été supprimé	配置文件已被删除
+Сеть исчезла	The network disappeared	La red desapareció	Das Netzwerk ist verschwunden	Le réseau a disparu	网络已消失
+Состояние VPN уже изменилось	The VPN state has already changed	El estado de la VPN ya ha cambiado	Der VPN-Status hat sich bereits geändert	L’état du VPN a déjà changé	VPN 状态已更改
+Сохранённый профиль изменился	The saved profile changed	El perfil guardado cambió	Das gesicherte Profil hat sich geändert	Le profil enregistré a changé	已存储的配置文件已更改
+Сохранённый профиль уже удалён	The saved profile was already deleted	El perfil guardado ya se eliminó	Das gesicherte Profil wurde bereits gelöscht	Le profil enregistré a déjà été supprimé	已存储的配置文件已被删除
+Список сетей изменился. Выберите сеть снова.	The network list changed. Choose the network again.	La lista de redes cambió. Elige la red de nuevo.	Die Netzwerkliste hat sich geändert. Wähle das Netzwerk erneut.	La liste des réseaux a changé. Choisissez à nouveau le réseau.	网络列表已更改。请重新选取网络。
+Вместе с ним будет установлено пакетов:	Packages to be installed with it:	Paquetes que se instalarán con él:	Zusammen damit werden folgende Pakete installiert:	Paquets qui seront installés avec lui :	同时将安装的软件包：
+Пакет не подходит для этой системы, нет:	The package doesn’t fit this system, missing:	El paquete no es compatible con este sistema, falta:	Das Paket passt nicht zu diesem System, es fehlt:	Le paquet ne convient pas à ce système, il manque :	此软件包不适用于本系统，缺少：
+ рад	 rad	 rad	 rad	 rad	 弧度
+Заметки: не удалось сохранить: {}	Notes: couldn’t save: {}	Notas: no se pudo guardar: {}	Notizen: Sichern nicht möglich: {}	Notes : enregistrement impossible : {}	备忘录：无法存储：{}
+Терминал: не удалось запустить shell: {}	Terminal: couldn’t start the shell: {}	Terminal: no se pudo iniciar el shell: {}	Terminal: Die Shell konnte nicht gestartet werden: {}	Terminal : impossible de lancer le shell : {}	终端：无法启动 shell：{}
+Создать	Create	Crear	Erstellen	Créer	创建
+Имя папки	Folder name	Nombre de la carpeta	Ordnername	Nom du dossier	文件夹名称
+Имя новой папки в «{}»	Name of the new folder in “{}”	Nombre de la nueva carpeta en «{}»	Name des neuen Ordners in „{}“	Nom du nouveau dossier dans « {} »	在“{}”中新建文件夹的名称
+Введите имя папки без символа /	Enter a folder name without “/”	Introduce un nombre de carpeta sin «/»	Ordnername ohne „/“ eingeben	Saisissez un nom de dossier sans « / »	请输入不含“/”的文件夹名称
+Создана папка «{}»	Created folder “{}”	Carpeta «{}» creada	Ordner „{}“ erstellt	Dossier « {} » créé	已创建文件夹“{}”
+Сворачивать окна в значок программы	Minimize Windows into Application Icon	Minimizar ventanas en el icono de la aplicación	Fenster hinter Programmsymbol im Dock ablegen	Réduire les fenêtres dans l’icône de l’application	将窗口最小化为应用程序图标
+Без отдельных значков у Корзины; свёрнутые окна отмечены янтарной точкой	Keeps minimized windows out of the Trash area and marks them with an amber dot	Sin iconos duplicados junto a la Papelera; las ventanas minimizadas se marcan en ámbar	Keine zusätzlichen Symbole neben dem Papierkorb; minimierte Fenster erhalten einen gelben Punkt	Sans icônes supplémentaires près de la Corbeille ; les fenêtres réduites sont marquées d’un point ambré	不在废纸篓旁重复显示图标；最小化窗口以琥珀色圆点标记
+Сворачивать в значок программы	Minimize into Application Icon	Minimizar en el icono de la aplicación	Hinter Programmsymbol ablegen	Réduire dans l’icône de l’application	最小化为应用程序图标
+Развернуть все окна	Restore All Windows	Restaurar todas las ventanas	Alle Fenster wiederherstellen	Restaurer toutes les fenêtres	恢复所有窗口
+Настройки Dock…	Dock Settings…	Ajustes del Dock…	Dock-Einstellungen…	Réglages du Dock…	程序坞设置…
+Производительность и игры	Performance & Gaming	Rendimiento y juegos	Leistung & Spiele	Performances et jeux	性能与游戏
+Игровой режим и экономия фона	Game Mode & Background Saver	Modo de juego y ahorro en segundo plano	Spielmodus & Hintergrunddrosselung	Mode Jeu et économie d’arrière-plan	游戏模式与后台节流
+Приоритет активной игре и ограничение ресурсов неактивных программ	Prioritizes active games and throttles unfocused games and background apps	Prioriza el juego activo y limita los juegos en segundo plano y las apps inactivas	Priorisiert aktive Spiele und begrenzt inaktive Spiele sowie Hintergrundprogramme	Donne la priorité au jeu actif et limite les jeux hors focus et les apps en arrière-plan	为前台游戏提供最高优先级，并限制切到后台的游戏与闲置程序资源
+Озвучивание набора	Typing Sound	Sonido al escribir	Tippgeräusche	Son de frappe	打字音效
+Звук при наборе текста	Typing Sound Effects	Sonido al pulsar teclas	Tastengeräusche beim Tippen	Son lors de la saisie	按键打字音效
+Тактильный ASMR-отклик клавиш при печати	Tactile ASMR switch feedback while typing	Respuesta acústica ASMR al escribir	Angenehmes ASMR-Tastenfeedback beim Tippen	Retour acoustique ASMR agréable lors de la frappe	输入时提供舒适的 ASMR 机械轴声学反馈
+Звуковой профиль	Switch Profile	Perfil de sonido	Klangprofil	Profil sonore	轴体音效风格
+Кремовая механика	Creamy Mechanical	Mecánico cremoso	Cremig mechanisch	Mécanique crémeux	奶油机械轴
+Мягкий Topre	Soft Topre	Topre suave	Sanftes Topre	Topre doux	柔和静电容 Topre
+Тактильный щелчок	Tactile Clicky	Clic táctil	Taktiler Klick	Clic tactile	清脆段落轴
+Печатная машинка	Typewriter	Máquina de escribir	Schreibmaschine	Machine à écrire	复古打字机
+Громкость клавиш	Keystroke Volume	Volumen de teclas	Tastenlautstärke	Volume des touches	按键音量
+Прослушать профиль	Preview Profile	Probar perfil	Profil anhören	Écouter le profil	试听音效风格
+Отключать в играх	Mute in Games	Silenciar en juegos	In Spielen stummschalten	Couper dans les jeux	在游戏中静音
+Не озвучивать нажатия клавиш, когда активна игра	Silence typing sounds while a game window is active	Desactiva el sonido de teclas cuando hay un juego activo	Keine Tippgeräusche, solange ein Spiel im Fokus ist	Désactive le son des touches lorsqu’un jeu est au premier plan	当前台运行游戏时自动关闭按键声
+Чёткий мгновенный отклик на каждое нажатие клавиши. На экране блокировки и в полях ввода пароля звук выключен.	Crisp instant click on every keystroke. Automatically muted on the lock screen and in password fields.	Clic nítido e instantáneo en cada pulsación. Se silencia en la pantalla bloqueada y en contraseñas.	Klarer, verzögerungsfreier Klick bei jedem Tastendruck. Auf Sperrbildschirm und in Passwortfeldern stumm.	Clic net et instantané à chaque frappe. Muet sur l’écran verrouillé et dans les champs de mot de passe.	每次按键均提供清脆即时的声学点击反馈。在锁定屏幕和密码输入框中自动静音。

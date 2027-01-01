@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=Activity Monitor
+Name[ru]=Мониторинг системы
+Name[es]=Monitor de actividad
+Name[de]=Aktivitätsanzeige
+Name[fr]=Moniteur d’activité
+Name[zh_CN]=活动监视器
+Comment=Umi task manager: processes, CPU, memory, disk and network (Ctrl+Alt+Del)
+Comment[ru]=Диспетчер задач Umi: процессы, ЦП, память, диск и сеть (Ctrl+Alt+Del)
+Exec=umi-monitor
+Icon=utilities-system-monitor
+Terminal=false
+Type=Application
+Categories=System;Monitor;
+StartupWMClass=umi-monitor
+Keywords=task manager;process;cpu;memory;диспетчер задач;процессы;память;

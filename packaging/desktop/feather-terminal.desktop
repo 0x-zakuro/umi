@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=Terminal
+Name[ru]=Терминал
+Name[es]=Terminal
+Name[de]=Terminal
+Name[fr]=Terminal
+Name[zh_CN]=终端
+Comment=Fast Umi terminal emulator
+Comment[ru]=Быстрый эмулятор терминала Umi
+Exec=umi-terminal
+Icon=utilities-terminal
+Terminal=false
+Type=Application
+Categories=System;TerminalEmulator;
+StartupWMClass=umi-terminal
+Keywords=terminal;shell;console;терминал;консоль;

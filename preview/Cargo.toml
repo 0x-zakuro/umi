@@ -1,0 +1,21 @@
+[package]
+name = "umi-preview"
+version = "0.1.0"
+edition = "2021"
+description = "Просмотр — просмотр изображений и документов PDF для Пёрышка в стиле macOS Tahoe"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/0x-zakuro/umi"
+
+[[bin]]
+name = "umi-preview"
+path = "src/main.rs"
+
+[dependencies]
+smithay-client-toolkit = { version = "0.19.2", default-features = false, features = ["calloop", "xkbcommon"] }
+wayland-client = "0.31"
+tiny-skia = "0.12.0"
+umi-ui = { path = "../crates/umi-ui" }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
+resvg = { version = "0.48.1", default-features = false }
+flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
+libc = "0.2"

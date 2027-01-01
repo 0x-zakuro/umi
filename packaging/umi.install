@@ -1,0 +1,58 @@
+# Hint after installation: how to start Umi as a second desktop
+
+# Russian under a Russian locale, English otherwise
+_feather_ru() {
+    case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in ru*) return 0 ;; *) return 1 ;; esac
+}
+
+_feather_hint() {
+    if _feather_ru; then
+        cat <<'EOF'
+
+==> Umi установлено. Ваш нынешний рабочий стол не тронут: Umi — ещё один сеанс.
+    Запуск:
+      1. Выйдите из сеанса (или перезагрузитесь).
+      2. На экране входа выберите сеанс «Umi (прямой вывод DRM/KMS)»:
+           SDDM (KDE)  — список сеансов внизу слева;
+           GDM (GNOME) — шестерёнка справа внизу после выбора пользователя;
+           LightDM, ly — переключатель сеанса на экране входа.
+      3. Войдите как обычно. Вернуться: меню в левом верхнем углу → «Выйти из Umi…»
+         и на экране входа выбрать прежний сеанс.
+    Без экрана входа: на свободной консоли (Ctrl+Alt+F3) войдите и наберите feather-session.
+    Попробовать в окне, не выходя из сеанса: umi --windowed
+    Аварийный выход: Ctrl+Alt+Backspace. Лог: ~/.local/state/umi/drm.log
+    Обновления приходят с системой: sudo pacman -Syu
+
+EOF
+    else
+        cat <<'EOF'
+
+==> Umi is installed. Your current desktop is untouched: Umi is one more session.
+    To start it:
+      1. Log out (or reboot).
+      2. On the login screen choose the session “Umi (direct DRM/KMS output)”:
+           SDDM (KDE)  — the session list at the bottom left;
+           GDM (GNOME) — the gear at the bottom right after picking your user;
+           LightDM, ly — the session switcher on the login screen.
+      3. Log in as usual. To go back: the menu at the top left → “Log Out…”
+         and pick your previous session on the login screen.
+    Without a login screen: on a free console (Ctrl+Alt+F3) log in and type feather-session.
+    Try it in a window without logging out: umi --windowed
+    Emergency exit: Ctrl+Alt+Backspace. Log: ~/.local/state/umi/drm.log
+    Updates arrive with the system: sudo pacman -Syu
+
+EOF
+    fi
+}
+
+post_install() {
+    _feather_hint
+}
+
+post_upgrade() {
+    if _feather_ru; then
+        echo "==> Umi обновлено. Чтобы получить новую версию, выйдите из сеанса Umi и войдите снова."
+    else
+        echo "==> Umi was updated. To get the new version, log out of the Umi session and log in again."
+    fi
+}
