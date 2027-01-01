@@ -76,7 +76,7 @@ cd umi
 ./packaging/install-fedora.sh
 
 # Arch Linux
-(cd packaging && makepkg -si -f)
+sudo pacman -S --needed base-devel && (cd packaging && makepkg -si -f)
 ```
 
 Run `./packaging/install-fedora.sh --user` (or `./packaging/install-ubuntu.sh --user`) for a user-local install under `~/.local`.
