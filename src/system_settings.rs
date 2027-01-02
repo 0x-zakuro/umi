@@ -3975,26 +3975,26 @@ impl Panel {
         let (w, h) = size;
         let side = side_width(w);
         let sidebar = if dark {
-            rgba(46, 46, 50, 255)
+            rgba(38, 38, 42, 255)
         } else {
-            rgba(240, 240, 244, 255)
+            rgba(244, 244, 248, 255)
         };
-        let sb = R::new(ox + 7.0, oy - top + 7.0, side - 14.0, h + top - 14.0);
-        fill_rounded_rect(pm, sb.x, sb.y, sb.w, sb.h, 10.0, sidebar);
+        let sb = R::new(ox + 8.0, oy - top + 8.0, side - 16.0, h + top - 16.0);
+        fill_rounded_rect(pm, sb.x, sb.y, sb.w, sb.h, 14.0, sidebar);
         stroke_rounded_rect(
             pm,
-            sb.x + 0.25,
-            sb.y + 0.25,
-            sb.w - 0.5,
-            sb.h - 0.5,
-            10.0,
-            if hc { 1.0 } else { 0.5 },
+            sb.x + 0.35,
+            sb.y + 0.35,
+            sb.w - 0.7,
+            sb.h - 0.7,
+            14.0,
+            if hc { 1.0 } else { 0.7 },
             if hc {
                 p.separator
             } else if dark {
-                rgba(255, 255, 255, 22)
+                rgba(255, 255, 255, 28)
             } else {
-                rgba(0, 0, 0, 18)
+                rgba(0, 0, 0, 20)
             },
         );
         if self.page != Page::Desktop {
@@ -4042,7 +4042,7 @@ impl Panel {
             pm,
             self.page.title(),
             ox + side + 20.0,
-            oy - top + 11.0,
+            oy - top + (top - 15.0) * 0.5,
             15.0,
             p.text,
             true,

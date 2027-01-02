@@ -1740,7 +1740,7 @@ pub fn draw_app_icon(
         IconKind::Finder => {
             // Files: a light folder on a deep-blue tile, in the same depth/gradient
             // language as the other Tahoe tiles (own design, not Apple's Finder face).
-            tile(pixmap, rgba(92, 184, 255, 255), rgba(14, 104, 232, 255));
+            tile(pixmap, rgba(64, 172, 255, 255), rgba(0, 88, 224, 255));
             let (fx, fw) = (x + size * 0.17, size * 0.66);
             fill_rounded_rect(
                 pixmap,
@@ -2298,7 +2298,7 @@ pub fn draw_app_icon(
             }
         }
         IconKind::Umi => {
-            tile(pixmap, rgba(120, 205, 255, 255), rgba(20, 105, 235, 255));
+            tile(pixmap, rgba(92, 194, 255, 255), rgba(8, 92, 232, 255));
             crate::theme::draw_umi_logo(
                 pixmap,
                 x + size * 0.5,
@@ -2328,8 +2328,18 @@ pub fn draw_app_icon(
         IconKind::TrashEmpty | IconKind::TrashFull => {}
     }
 
-    // Subtle rim, as on macOS icons
-    let rim_w = (size * 0.008).max(0.5);
+    // Golden Gate layered Liquid Glass polish: subtle top specular sheen + crisp dual rim
+    if let Some(sheen) = crate::theme::squircle_path(x, y, size) {
+        crate::theme::fill_path_gradient(
+            pixmap,
+            &sheen,
+            y,
+            y + size * 0.48,
+            rgba(255, 255, 255, 42),
+            rgba(255, 255, 255, 0),
+        );
+    }
+    let rim_w = (size * 0.011).max(0.6);
     let rim_in = rim_w * 0.5;
     stroke_squircle(
         pixmap,
@@ -2337,7 +2347,17 @@ pub fn draw_app_icon(
         y + rim_in,
         size - rim_w,
         rim_w,
-        rgba(0, 0, 0, 32),
+        rgba(0, 0, 0, 44),
+    );
+    let inner_w = (size * 0.012).max(0.6);
+    let inner_in = rim_w + inner_w * 0.5;
+    stroke_squircle(
+        pixmap,
+        x + inner_in,
+        y + inner_in,
+        size - inner_in * 2.0,
+        inner_w,
+        rgba(255, 255, 255, 58),
     );
 }
 #[cfg(test)]
