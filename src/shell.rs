@@ -20,7 +20,7 @@ use crate::icons::{draw_icon, IconCache};
 use crate::text::FontSystem;
 use crate::theme::{
     appearance, dock_icon, draw_control_center_icon, draw_glass_panel, draw_search_icon,
-    draw_umi_logo, draw_wifi_icon, fill_circle, fill_rounded_rect, palette, rgba, stroke_circle,
+    draw_umi_logo, fill_circle, fill_rounded_rect, palette, rgba, stroke_circle,
     stroke_line, stroke_rounded_rect, to_phys, ui_scale, with_alpha, Appearance, WallpaperTheme,
     DOCK_BOTTOM_MARGIN, DOCK_ICON_GAP, DOCK_PAD_X, DOCK_PAD_Y, DOCK_RADIUS, TOP_BAR_HEIGHT,
 };
@@ -860,6 +860,7 @@ pub struct Switcher {
 enum TopbarItem {
     Menu(TopMenu),
     Layout,
+    #[allow(dead_code)]
     Wifi,
     /// Speaker: opens the Sound page of Control Center straight away
     Sound,
@@ -4710,16 +4711,12 @@ impl MacShell {
             self.last_clock_str = Self::format_ru_clock();
         }
         let clock = self.last_clock_str.clone();
-        let (open_menu, cc_open, sp_open, wifi) = (
+        let (open_menu, cc_open, sp_open) = (
             self.open_menu,
             self.control_center_open,
             self.spotlight_open,
-            self.wifi_enabled,
         );
         let sound_open = cc_open && self.cc.sound_only;
-        let muted = self.sound_muted();
-        // No Wi‑Fi adapter (a desktop on a cable): no Wi‑Fi icon
-        let has_wifi = self.cc.wifi.available;
         let p = palette();
         let bar = self.bar_colors();
         let mut hits = Vec::with_capacity(16);
@@ -4733,11 +4730,6 @@ impl MacShell {
             + if tray.len() > visible_tray { 30.0 } else { 0.0 }
             + rec_width
             + larvis_width;
-        let input = self
-            .input_sources
-            .get(self.input_selected)
-            .copied()
-            .unwrap_or(crate::settings::SOURCES[0]);
         let hover = self.status_hover;
         let (center_open, dnd, caffeine, battery) = (
             self.center_open,
