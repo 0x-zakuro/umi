@@ -353,45 +353,12 @@ impl BootSplash {
 }
 
 fn draw_feather_emblem(pm: &mut tiny_skia::PixmapMut, ix: f32, iy: f32, sz: f32) {
-    let mut pb = tiny_skia::PathBuilder::new();
-    // Graceful diagonal feather vane from bottom-left (0.24, 0.78) to top-right (0.78, 0.20)
-    pb.move_to(ix + sz * 0.26, iy + sz * 0.74);
-    pb.cubic_to(
-        ix + sz * 0.24,
-        iy + sz * 0.44,
-        ix + sz * 0.48,
-        iy + sz * 0.22,
-        ix + sz * 0.78,
-        iy + sz * 0.20,
-    );
-    pb.cubic_to(
-        ix + sz * 0.76,
-        iy + sz * 0.50,
-        ix + sz * 0.54,
-        iy + sz * 0.72,
-        ix + sz * 0.26,
-        iy + sz * 0.74,
-    );
-    pb.close();
-    if let Some(path) = pb.finish() {
-        fill_path_gradient(
-            pm,
-            &path,
-            iy + sz * 0.20,
-            iy + sz * 0.76,
-            rgba(255, 255, 255, 252),
-            rgba(218, 238, 255, 240),
-        );
-    }
-    // Central shaft (rachis) + quill stem extending to bottom-left
-    stroke_line(
+    crate::theme::draw_umi_logo(
         pm,
-        ix + sz * 0.20,
-        iy + sz * 0.80,
-        ix + sz * 0.72,
-        iy + sz * 0.26,
-        sz * 0.038,
-        rgba(255, 255, 255, 255),
+        ix + sz * 0.48,
+        iy + sz * 0.50,
+        sz * 0.045,
+        rgba(255, 255, 255, 252),
     );
 }
 

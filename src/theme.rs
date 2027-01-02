@@ -1158,40 +1158,68 @@ pub fn render_wallpaper(buf: &mut [u8], width: i32, height: i32, theme: Wallpape
     }
 }
 
-/// The Umi ("Umi") mark used in place of the Apple logo
+/// The Umi mark (cup with liquid level and bent straw), used in the menu bar, banners,
+/// Welcome wizard, About window, and boot splash.
 pub fn draw_umi_logo(pixmap: &mut PixmapMut, cx: f32, cy: f32, scale: f32, color: Color) {
-    let mut pb = PathBuilder::new();
-    pb.move_to(cx - 5.5 * scale, cy + 6.0 * scale);
-    pb.cubic_to(
-        cx - 4.0 * scale,
-        cy - 2.0 * scale,
-        cx + 1.5 * scale,
-        cy - 6.5 * scale,
-        cx + 6.5 * scale,
-        cy - 6.5 * scale,
-    );
-    pb.cubic_to(
-        cx + 6.0 * scale,
-        cy - 0.5 * scale,
-        cx + 2.0 * scale,
-        cy + 4.0 * scale,
-        cx - 3.5 * scale,
-        cy + 4.5 * scale,
-    );
-    pb.close();
+    let s = scale;
+    let stroke_w = (1.35 * s).max(1.0);
 
-    if let Some(path) = pb.finish() {
+    // Rounded trapezoid cup outline (slightly wider at the rim, tapered base).
+    let mut cup = PathBuilder::new();
+    cup.move_to(cx - 5.2 * s, cy - 3.0 * s);
+    cup.line_to(cx + 5.2 * s, cy - 3.0 * s);
+    cup.quad_to(cx + 5.7 * s, cy - 3.0 * s, cx + 5.55 * s, cy - 2.3 * s);
+    cup.line_to(cx + 3.85 * s, cy + 5.4 * s);
+    cup.quad_to(cx + 3.65 * s, cy + 6.3 * s, cx + 2.65 * s, cy + 6.3 * s);
+    cup.line_to(cx - 2.65 * s, cy + 6.3 * s);
+    cup.quad_to(cx - 3.65 * s, cy + 6.3 * s, cx - 3.85 * s, cy + 5.4 * s);
+    cup.line_to(cx - 5.55 * s, cy - 2.3 * s);
+    cup.quad_to(cx - 5.7 * s, cy - 3.0 * s, cx - 5.2 * s, cy - 3.0 * s);
+    cup.close();
+    if let Some(path) = cup.finish() {
+        let mut paint = Paint::default();
+        paint.set_color(color);
+        paint.anti_alias = true;
+        let stroke = Stroke {
+            width: stroke_w,
+            line_join: tiny_skia::LineJoin::Round,
+            line_cap: tiny_skia::LineCap::Round,
+            ..Default::default()
+        };
+        pixmap.stroke_path(&path, &paint, &stroke, Transform::identity(), None);
+    }
+
+    // Solid liquid fill occupying the lower ~60% of the cup.
+    let mut liquid = PathBuilder::new();
+    liquid.move_to(cx - 4.7 * s, cy + 0.65 * s);
+    liquid.line_to(cx + 4.7 * s, cy + 0.65 * s);
+    liquid.line_to(cx + 3.65 * s, cy + 5.4 * s);
+    liquid.quad_to(cx + 3.45 * s, cy + 6.1 * s, cx + 2.65 * s, cy + 6.1 * s);
+    liquid.line_to(cx - 2.65 * s, cy + 6.1 * s);
+    liquid.quad_to(cx - 3.45 * s, cy + 6.1 * s, cx - 3.65 * s, cy + 5.4 * s);
+    liquid.close();
+    if let Some(path) = liquid.finish() {
         fill_path(pixmap, &path, color);
     }
-    stroke_line(
-        pixmap,
-        cx - 6.0 * scale,
-        cy + 6.5 * scale,
-        cx + 4.0 * scale,
-        cy - 3.5 * scale,
-        1.6 * scale,
-        color,
-    );
+
+    // Bent straw emerging from the liquid surface up and to the right.
+    let mut straw = PathBuilder::new();
+    straw.move_to(cx + 0.4 * s, cy + 0.8 * s);
+    straw.line_to(cx + 2.55 * s, cy - 4.8 * s);
+    straw.quad_to(cx + 3.1 * s, cy - 6.15 * s, cx + 4.45 * s, cy - 6.45 * s);
+    straw.line_to(cx + 6.15 * s, cy - 6.85 * s);
+    if let Some(path) = straw.finish() {
+        let mut paint = Paint::default();
+        paint.set_color(color);
+        paint.anti_alias = true;
+        let stroke = Stroke {
+            width: stroke_w * 0.95,
+            line_join: tiny_skia::LineJoin::Round,
+            line_cap: tiny_skia::LineCap::Round,
+            ..Default::default()
+        };
+        pixmap.stroke_path(&path, &paint, &stroke, Transform::identity(), None);
+    }
 }
 
 /// Spotlight magnifying glass
