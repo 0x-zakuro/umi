@@ -484,25 +484,6 @@ impl AppRegistry {
                 true,
             ),
             AppEntry::new(
-                "builtin.shortcuts",
-                "Горячие клавиши",
-                "Памятка по управлению системой, окнами и тайлингом (Super+Shift+/)",
-                IconKind::Shortcuts,
-                BuiltinWindow(BuiltinWindowKind::ShortcutsGuide),
-                false,
-            )
-            .with_aliases(&[
-                "shortcuts",
-                "hotkeys",
-                "keybindings",
-                "cheatsheet",
-                "клавиши",
-                "хоткеи",
-                "памятка",
-                "управление",
-            ])
-            .with_own_icon(),
-            AppEntry::new(
                 "builtin.about",
                 "Об этом компьютере",
                 "Umi: version and keyboard shortcuts",
@@ -1719,6 +1700,74 @@ fn draw_trash(pm: &mut PixmapMut, x: f32, y: f32, size: f32, full: bool) {
     rim(pm, true);
 }
 
+fn local_icon_name(kind: IconKind) -> Option<&'static str> {
+    Some(match kind {
+        IconKind::Finder => "files.png",
+        IconKind::Terminal => "terminal.png",
+        IconKind::Notes => "notes.png",
+        IconKind::Preview => "preview.png",
+        IconKind::Store => "store.png",
+        IconKind::ScreenRecord => "screen-record.png",
+        IconKind::ActivityMonitor => "monitor.png",
+        IconKind::Settings => "settings.png",
+        IconKind::Launchpad => "launchpad.png",
+        IconKind::Umi => "umi.png",
+        IconKind::TrashEmpty => "trash-empty.png",
+        IconKind::TrashFull => "trash-full.png",
+        _ => return None,
+    })
+}
+
+fn draw_local_icon(
+    pixmap: &mut PixmapMut,
+    kind: IconKind,
+    x: f32,
+    y: f32,
+    size: f32,
+) -> bool {
+    let Some(filename) = local_icon_name(kind) else {
+        return false;
+    };
+    static CACHE: std::sync::OnceLock<
+        std::sync::Mutex<std::collections::HashMap<IconKind, Option<tiny_skia::Pixmap>>>,
+    > = std::sync::OnceLock::new();
+    let cache = CACHE.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()));
+    let Ok(mut map) = cache.lock() else {
+        return false;
+    };
+    let entry = map.entry(kind).or_insert_with(|| {
+        let base = std::env::var_os("XDG_DATA_HOME")
+            .map(PathBuf::from)
+            .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share")))?;
+        let path = base.join("umi/icons").join(filename);
+        tiny_skia::Pixmap::load_png(path).ok()
+    });
+    let Some(src) = entry.as_ref() else {
+        return false;
+    };
+    let (sw, sh) = (src.width() as f32, src.height() as f32);
+    if sw <= 0.0 || sh <= 0.0 {
+        return false;
+    }
+    let scale = crate::theme::ui_scale();
+    let (dx, dy) = (x * scale, y * scale);
+    let sx = (size * scale) / sw;
+    let sy = (size * scale) / sh;
+    let paint = tiny_skia::PixmapPaint {
+        quality: tiny_skia::FilterQuality::Bilinear,
+        ..Default::default()
+    };
+    pixmap.draw_pixmap(
+        0,
+        0,
+        src.as_ref(),
+        &paint,
+        tiny_skia::Transform::from_scale(sx, sy).post_translate(dx, dy),
+        None,
+    );
+    true
+}
+
 pub fn draw_app_icon(
     pixmap: &mut PixmapMut,
     fonts: &mut FontSystem,
@@ -1728,6 +1777,9 @@ pub fn draw_app_icon(
     y: f32,
     size: f32,
 ) {
+    if draw_local_icon(pixmap, kind, x, y, size) {
+        return;
+    }
     let tile = |pm: &mut PixmapMut, top: Color, bottom: Color| {
         fill_squircle_gradient(pm, x, y, size, top, bottom);
     };
