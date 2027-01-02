@@ -26,6 +26,7 @@ pub enum IconKind {
     ActivityMonitor,
     Settings,
     Shortcuts,
+    Umi,
     Launchpad,
     GenericApp,
     TrashEmpty,
@@ -504,11 +505,21 @@ impl AppRegistry {
             AppEntry::new(
                 "builtin.about",
                 "Об этом компьютере",
-                "Пёрышко DE: версия и горячие клавиши",
-                IconKind::GenericApp,
+                "Umi: version and keyboard shortcuts",
+                IconKind::Umi,
                 BuiltinWindow(BuiltinWindowKind::AboutUmi),
                 false,
-            ),
+            )
+            .with_own_icon(),
+            AppEntry::new(
+                "builtin.welcome",
+                "Welcome to Umi",
+                "Setup assistant: appearance and keyboard layout",
+                IconKind::Umi,
+                BuiltinWindow(BuiltinWindowKind::FirstRun),
+                false,
+            )
+            .with_own_icon(),
             AppEntry::new(
                 "builtin.reload",
                 "Перезагрузить оболочку",
@@ -2285,6 +2296,16 @@ pub fn draw_app_icon(
                     *c,
                 );
             }
+        }
+        IconKind::Umi => {
+            tile(pixmap, rgba(120, 205, 255, 255), rgba(20, 105, 235, 255));
+            crate::theme::draw_umi_logo(
+                pixmap,
+                x + size * 0.5,
+                y + size * 0.5,
+                size * 0.04,
+                Color::WHITE,
+            );
         }
         IconKind::GenericApp => {
             tile(pixmap, rgba(100, 150, 255, 255), rgba(40, 90, 220, 255));
