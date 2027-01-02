@@ -3767,9 +3767,6 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
         state.shell.caffeine = true;
         state.sync_idle_inhibit();
     }
-    if state.show_about {
-        state.open_or_focus_builtin(BuiltinWindowKind::AboutUmi);
-    }
     if !state.first_run_completed
         && (state.own_session
             || args.iter().any(|a| a == "--first-run")

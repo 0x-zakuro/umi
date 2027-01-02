@@ -374,7 +374,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             first_run_completed: false,
-            show_about: true,
+            show_about: false,
             restore_session: true,
             caffeine: false,
             clipboard_history: true,
