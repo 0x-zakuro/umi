@@ -51,6 +51,7 @@ const FAMILIES: &[&str] = &[
 
 /// Monospace families for the terminal, best first
 const MONO_FAMILIES: &[&str] = &[
+    "Maple Mono Normal NF",
     "SF Mono",
     "JetBrains Mono",
     "Fira Code",
@@ -65,6 +66,11 @@ const MONO_FAMILIES: &[&str] = &[
 /// tried right after Apple's SF fonts, so the interface never depends on the system's fonts
 const BUNDLED: &[(&str, &str, &str)] = &[
     ("Inter", "Inter-Regular.otf", "Inter-SemiBold.otf"),
+    (
+        "Maple Mono Normal NF",
+        "MapleMonoNormal-NF-Regular.ttf",
+        "MapleMonoNormal-NF-Bold.ttf",
+    ),
     (
         "JetBrains Mono",
         "JetBrainsMono-Regular.ttf",
