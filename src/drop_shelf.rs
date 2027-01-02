@@ -560,7 +560,7 @@ impl DropShelf {
         }
         let files = std::mem::take(&mut self.temp_files);
         let _ = std::thread::Builder::new()
-            .name("feather-shelf-clean".into())
+            .name("umi-shelf-clean".into())
             .stack_size(128 * 1024)
             .spawn(move || {
                 for p in files {
@@ -581,7 +581,7 @@ impl DropShelf {
             {
                 self.temp_files.retain(|t| t != &p);
                 let _ = std::thread::Builder::new()
-                    .name("feather-shelf-clean".into())
+                    .name("umi-shelf-clean".into())
                     .stack_size(128 * 1024)
                     .spawn(move || {
                         let _ = std::fs::remove_file(p);
@@ -612,7 +612,7 @@ impl DropShelf {
                 .drain(..self.temp_files.len() - 32)
                 .collect();
             let _ = std::thread::Builder::new()
-                .name("feather-shelf-clean".into())
+                .name("umi-shelf-clean".into())
                 .stack_size(128 * 1024)
                 .spawn(move || {
                     for p in drain {
@@ -665,7 +665,7 @@ impl DropShelf {
             if let Some(tx) = self.tx.clone() {
                 let scale_bits = ui_scale().to_bits();
                 let _ = std::thread::Builder::new()
-                    .name("feather-shelf-meta".into())
+                    .name("umi-shelf-meta".into())
                     .stack_size(128 * 1024)
                     .spawn(move || {
                         let is_dir = std::fs::metadata(&path).is_ok_and(|m| m.is_dir());
@@ -2059,7 +2059,7 @@ impl UmiCompositor {
         };
         let data = data.clone();
         let _ = std::thread::Builder::new()
-            .name("feather-shelf-send".into())
+            .name("umi-shelf-send".into())
             .stack_size(128 * 1024)
             .spawn(move || {
                 let _ = std::fs::File::from(fd).write_all(&data);
@@ -2113,7 +2113,7 @@ impl UmiCompositor {
             let dir = self.desktop_drop_dir_at(p.0, p.1);
             let paths = out.paths;
             let _ = std::thread::Builder::new()
-                .name("feather-shelf-paste".into())
+                .name("umi-shelf-paste".into())
                 .stack_size(128 * 1024)
                 .spawn(move || {
                     fileops::paste(&paths, &dir, false);
@@ -2184,7 +2184,7 @@ impl UmiCompositor {
         let thumb_px = (28.0 * ui_scale()).round().max(16.0) as u32;
         let scale_bits = ui_scale().to_bits();
         let _ = std::thread::Builder::new()
-            .name("feather-shelf-read".into())
+            .name("umi-shelf-read".into())
             .stack_size(128 * 1024)
             .spawn(move || {
                 let max = if is_image {
@@ -2337,7 +2337,7 @@ mod tests {
         shelf.add_paths(vec![PathBuf::from("/tmp/b.txt")]);
         assert_eq!(shelf.count(), 2);
         assert_eq!(shelf.items()[0].title, "b.txt");
-        assert!(shelf.add_text("https://feather.example/docs".into()));
+        assert!(shelf.add_text("https://umi.example/docs".into()));
         assert_eq!(shelf.items()[0].kind_name(), "url");
     }
 }

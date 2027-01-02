@@ -942,15 +942,15 @@ mod tests {
     fn new_programs_list_icon_folders_again() {
         let icon = crate::shell::AppIcon {
             kind: crate::apps::IconKind::GenericApp,
-            name: Some("feather-no-such-icon".into()),
+            name: Some("umi-no-such-icon".into()),
         };
         let mut loader = IconLoader::new();
-        assert!(loader.find("feather-no-such-icon").is_none());
+        assert!(loader.find("umi-no-such-icon").is_none());
         loader.search_dirs = Some(Vec::new());
         // As if `rescan_icon_dirs` ran (the counter itself is shared with parallel tests)
         loader.dirs = loader.dirs.wrapping_sub(1);
         // The missing icon is not remembered and the folders are read again
-        assert!(loader.find("feather-no-such-icon").is_none());
+        assert!(loader.find("umi-no-such-icon").is_none());
         assert!(loader.search_dirs.as_ref().is_some_and(|d| !d.is_empty()));
         // The cached fallback picture does not answer for a key made after the change
         let key = IconKey::new(&icon, "X", 64);
@@ -990,7 +990,7 @@ mod tests {
 
     #[test]
     fn flatpak_exported_svg_and_suffixed_icon_names_resolve() {
-        let tmp = std::env::temp_dir().join(format!("feather-icons-fp-{}", std::process::id()));
+        let tmp = std::env::temp_dir().join(format!("umi-icons-fp-{}", std::process::id()));
         let apps = tmp.join("exports/share/icons/hicolor/scalable/apps");
         std::fs::create_dir_all(&apps).unwrap();
         let svg = r##"<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">

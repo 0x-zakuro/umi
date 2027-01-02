@@ -374,7 +374,7 @@ impl AppMenus {
             }
         })?;
         std::thread::Builder::new()
-            .name("feather-appmenu".into())
+            .name("umi-appmenu".into())
             .stack_size(512 * 1024)
             .spawn(move || {
                 future::block_on(async {

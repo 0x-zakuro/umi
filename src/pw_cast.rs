@@ -129,7 +129,7 @@ struct Cast {
 pub fn spawn(events: channel::Sender<FromPw>) -> Option<pw::channel::Sender<ToPw>> {
     let (tx, rx) = pw::channel::channel::<ToPw>();
     let spawned = std::thread::Builder::new()
-        .name("feather-pipewire".into())
+        .name("umi-pipewire".into())
         .stack_size(1024 * 1024)
         .spawn(move || {
             if let Err(e) = run(rx, events.clone()) {
@@ -207,13 +207,13 @@ fn start(
 ) -> Result<Cast, pw::Error> {
     let stream = pw::stream::StreamRc::new(
         core.clone(),
-        "feather-screen-cast",
+        "umi-screen-cast",
         pw::properties::properties! {
             *pw::keys::MEDIA_CLASS => "Video/Source",
             *pw::keys::MEDIA_TYPE => "Video",
             *pw::keys::MEDIA_CATEGORY => "Capture",
             *pw::keys::MEDIA_ROLE => "Screen",
-            *pw::keys::NODE_NAME => "feather-screen-cast",
+            *pw::keys::NODE_NAME => "umi-screen-cast",
             *pw::keys::NODE_DESCRIPTION => "Экран Пёрышка",
         },
     )?;

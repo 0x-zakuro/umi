@@ -147,7 +147,7 @@ impl Notifications {
             }
         })?;
         std::thread::Builder::new()
-            .name("feather-notify".into())
+            .name("umi-notify".into())
             .stack_size(512 * 1024)
             .spawn(move || {
                 future::block_on(async move {
@@ -561,7 +561,7 @@ mod tests {
 
     #[test]
     fn sounds_come_from_valid_files_or_theme_names_only() {
-        let dir = std::env::temp_dir().join(format!("feather-sound-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("umi-sound-{}", std::process::id()));
         let theme = dir.join("sounds/freedesktop/stereo");
         std::fs::create_dir_all(&theme).unwrap();
         std::fs::write(theme.join("message-new-instant.oga"), b"x").unwrap();

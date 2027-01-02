@@ -82,7 +82,7 @@ fn uri_path(uri: &str) -> Option<PathBuf> {
 
 pub fn start(socket: String) {
     let _ = std::thread::Builder::new()
-        .name("feather-filemanager1".into())
+        .name("umi-filemanager1".into())
         .spawn(move || {
             let result: zbus::Result<()> = futures_lite::future::block_on(async {
                 let conn = zbus::connection::Builder::session()?
@@ -108,7 +108,7 @@ mod tests {
     use super::*;
     #[test]
     fn uris_resolve_to_existing_local_paths() {
-        let dir = std::env::temp_dir().join(format!("feather fm1 {}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("umi fm1 {}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("a b.txt");
         std::fs::write(&file, b"x").unwrap();
@@ -119,7 +119,7 @@ mod tests {
             Some(dir.clone())
         );
         assert_eq!(uri_path(file.to_str().unwrap()), Some(file.clone()));
-        assert_eq!(uri_path("file:///nonexistent/feather"), None);
+        assert_eq!(uri_path("file:///nonexistent/umi"), None);
         assert_eq!(uri_path("relative/path"), None);
         assert_eq!(uri_path("https://example.com/"), None);
         let files = command("'/opt/x/umi-files'", &file, true);

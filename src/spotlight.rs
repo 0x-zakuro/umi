@@ -322,7 +322,7 @@ impl DiskSearch {
         let (tx, rx) = mpsc::channel();
         let (generation, results) = (self.generation.clone(), self.results.clone());
         if std::thread::Builder::new()
-            .name("feather-spotlight".into())
+            .name("umi-spotlight".into())
             .stack_size(256 * 1024)
             .spawn(move || worker(rx, generation, results))
             .is_ok()
@@ -655,7 +655,7 @@ mod tests {
 
     fn temp(name: &str) -> PathBuf {
         let dir =
-            std::env::temp_dir().join(format!("feather-spotlight-{name}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("umi-spotlight-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir

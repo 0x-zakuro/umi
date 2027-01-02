@@ -360,7 +360,7 @@ impl UmiCompositor {
         }
         self.power.bus = Some(tx);
         let _ = std::thread::Builder::new()
-            .name("feather-logind".into())
+            .name("umi-logind".into())
             .stack_size(512 * 1024)
             .spawn(move || {
                 if let Err(e) = futures_lite::future::block_on(logind(rx, &events)) {
@@ -556,7 +556,7 @@ async fn logind_connected(
                                 tracing::warn!("Сон: {e}");
                             }
                         },
-                        "feather-suspend",
+                        "umi-suspend",
                     )
                     .detach();
             }
@@ -569,7 +569,7 @@ async fn logind_connected(
                                 tracing::warn!("Перезагрузка: {e}");
                             }
                         },
-                        "feather-reboot",
+                        "umi-reboot",
                     )
                     .detach();
             }
@@ -582,7 +582,7 @@ async fn logind_connected(
                                 tracing::warn!("Выключение: {e}");
                             }
                         },
-                        "feather-poweroff",
+                        "umi-poweroff",
                     )
                     .detach();
             }

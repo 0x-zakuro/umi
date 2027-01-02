@@ -129,7 +129,7 @@ pub fn start(handle: &LoopHandle<'static, UmiCompositor>) {
         return;
     }
     let _ = std::thread::Builder::new()
-        .name("feather-upower".into())
+        .name("umi-upower".into())
         .stack_size(256 * 1024)
         .spawn(move || {
             // UPower may start after us, but a system without it should not be asked forever

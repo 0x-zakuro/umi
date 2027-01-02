@@ -215,7 +215,7 @@ impl BootSplash {
             );
 
             // 2. Crisp white Umi quill silhouette inside the emblem
-            draw_feather_emblem(&mut pm, ix, iy, icon_sz);
+            draw_umi_emblem(&mut pm, ix, iy, icon_sz);
 
             // 3. Title & subtitle
             fonts.draw_text_centered(
@@ -352,7 +352,7 @@ impl BootSplash {
     }
 }
 
-fn draw_feather_emblem(pm: &mut tiny_skia::PixmapMut, ix: f32, iy: f32, sz: f32) {
+fn draw_umi_emblem(pm: &mut tiny_skia::PixmapMut, ix: f32, iy: f32, sz: f32) {
     crate::theme::draw_umi_logo(
         pm,
         ix + sz * 0.48,
@@ -1042,7 +1042,7 @@ impl Lock {
                 rgba(255, 255, 255, 92),
             );
 
-            // Mini feather badge + session title on the left
+            // Mini Umi badge + session title on the left
             fill_circle(&mut pm, 16.0, r, 6.5, rgba(56, 152, 255, 235));
             stroke_line(
                 &mut pm,
@@ -1514,7 +1514,7 @@ impl UmiCompositor {
             return;
         }
         if std::thread::Builder::new()
-            .name("feather-unlock".into())
+            .name("umi-unlock".into())
             .stack_size(512 * 1024)
             .spawn(move || {
                 let _ = tx.send(crate::lock_auth::authenticate(password));

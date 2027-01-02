@@ -224,7 +224,7 @@ impl Tray {
             }
         })?;
         std::thread::Builder::new()
-            .name("feather-tray".into())
+            .name("umi-tray".into())
             .stack_size(512 * 1024)
             .spawn(move || {
                 future::block_on(async move {

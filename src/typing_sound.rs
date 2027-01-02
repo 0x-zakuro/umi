@@ -782,7 +782,7 @@ fn spawn_worker(initial_volume: u8) -> Option<(pw::channel::Sender<ToAudio>, Arc
     });
     let worker_shared = shared.clone();
     std::thread::Builder::new()
-        .name("feather-keysound".into())
+        .name("umi-keysound".into())
         .stack_size(256 * 1024)
         .spawn(move || {
             if let Err(e) = run_worker(rx, self_tx, worker_shared) {
@@ -807,12 +807,12 @@ fn run_worker(
     // instantaneous feel under the fingers with zero ALSA XRUN crackle.
     let stream = pw::stream::StreamRc::new(
         core,
-        "feather-typing-sound",
+        "umi-typing-sound",
         pw::properties::properties! {
             *pw::keys::MEDIA_TYPE => "Audio",
             *pw::keys::MEDIA_CATEGORY => "Playback",
             *pw::keys::MEDIA_ROLE => "Event",
-            *pw::keys::NODE_NAME => "feather-typing-sound",
+            *pw::keys::NODE_NAME => "umi-typing-sound",
             *pw::keys::NODE_DESCRIPTION => "Umi — key sounds",
             *pw::keys::NODE_LATENCY => "256/48000",
         },

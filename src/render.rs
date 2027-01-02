@@ -89,7 +89,7 @@ impl FrameStats {
             let stats = self.animation.take().unwrap();
             let n = stats.frames as f64;
             let elapsed = stats.start.unwrap().elapsed().as_secs_f64();
-            eprintln!("[feather-profile] анимация: {} кадров, {:.0}/с | CPU первый {:.2} мс, следующие {:.3} мс | сцена+GL {:.2} мс, худший {:.2} мс | пружины остановлены",
+            eprintln!("[umi-profile] анимация: {} кадров, {:.0}/с | CPU первый {:.2} мс, следующие {:.3} мс | сцена+GL {:.2} мс, худший {:.2} мс | пружины остановлены",
                 stats.frames, (n - 1.0) / elapsed.max(0.001), stats.first_cpu_ms,
                 stats.cpu_ms / (n - 1.0).max(1.0), stats.gpu_ms / n, stats.worst_gpu_ms);
         }
@@ -121,7 +121,7 @@ impl FrameStats {
                 String::new()
             };
             eprintln!(
-                "[feather-profile] кадров {:.0}/с (с изменениями {:.0}/с{scanout_note}), коммитов {:.0}/с | CPU-буферы {:.2} мс, сцена+GL {:.2} мс, худший {:.2} мс, swap {:.2} мс",
+                "[umi-profile] кадров {:.0}/с (с изменениями {:.0}/с{scanout_note}), коммитов {:.0}/с | CPU-буферы {:.2} мс, сцена+GL {:.2} мс, худший {:.2} мс, swap {:.2} мс",
                 self.renders as f64 / elapsed,
                 self.submits as f64 / elapsed,
                 self.commits as f64 / elapsed,
@@ -135,7 +135,7 @@ impl FrameStats {
                 let avg = self.key_latency_ms.iter().sum::<f64>() / n;
                 let max = self.key_latency_ms.iter().cloned().fold(0.0, f64::max);
                 eprintln!(
-                    "[feather-profile] клавиша → кадр (до отправки хосту): среднее {avg:.1} мс, худшее {max:.1} мс, нажатий {}",
+                    "[umi-profile] клавиша → кадр (до отправки хосту): среднее {avg:.1} мс, худшее {max:.1} мс, нажатий {}",
                     self.key_latency_ms.len()
                 );
             }

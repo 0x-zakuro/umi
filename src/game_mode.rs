@@ -130,7 +130,7 @@ fn worker_sender() -> Option<&'static mpsc::Sender<WorkerMsg>> {
         .get_or_init(|| {
             let (tx, rx) = mpsc::channel::<WorkerMsg>();
             std::thread::Builder::new()
-                .name("feather-gamemode".into())
+                .name("umi-gamemode".into())
                 .stack_size(256 * 1024)
                 .spawn(move || worker_loop(rx))
                 .ok()?;
@@ -187,7 +187,7 @@ pub fn boost_compositor_priority() {
         return;
     }
     let _ = std::thread::Builder::new()
-        .name("feather-rtkit".into())
+        .name("umi-rtkit".into())
         .stack_size(256 * 1024)
         .spawn(move || {
             let Ok(conn) = zbus::blocking::Connection::system() else {
@@ -269,7 +269,7 @@ pub fn is_launcher_app_id(app_id: &str) -> bool {
 
 pub fn is_non_game_app_id(app_id: &str) -> bool {
     let lower = app_id.trim().to_ascii_lowercase();
-    if lower.starts_with("builtin.") || lower.starts_with("feather-") {
+    if lower.starts_with("builtin.") || lower.starts_with("umi-") {
         return true;
     }
     const NON_GAMES: &[&str] = &[
@@ -1758,7 +1758,7 @@ mod tests {
 
     #[test]
     fn writes_and_restores_mock_cgroup_files() {
-        let tmp = std::env::temp_dir().join(format!("feather-cg-test-{}", std::process::id()));
+        let tmp = std::env::temp_dir().join(format!("umi-cg-test-{}", std::process::id()));
         let _ = fs::remove_dir_all(&tmp);
         fs::create_dir_all(&tmp).unwrap();
         fs::write(tmp.join("memory.low"), "0").unwrap();

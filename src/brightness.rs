@@ -39,7 +39,7 @@ impl Brightness {
         })?;
         let (tx, rx) = mpsc::channel::<f32>();
         std::thread::Builder::new()
-            .name("feather-brightness".into())
+            .name("umi-brightness".into())
             .stack_size(256 * 1024)
             .spawn(move || worker(rx, updates))?;
         Ok(Self { tx })

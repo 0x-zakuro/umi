@@ -311,7 +311,7 @@ impl Chooser {
         let (tx, rx) = async_channel::bounded(1);
         let worker_job = job.clone();
         let spawned = std::thread::Builder::new()
-            .name("feather-file-chooser".into())
+            .name("umi-file-chooser".into())
             .stack_size(256 * 1024)
             .spawn(move || {
                 let answer = picker::run(&c, None, |pid| worker_job.spawned(pid))
@@ -928,7 +928,7 @@ impl ScreenCastPortal {
             .await;
         let id = self.next_id.fetch_add(1, Ordering::Relaxed) + 1;
         let mut r = Options::new();
-        r.insert("session_id".into(), value(format!("feather-cast-{id}")));
+        r.insert("session_id".into(), value(format!("umi-cast-{id}")));
         Ok((0, r))
     }
 
@@ -1098,7 +1098,7 @@ pub fn configure(config: &Path, data: &Path, exe: &Path) -> std::io::Result<()> 
     )?;
     let conf = config.join("xdg-desktop-portal");
     std::fs::create_dir_all(&conf)?;
-    let conf_file = conf.join("featherde-portals.conf");
+    let conf_file = conf.join("umi-portals.conf");
     // Existing user preference wins. Upgrade untouched old default; never modify global portals.conf.
     use std::io::Write;
     match std::fs::OpenOptions::new()
@@ -1195,7 +1195,7 @@ fn refresh_stale_portal(current_exe: Option<&Path>) {
 
 pub fn session_start(socket: String) {
     let _ = std::thread::Builder::new()
-        .name("feather-portal-setup".into())
+        .name("umi-portal-setup".into())
         .spawn(move || {
             let home = PathBuf::from(std::env::var_os("HOME").unwrap_or_default());
             let config = std::env::var_os("XDG_CONFIG_HOME")
@@ -1231,7 +1231,7 @@ mod tests {
     use super::*;
     #[test]
     fn portal_filters_choices_raw_paths_and_non_overwriting_batch_save() {
-        let root = std::env::temp_dir().join(format!("feather-portal-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("umi-portal-test-{}", std::process::id()));
         std::fs::create_dir_all(&root).unwrap();
         std::fs::write(root.join("photo.png"), b"keep").unwrap();
         let mut o = Options::new();
@@ -1315,7 +1315,7 @@ mod tests {
             Path::new("/tmp/Umi/umi"),
         )
         .unwrap();
-        let conf = root.join("config/xdg-desktop-portal/featherde-portals.conf");
+        let conf = root.join("config/xdg-desktop-portal/umi-portals.conf");
         std::fs::write(&conf, "user override").unwrap();
         configure(
             &root.join("config"),
@@ -1330,7 +1330,7 @@ mod tests {
     #[test]
     fn screen_capture_portal_policy_and_per_app_rules() {
         let root =
-            std::env::temp_dir().join(format!("feather-portal-privacy-{}", std::process::id()));
+            std::env::temp_dir().join(format!("umi-portal-privacy-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(root.join("umi")).unwrap();
         let conf = root.join("umi/settings.conf");

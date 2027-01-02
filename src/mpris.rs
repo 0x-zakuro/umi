@@ -90,7 +90,7 @@ impl Mpris {
         })?;
         let (commands, rx) = async_channel::bounded(8);
         std::thread::Builder::new()
-            .name("feather-mpris".into())
+            .name("umi-mpris".into())
             .stack_size(256 * 1024)
             .spawn(move || {
                 future::block_on(async {

@@ -87,7 +87,7 @@ impl UmiCompositor {
             return;
         };
         let _ = std::thread::Builder::new()
-            .name("feather-apps".into())
+            .name("umi-apps".into())
             .spawn(move || {
                 let _ = tx.send(AppRegistry::new());
             });

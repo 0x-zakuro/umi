@@ -2303,11 +2303,11 @@ mod tests {
                 panel.page = page;
                 panel.selected = Some(network());
                 panel.password.insert("example");
-                std::fs::create_dir_all("/tmp/feather-controls").unwrap();
+                std::fs::create_dir_all("/tmp/umi-controls").unwrap();
                 let mut image = tiny_skia::Pixmap::new(648, 768).unwrap();
                 panel.paint(&mut image.as_mut(), &mut fonts, R::new(0., 0., 324., 384.));
                 image
-                    .save_png(format!("/tmp/feather-controls/fixture-{name}.png"))
+                    .save_png(format!("/tmp/umi-controls/fixture-{name}.png"))
                     .unwrap();
                 panel.password.clear();
             }
@@ -2324,7 +2324,7 @@ mod tests {
             let mut image = tiny_skia::Pixmap::new(600, (h * 2.0) as u32).unwrap();
             panel.paint(&mut image.as_mut(), &mut fonts, R::new(0., 0., 300., h));
             image
-                .save_png("/tmp/feather-controls/fixture-speaker.png")
+                .save_png("/tmp/umi-controls/fixture-speaker.png")
                 .unwrap();
             let player = crate::mpris::Player {
                 identity: "Rhythmbox".into(),
@@ -2350,7 +2350,7 @@ mod tests {
                 paint_media(&mut image.as_mut(), &mut fonts, p, r);
             }
             image
-                .save_png("/tmp/feather-controls/fixture-media.png")
+                .save_png("/tmp/umi-controls/fixture-media.png")
                 .unwrap();
         });
     }

@@ -25,14 +25,14 @@ pub const NAMES: [&str; COUNT] = [
     "Графит",
 ];
 const IDS: [&str; COUNT] = [
-    "feather-dawn",
-    "feather-aurora",
-    "feather-lake",
-    "feather-waves",
-    "feather-dunes",
-    "feather-ridges",
-    "feather-emerald",
-    "feather-graphite",
+    "umi-dawn",
+    "umi-aurora",
+    "umi-lake",
+    "umi-waves",
+    "umi-dunes",
+    "umi-ridges",
+    "umi-emerald",
+    "umi-graphite",
 ];
 const IMAGES: [&[u8]; COUNT] = [
     include_bytes!("../assets/wallpapers/umi-dawn.png"),

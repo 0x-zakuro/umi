@@ -570,7 +570,7 @@ impl UmiCompositor {
         }
         if let Some(t) = profile {
             eprintln!(
-                "[feather-profile] снимок: сцена+ReadPixels {:.2} мс (главный поток)",
+                "[umi-profile] снимок: сцена+ReadPixels {:.2} мс (главный поток)",
                 t.elapsed().as_secs_f64() * 1e3
             );
         }
@@ -591,7 +591,7 @@ impl UmiCompositor {
                     .map(<[u8]>::to_vec);
                 if state.frame_stats.is_some() {
                     eprintln!(
-                        "[feather-profile] снимок: чтение PBO {:.2} мс (главный поток)",
+                        "[umi-profile] снимок: чтение PBO {:.2} мс (главный поток)",
                         t.elapsed().as_secs_f64() * 1e3
                     );
                 }
@@ -601,7 +601,7 @@ impl UmiCompositor {
                         let dir = dir.clone();
                         let api = api.take();
                         let spawned = std::thread::Builder::new()
-                            .name("feather-screenshot".into())
+                            .name("umi-screenshot".into())
                             .spawn(move || {
                                 let t = std::time::Instant::now();
                                 if let Some((_, token)) = window {
@@ -628,7 +628,7 @@ impl UmiCompositor {
                                 );
                                 if profile.is_some() {
                                     eprintln!(
-                                        "[feather-profile] снимок: {}+файл {:.1} мс (поток)",
+                                        "[umi-profile] снимок: {}+файл {:.1} мс (поток)",
                                         fmt.label(),
                                         t.elapsed().as_secs_f64() * 1e3
                                     );
@@ -1030,7 +1030,7 @@ mod tests {
     #[test]
     fn formats_encode_save_to_custom_directory_and_roundtrip_paths() {
         let dir =
-            std::env::temp_dir().join(format!("feather-screenshot-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("umi-screenshot-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let rgba = vec![180u8; 24 * 16 * 4];
         for fmt in Format::ALL {

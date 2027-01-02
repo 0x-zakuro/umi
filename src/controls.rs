@@ -387,7 +387,7 @@ impl Controls {
         let (wifi, rx) = async_channel::bounded(16);
         let out = updates.clone();
         std::thread::Builder::new()
-            .name("feather-network".into())
+            .name("umi-network".into())
             .stack_size(512 * 1024)
             .spawn(move || {
                 future::block_on(network::run(rx, out));
@@ -395,14 +395,14 @@ impl Controls {
         let (bluetooth, rx) = async_channel::bounded(16);
         let out = updates.clone();
         std::thread::Builder::new()
-            .name("feather-bluetooth".into())
+            .name("umi-bluetooth".into())
             .stack_size(256 * 1024)
             .spawn(move || {
                 future::block_on(bluetooth::run(rx, out));
             })?;
         let (audio, rx) = async_channel::bounded(16);
         std::thread::Builder::new()
-            .name("feather-audio".into())
+            .name("umi-audio".into())
             .stack_size(512 * 1024)
             .spawn(move || audio_run(rx, updates))?;
         Ok(Self {
@@ -673,7 +673,7 @@ pub(crate) fn parse_streams(json: &str, sinks: &[Sink]) -> Result<Vec<AudioStrea
         if props["media.role"]
             .as_str()
             .is_some_and(|r| r.eq_ignore_ascii_case("event"))
-            || props["node.name"].as_str() == Some("feather-typing-sound")
+            || props["node.name"].as_str() == Some("umi-typing-sound")
             || props["application.id"].as_str() == Some("org.PulseAudio.pavucontrol")
             || props["media.name"].as_str() == Some("Peak detect")
             || props["stream.monitor"].as_str() == Some("true")
@@ -1057,7 +1057,7 @@ fn subscribe(
     let mut stdout = child.stdout.take().unwrap();
     let guard = Subscription(Arc::new(Mutex::new(child)), cancel);
     std::thread::Builder::new()
-        .name("feather-audio-events".into())
+        .name("umi-audio-events".into())
         .stack_size(64 * 1024)
         .spawn(move || {
             use std::os::fd::AsRawFd;

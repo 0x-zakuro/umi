@@ -108,7 +108,7 @@ impl Agent {
         };
         let events = agent.events.clone();
         std::thread::Builder::new()
-            .name("feather-polkit".into())
+            .name("umi-polkit".into())
             .stack_size(512 * 1024)
             .spawn(move || {
                 if replace_external && stop_session_agents() {
@@ -168,7 +168,7 @@ impl Agent {
         let agent = self.clone();
         let slot = abort.clone();
         let spawned = std::thread::Builder::new()
-            .name("feather-polkit-pam".into())
+            .name("umi-polkit-pam".into())
             .stack_size(256 * 1024)
             .spawn(move || {
                 let ok = converse(
@@ -661,7 +661,7 @@ mod tests {
     }
     #[test]
     fn conversation_with_socket_helper() {
-        let dir = std::env::temp_dir().join(format!("feather-polkit-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("umi-polkit-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("helper.socket");

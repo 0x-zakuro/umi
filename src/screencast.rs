@@ -10,7 +10,7 @@
 //! - Quick options right on the bar: countdown timer (Off / 5 s / 10 s), microphone audio,
 //!   cursor & click highlight visibility, and frame rate (30 / 60 FPS).
 //! - Damage-tracked offscreen render + non-blocking PBO GPU readback during recording: a still
-//!   area costs no readback, and the mapped buffer itself goes to the `feather-recorder` worker
+//!   area costs no readback, and the mapped buffer itself goes to the `umi-recorder` worker
 //!   (no copy on the main thread) through a bounded channel (capacity 2):
 //!   - Primary encoder: `ffmpeg` streaming raw RGBA → `.mp4`, BT.709: hardware VAAPI H.264 / HEVC
 //!     (RGBA → NV12 on the GPU) when available, else x264 `ultrafast`; frames are placed by the wall
@@ -405,7 +405,7 @@ fn send_readback(
     if rec.tx.try_send(WorkerMsg::Frame { data, pts_ms }).is_err() {
         if let Some(stats) = rec.stats.as_mut() {
             stats.dropped += 1;
-            eprintln!("[feather-profile] запись: кадр {pts_ms} мс потерян, кодировщик не успевает");
+            eprintln!("[umi-profile] запись: кадр {pts_ms} мс потерян, кодировщик не успевает");
         }
     }
 }
@@ -806,7 +806,7 @@ static ENCODER_CAPS: std::sync::OnceLock<EncoderCaps> = std::sync::OnceLock::new
 pub fn warm_up_encoder_probe() {
     if ENCODER_CAPS.get().is_none() {
         let _ = std::thread::Builder::new()
-            .name("feather-rec-probe".into())
+            .name("umi-rec-probe".into())
             .spawn(|| {
                 encoder_caps();
             });
@@ -1092,7 +1092,7 @@ pub fn run_recorder_worker(
     let duration_secs = started_at.elapsed().as_secs_f32();
     if std::env::var_os("UMI_PROFILE").is_some() {
         eprintln!(
-            "[feather-profile] запись: кодировщик {}, кадров {written} (повторов {repeats}), {duration_secs:.1} с",
+            "[umi-profile] запись: кодировщик {}, кадров {written} (повторов {repeats}), {duration_secs:.1} с",
             encoder.map_or("avi/mjpeg", VideoEncoder::name)
         );
     }
@@ -1739,7 +1739,7 @@ impl UmiCompositor {
         let started_at = Instant::now();
 
         let spawned = std::thread::Builder::new()
-            .name("feather-recorder".into())
+            .name("umi-recorder".into())
             .spawn(move || {
                 run_recorder_worker(
                     rx,
@@ -1972,7 +1972,7 @@ impl UmiCompositor {
         let _ = rec.tx.try_send(WorkerMsg::Stop { pts_ms: elapsed_ms });
         if let Some(st) = rec.stats.as_ref() {
             eprintln!(
-                "[feather-profile] запись, главный поток: {} тиков, считываний с GPU {}, \
+                "[umi-profile] запись, главный поток: {} тиков, считываний с GPU {}, \
                  потеряно в очереди {}, в среднем {:.2} мс, максимум {:.2} мс",
                 st.ticks,
                 st.readbacks,
@@ -2181,7 +2181,7 @@ mod tests {
     #[test]
     fn pure_rust_mjpeg_avi_writer_produces_valid_riff_avi_container() {
         let dir =
-            std::env::temp_dir().join(format!("feather-screencast-avi-{}", std::process::id()));
+            std::env::temp_dir().join(format!("umi-screencast-avi-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("test.avi");
@@ -2235,7 +2235,7 @@ mod tests {
         }
         let caps = encoder_caps();
         let dir =
-            std::env::temp_dir().join(format!("feather-screencast-enc-{}", std::process::id()));
+            std::env::temp_dir().join(format!("umi-screencast-enc-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let (w, h) = (640u32, 360u32);
