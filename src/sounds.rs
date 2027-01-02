@@ -16,34 +16,37 @@ use std::{
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Tone {
     #[default]
-    Feather,
+    Umi,
     Glass,
     Drop,
 }
 impl Tone {
     pub fn id(self) -> &'static str {
         match self {
-            Self::Feather => "feather",
+            Self::Umi => "umi",
             Self::Glass => "glass",
             Self::Drop => "drop",
         }
     }
     pub fn label(self) -> &'static str {
         match self {
-            Self::Feather => "Пёрышко",
-            Self::Glass => "Стекло",
-            Self::Drop => "Капля",
+            Self::Umi => "Umi",
+            Self::Glass => "Glass",
+            Self::Drop => "Drop",
         }
     }
-    pub const ALL: [Self; 3] = [Self::Feather, Self::Glass, Self::Drop];
+    pub const ALL: [Self; 3] = [Self::Umi, Self::Glass, Self::Drop];
     pub fn parse(s: &str) -> Option<Self> {
+        if s == "feather" {
+            return Some(Self::Umi);
+        }
         Self::ALL.into_iter().find(|v| v.id() == s)
     }
     pub fn next(self) -> Self {
         match self {
-            Self::Feather => Self::Glass,
+            Self::Umi => Self::Glass,
             Self::Glass => Self::Drop,
-            Self::Drop => Self::Feather,
+            Self::Drop => Self::Umi,
         }
     }
 }
@@ -61,7 +64,7 @@ impl Default for Preferences {
     fn default() -> Self {
         Self {
             alerts: true,
-            tone: Tone::Feather,
+            tone: Tone::Umi,
             volume: 50,
             interface: true,
             volume_feedback: false,
@@ -136,7 +139,7 @@ impl Sounds {
         let busy = Arc::new(AtomicBool::new(false));
         let flag = busy.clone();
         std::thread::Builder::new()
-            .name("feather-sound".into())
+            .name("umi-sound".into())
             .stack_size(128 * 1024)
             .spawn(move || {
                 let mut player = player;
@@ -205,7 +208,7 @@ fn play(player: &std::path::Path, request: &Request) -> Result<(), Box<dyn std::
         Sound::File(path) => path.clone(),
         Sound::Effect(effect) => {
             // Anonymous, automatically reclaimed file; no cache or user data on disk.
-            let fd = unsafe { libc::memfd_create(c"feather-sound".as_ptr(), libc::MFD_CLOEXEC) };
+            let fd = unsafe { libc::memfd_create(c"umi-sound".as_ptr(), libc::MFD_CLOEXEC) };
             if fd < 0 {
                 return Err(std::io::Error::last_os_error().into());
             }
@@ -252,7 +255,7 @@ fn wait_player(child: &mut std::process::Child, timeout: Duration) -> std::io::R
 fn wave(effect: Effect, volume: u8) -> Vec<u8> {
     let rate = 48_000u32;
     let (seconds, f1, f2, decay) = match effect {
-        Effect::Alert(Tone::Feather) => (0.28, 880.0, 1320.0, 5.0),
+        Effect::Alert(Tone::Umi) => (0.28, 880.0, 1320.0, 5.0),
         Effect::Alert(Tone::Glass) => (0.32, 1174.66, 1760.0, 7.0),
         Effect::Alert(Tone::Drop) => (0.20, 660.0, 990.0, 10.0),
         Effect::Screenshot => (0.09, 1800.0, 2700.0, 35.0),
@@ -325,7 +328,7 @@ mod tests {
     #[test]
     fn pcm_is_bounded_fades_and_scales_without_clipping() {
         for effect in [
-            Effect::Alert(Tone::Feather),
+            Effect::Alert(Tone::Umi),
             Effect::Alert(Tone::Glass),
             Effect::Alert(Tone::Drop),
             Effect::Screenshot,
@@ -378,7 +381,7 @@ mod tests {
     #[test]
     fn shared_player_drops_bursts_reads_memfd_and_recovers_after_failure() {
         use std::os::unix::fs::PermissionsExt;
-        let dir = std::env::temp_dir().join(format!("feather-system-sound-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("umi-system-sound-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let player = dir.join("pw-play");
         let log = dir.join("pcm.wav");

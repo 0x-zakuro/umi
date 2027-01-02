@@ -13,7 +13,7 @@ const COLORS_DARK: &str = include_str!("../assets/gtk/colors-dark.css");
 const GTK3: &str = include_str!("../assets/gtk/gtk3.css");
 const GTK4: &str = include_str!("../assets/gtk/gtk4.css");
 /// First line of files we own: never back them up as the user's
-const MARK: &str = "/* Feather DE: managed, restored when turned off */";
+const MARK: &str = "/* Umi: managed, restored when turned off */";
 /// KDE's module draws its own GTK 3 title buttons over any theme
 const KDE_DECORATIONS: &str = "window-decorations-gtk-module";
 pub const LAYOUT: &str = "close,minimize,maximize:";
@@ -71,9 +71,9 @@ fn backup_dir() -> PathBuf {
 
 pub fn theme_name(dark: bool) -> &'static str {
     if dark {
-        "Feather-Dark"
+        "Umi-Dark"
     } else {
-        "Feather"
+        "Umi"
     }
 }
 
@@ -193,7 +193,7 @@ fn write(path: &Path, text: &str) {
     if let Some(dir) = path.parent() {
         let _ = std::fs::create_dir_all(dir);
     }
-    let tmp = path.with_extension("feather-tmp");
+    let tmp = path.with_extension("umi-tmp");
     if std::fs::write(&tmp, text).is_ok() {
         let _ = std::fs::rename(tmp, path);
     }
@@ -267,7 +267,7 @@ fn backup_css(d: &Dirs) {
 fn install_theme(d: &Dirs) {
     for dark in [false, true] {
         let root = d.data.join("themes").join(theme_name(dark));
-        write(&root.join("index.theme"), &format!("[Desktop Entry]\nType=X-GNOME-Metatheme\nName={}\nComment=Пёрышко (Feather DE), macOS Tahoe style\n\n[X-GNOME-Metatheme]\nGtkTheme={}\n", theme_name(dark), theme_name(dark)));
+        write(&root.join("index.theme"), &format!("[Desktop Entry]\nType=X-GNOME-Metatheme\nName={}\nComment=Umi desktop theme\n\n[X-GNOME-Metatheme]\nGtkTheme={}\n", theme_name(dark), theme_name(dark)));
         for (gtk, four) in [("gtk-3.0", false), ("gtk-4.0", true)] {
             write(&root.join(gtk).join("gtk.css"), &css(four, dark));
             // GTK uses gtk-dark.css when an app prefers the dark variant
@@ -279,7 +279,7 @@ fn install_theme(d: &Dirs) {
 /// Turns the theme on for the current appearance (also used when it changes)
 pub fn apply(dark: bool) {
     let _ = std::thread::Builder::new()
-        .name("feather-gtk-theme".into())
+        .name("umi-gtk-theme".into())
         .spawn(move || apply_in(&Dirs::user(), dark));
 }
 
@@ -320,7 +320,7 @@ fn apply_in(d: &Dirs, dark: bool) {
 /// Puts back what was there before the first apply
 pub fn restore() {
     let _ = std::thread::Builder::new()
-        .name("feather-gtk-theme".into())
+        .name("umi-gtk-theme".into())
         .spawn(|| restore_in(&Dirs::user()));
 }
 
@@ -389,12 +389,12 @@ mod tests {
         let out = ini_set(
             text,
             &[
-                ("gtk-theme-name", Some("Feather")),
+                ("gtk-theme-name", Some("Umi")),
                 ("gtk-decoration-layout", Some(LAYOUT)),
                 ("gtk-modules", Some("colorreload-gtk-module")),
             ],
         );
-        assert_eq!(ini_get(&out, "gtk-theme-name").as_deref(), Some("Feather"));
+        assert_eq!(ini_get(&out, "gtk-theme-name").as_deref(), Some("Umi"));
         assert_eq!(
             ini_get(&out, "gtk-decoration-layout").as_deref(),
             Some(LAYOUT),
@@ -418,11 +418,11 @@ mod tests {
         );
         assert_eq!(
             ini_get(
-                &ini_set("", &[("gtk-theme-name", Some("Feather"))]),
+                &ini_set("", &[("gtk-theme-name", Some("Umi"))]),
                 "gtk-theme-name"
             )
             .as_deref(),
-            Some("Feather")
+            Some("Umi")
         );
         assert_eq!(
             without_kde_decorations("window-decorations-gtk-module:colorreload-gtk-module")
@@ -437,7 +437,7 @@ mod tests {
 
     #[test]
     fn apply_and_restore_round_trip_on_files() {
-        let root = std::env::temp_dir().join(format!("feather-gtk-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("umi-gtk-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let d = Dirs {
             config: root.join("config"),
@@ -463,7 +463,7 @@ mod tests {
         let now = std::fs::read_to_string(d.config.join("gtk-3.0/settings.ini")).unwrap();
         assert_eq!(
             ini_get(&now, "gtk-theme-name").as_deref(),
-            Some("Feather-Dark")
+            Some("Umi-Dark")
         );
         assert_eq!(
             ini_get(&now, "gtk-modules").as_deref(),
@@ -475,8 +475,8 @@ mod tests {
             Some(LAYOUT)
         );
         assert!(
-            d.data.join("themes/Feather-Dark/gtk-3.0/gtk.css").exists()
-                && d.data.join("themes/Feather/gtk-4.0/gtk-dark.css").exists()
+            d.data.join("themes/Umi-Dark/gtk-3.0/gtk.css").exists()
+                && d.data.join("themes/Umi/gtk-4.0/gtk-dark.css").exists()
         );
         assert!(std::fs::read_to_string(d.config.join("gtk-4.0/gtk.css"))
             .unwrap()
@@ -489,7 +489,7 @@ mod tests {
                 "gtk-theme-name"
             )
             .as_deref(),
-            Some("Feather")
+            Some("Umi")
         );
         restore_in(&d);
         let back = std::fs::read_to_string(d.config.join("gtk-3.0/settings.ini")).unwrap();

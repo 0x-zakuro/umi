@@ -2,7 +2,7 @@
 name = "umi-monitor"
 version = "0.1.0"
 edition = "2021"
-description = "Диспетчер задач Пёрышка (Ctrl+Alt+Del): процессы, загрузка ЦП, памяти, диска и сети"
+description = "Umi Monitor — native Wayland system monitor"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/0x-zakuro/umi"
 

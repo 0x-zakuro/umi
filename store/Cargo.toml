@@ -2,7 +2,7 @@
 name = "umi-store"
 version = "0.1.0"
 edition = "2021"
-description = "Магазин — каталог программ Пёрышка: поиск, установка и удаление через PackageKit"
+description = "Umi Store — APT/AppStream and Flatpak software catalog"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/0x-zakuro/umi"
 

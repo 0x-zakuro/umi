@@ -2,7 +2,7 @@
 name = "umi"
 version = "0.26.9"
 edition = "2021"
-description = "Пёрышко (Feather DE) — сверхбыстрое и легкое окружение рабочего стола для Wayland в стиле macOS на Rust"
+description = "Umi — fast, lightweight Wayland desktop environment written in Rust"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/0x-zakuro/umi"
 

@@ -2,7 +2,7 @@
 name = "feather-wallpaper-gen"
 version = "0.1.0"
 edition = "2021"
-description = "Процедурный генератор встроенных обоев Пёрышка (assets/wallpapers)"
+description = "Umi procedural wallpaper generator"
 license = "GPL-3.0-or-later"
 publish = false
 

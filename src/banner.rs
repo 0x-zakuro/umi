@@ -1,7 +1,7 @@
 //! A short message in the middle of the screen: painted once, gone after one timer, no work in
 //! between. Says what a toggle without a window of its own has just done.
 use crate::{
-    render::{FeatherElement, SceneElement},
+    render::{UmiElement, SceneElement},
     theme::*,
     UmiCompositor,
 };
@@ -239,7 +239,7 @@ impl Banner {
         scale: f64,
         screen: (i32, i32),
         mut glass: Option<(&mut crate::glass::GlassState, &str)>,
-    ) -> Vec<FeatherElement> {
+    ) -> Vec<UmiElement> {
         if self.message.is_none() {
             return Vec::new();
         }

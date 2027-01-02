@@ -125,20 +125,20 @@ pub fn collect_shell_menus(
     let menus = [
         TopMenu::App,
         TopMenu::Window,
-        TopMenu::Feather,
+        TopMenu::Umi,
         TopMenu::Help,
     ];
     for menu in menus {
         let menu_title = match menu {
             TopMenu::App => {
                 if ctx.app_name.is_empty() {
-                    "Пёрышко".to_string()
+                    "Umi".to_string()
                 } else {
                     ctx.app_name.clone()
                 }
             }
             TopMenu::Window => umi_ui::i18n::tr("Окно").into_owned(),
-            TopMenu::Feather => "Пёрышко".to_string(),
+            TopMenu::Umi => "Umi".to_string(),
             TopMenu::Help => umi_ui::i18n::tr("Справка").into_owned(),
             _ => continue,
         };

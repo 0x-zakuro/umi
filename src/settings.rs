@@ -455,7 +455,7 @@ impl Default for Settings {
             reduce_transparency: false,
             sticky_keys: false,
             language: crate::theme::Lang::En,
-            region: crate::theme::Region::Ru,
+            region: crate::theme::Region::Us,
             use_24h_time: true,
             first_weekday_monday: true,
             metric_units: true,
@@ -1183,7 +1183,7 @@ impl Worker {
         let prepare = key.clone();
         let location = path();
         std::thread::Builder::new()
-            .name("feather-prefs".into())
+            .name("umi-prefs".into())
             .stack_size(512 * 1024)
             .spawn(move || {
                 while rx.recv().is_ok() {

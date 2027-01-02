@@ -2,7 +2,7 @@
 name = "umi-preview"
 version = "0.1.0"
 edition = "2021"
-description = "Просмотр — просмотр изображений и документов PDF для Пёрышка в стиле macOS Tahoe"
+description = "Umi Preview — native Wayland image and PDF viewer"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/0x-zakuro/umi"
 

@@ -156,16 +156,16 @@ render_elements! {
 }
 
 render_elements! {
-    pub FeatherElement<=GlesRenderer>;
+    pub UmiElement<=GlesRenderer>;
     Animated=RelocateRenderElement<RescaleRenderElement<SceneElement>>,
 }
 
 render_elements! {
     pub OutputElement<=GlesRenderer>;
-    View=RelocateRenderElement<FeatherElement>,
+    View=RelocateRenderElement<UmiElement>,
 }
 fn output_elements(
-    elements: Vec<FeatherElement>,
+    elements: Vec<UmiElement>,
     rect: crate::monitors::Rect,
     scale: f64,
 ) -> Vec<OutputElement> {
@@ -186,7 +186,7 @@ fn output_elements(
 }
 
 impl crate::animation::Visual {
-    pub(crate) fn element(self, element: SceneElement, scale: f64) -> FeatherElement {
+    pub(crate) fn element(self, element: SceneElement, scale: f64) -> UmiElement {
         let pivot = (
             (self.center.0 * scale).round() as i32,
             (self.center.1 * scale).round() as i32,
@@ -196,7 +196,7 @@ impl crate::animation::Visual {
             (self.offset.0 * scale).round() as i32,
             (self.offset.1 * scale).round() as i32,
         );
-        FeatherElement::Animated(RelocateRenderElement::from_element(
+        UmiElement::Animated(RelocateRenderElement::from_element(
             RescaleRenderElement::from_element(element, pivot, self.scale),
             offset,
             Relocate::Relative,
@@ -204,7 +204,7 @@ impl crate::animation::Visual {
     }
 }
 
-impl From<SceneElement> for FeatherElement {
+impl From<SceneElement> for UmiElement {
     fn from(element: SceneElement) -> Self {
         crate::animation::Visual::default().element(element, 1.0)
     }
@@ -222,7 +222,7 @@ const HOST_FRAME_TIMEOUT: Duration = Duration::from_millis(40);
 /// rescaled around their own origin, so the whole scene renders with a single damage tracker
 /// at scale 1.0 next to our physical-pixel shell buffers.
 pub(crate) fn push_surface_tree(
-    out: &mut Vec<FeatherElement>,
+    out: &mut Vec<UmiElement>,
     renderer: &mut GlesRenderer,
     surface: &WlSurface,
     location: Point<i32, Physical>,
@@ -278,7 +278,7 @@ fn surface_tex_info(
 
 /// Surface tree of a window; with `clip`, surfaces get GPU-rounded corners
 fn push_window_surfaces(
-    out: &mut Vec<FeatherElement>,
+    out: &mut Vec<UmiElement>,
     renderer: &mut GlesRenderer,
     surface: &WlSurface,
     location: Point<i32, Physical>,
@@ -380,7 +380,7 @@ pub(crate) fn cursor_elements(
     cursor: &mut crate::cursor::CursorManager,
     pointer: (f64, f64),
     scale: f64,
-) -> Vec<FeatherElement> {
+) -> Vec<UmiElement> {
     use smithay::input::pointer::CursorImageStatus;
     let mut out = Vec::new();
     let px = (
@@ -1070,8 +1070,8 @@ pub(crate) fn build_world_scene(
     view: crate::monitors::Rect,
     drawn: &mut Vec<u64>,
     blur_pass: bool,
-) -> Vec<FeatherElement> {
-    let mut out: Vec<FeatherElement> = Vec::with_capacity(48);
+) -> Vec<UmiElement> {
+    let mut out: Vec<UmiElement> = Vec::with_capacity(48);
     let primary = view.x == 0 && view.y == 0;
     let screen_scaled = (
         ((shell.screen_w as f64 * scale).round() as i32).max(1),
@@ -1140,7 +1140,7 @@ pub(crate) fn build_world_scene(
                             .tile_preview
                             .elements(renderer, frame, scale)
                             .into_iter()
-                            .map(|e| FeatherElement::from(SceneElement::Memory(e))),
+                            .map(|e| UmiElement::from(SceneElement::Memory(e))),
                     );
                 }
             }
@@ -1246,9 +1246,9 @@ pub(crate) fn build_scene(
     drawn: &mut Vec<u64>,
     drop_shelf: &crate::drop_shelf::DropShelf,
     mut glass: Option<(&mut crate::glass::GlassState, &str)>,
-) -> Vec<FeatherElement> {
+) -> Vec<UmiElement> {
     use crate::glass::*;
-    let mut out: Vec<FeatherElement> = Vec::with_capacity(72);
+    let mut out: Vec<UmiElement> = Vec::with_capacity(72);
     let primary = view.x == 0 && view.y == 0;
     if primary {
         push_space_thumbnails(
@@ -1302,7 +1302,7 @@ pub(crate) fn build_scene(
             }
         }
 
-        let mut push_glass = |out: &mut Vec<FeatherElement>, spec: GlassSpec| {
+        let mut push_glass = |out: &mut Vec<UmiElement>, spec: GlassSpec| {
             if let Some((g, head)) = glass.as_mut() {
                 if let Some(el) = g.element(head, &spec, scale) {
                     out.push(spec.visual.element(SceneElement::Glass(el), scale));
@@ -1310,7 +1310,7 @@ pub(crate) fn build_scene(
             }
         };
 
-        let mut mem = |out: &mut Vec<FeatherElement>,
+        let mut mem = |out: &mut Vec<UmiElement>,
                        loc: (f64, f64),
                        buf,
                        src,
@@ -1634,7 +1634,7 @@ pub(crate) fn build_scene(
 /// Frosted wallpaper over the desktop, faintly letting it through; a plain dim until the
 /// frosted picture is ready. Stretched on the GPU from a small buffer shared with Launchpad.
 fn push_scratch_backdrop(
-    out: &mut Vec<FeatherElement>,
+    out: &mut Vec<UmiElement>,
     renderer: &mut GlesRenderer,
     shell: &MacShell,
     progress: f64,
@@ -1665,7 +1665,7 @@ fn push_scratch_backdrop(
 
 /// The surfaces of one layer on this monitor, front first
 fn push_layers(
-    out: &mut Vec<FeatherElement>,
+    out: &mut Vec<UmiElement>,
     renderer: &mut GlesRenderer,
     shell: &MacShell,
     layer: smithay::wayland::shell::wlr_layer::Layer,
@@ -1702,7 +1702,7 @@ fn push_layers(
 
 /// One window: popups, surfaces (rounded corners), our titlebar and, optionally, shadow
 pub(crate) fn push_window(
-    out: &mut Vec<FeatherElement>,
+    out: &mut Vec<UmiElement>,
     renderer: &mut GlesRenderer,
     win: &ManagedWindow,
     visual: crate::animation::Visual,
@@ -1815,7 +1815,7 @@ pub(crate) fn push_window(
 /// one element id two places), and desktops in a slide are drawn by the scene itself.
 #[allow(clippy::too_many_arguments)]
 fn push_space_thumbnails(
-    out: &mut Vec<FeatherElement>,
+    out: &mut Vec<UmiElement>,
     renderer: &mut GlesRenderer,
     shell: &MacShell,
     windows: &[ManagedWindow],
@@ -1883,7 +1883,7 @@ fn push_space_thumbnails(
 
 /// Above everything: dragged desktop icons, or the icon a program gave its drag
 fn drag_overlay(
-    out: &mut Vec<FeatherElement>,
+    out: &mut Vec<UmiElement>,
     renderer: &mut GlesRenderer,
     shell: &MacShell,
     pointer: (f64, f64),
@@ -3380,12 +3380,12 @@ mod tests {
             w: 1920,
             h: 1080,
         };
-        let mut game = ManagedWindow::new_builtin(1, BuiltinWindowKind::AboutFeather, 0, 0);
+        let mut game = ManagedWindow::new_builtin(1, BuiltinWindowKind::AboutUmi, 0, 0);
         game.app_id = "steam_app_default".into();
         game.title = "World of Warcraft".into();
         game.set_fullscreen(true, 1920, 1080);
 
-        let mut helper = ManagedWindow::new_builtin(2, BuiltinWindowKind::AboutFeather, 0, 0);
+        let mut helper = ManagedWindow::new_builtin(2, BuiltinWindowKind::AboutUmi, 0, 0);
         helper.app_id = "steam_app_default".into();
         helper.title = "Окно Wayland".into();
 
@@ -3477,7 +3477,7 @@ mod tests {
 
         // 4. A floating window sticking partially off-screen is still occluded if its visible
         //    on-screen portion is covered by the opaque front window.
-        let mut lower = ManagedWindow::new_builtin(10, BuiltinWindowKind::AboutFeather, 1700, 100);
+        let mut lower = ManagedWindow::new_builtin(10, BuiltinWindowKind::AboutUmi, 1700, 100);
         lower.width = 500;
         lower.height = 400;
         lower.ssd = false;

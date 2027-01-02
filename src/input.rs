@@ -2832,7 +2832,7 @@ impl UmiCompositor {
             let lx = (pos.x as f32) - (win.x as f32);
             let ly = (pos.y as f32) - ((win.y + TITLEBAR_HEIGHT) as f32);
             match kind {
-                BuiltinWindowKind::AboutFeather => {
+                BuiltinWindowKind::AboutUmi => {
                     if ly >= win.height as f32 - 50.0 {
                         builtin_action = Some(if lx < win.width as f32 - 175.0 {
                             ShellClickAction::ToggleShowAbout

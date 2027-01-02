@@ -485,7 +485,7 @@ async fn logind_connected(
         manager
             .call(
                 "Inhibit",
-                &("sleep", "Пёрышко", "Блокировка экрана перед сном", "delay"),
+                &("sleep", "Umi", "Lock screen before sleep", "delay"),
             )
             .await?,
     );
@@ -522,7 +522,7 @@ async fn logind_connected(
                     match manager
                         .call(
                             "Inhibit",
-                            &("sleep", "Пёрышко", "Блокировка экрана перед сном", "delay"),
+                            &("sleep", "Umi", "Lock screen before sleep", "delay"),
                         )
                         .await
                     {

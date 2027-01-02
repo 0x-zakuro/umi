@@ -48,7 +48,7 @@ pub enum AppAction {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BuiltinWindowKind {
-    AboutFeather,
+    AboutUmi,
     ActivityMonitor,
     QuickNotes,
     SystemSettings,
@@ -506,7 +506,7 @@ impl AppRegistry {
                 "Об этом компьютере",
                 "Пёрышко DE: версия и горячие клавиши",
                 IconKind::GenericApp,
-                BuiltinWindow(BuiltinWindowKind::AboutFeather),
+                BuiltinWindow(BuiltinWindowKind::AboutUmi),
                 false,
             ),
             AppEntry::new(
@@ -1014,7 +1014,7 @@ fn enqueue_reap(mut child: std::process::Child, line: String) {
         }
         let (tx, rx) = std::sync::mpsc::channel::<(std::process::Child, std::time::Instant, String)>();
         std::thread::Builder::new()
-            .name("feather-reaper".into())
+            .name("umi-reaper".into())
             .stack_size(64 * 1024)
             .spawn(move || {
                 let mut active: Vec<(std::process::Child, Option<OwnedFd>, std::time::Instant, String)> = Vec::new();
@@ -1076,7 +1076,7 @@ fn enqueue_reap(mut child: std::process::Child, line: String) {
         return;
     }
     let _ = std::thread::Builder::new()
-        .name("feather-reaper".into())
+        .name("umi-reaper".into())
         .stack_size(32 * 1024)
         .spawn(move || {
             let _ = child.wait();
@@ -1151,7 +1151,7 @@ pub fn trim_session_logs() {
         return;
     }
     let spawned = std::thread::Builder::new()
-        .name("feather-logtrim".into())
+        .name("umi-logtrim".into())
         .stack_size(64 * 1024)
         .spawn(move || {
             for p in logs {
@@ -2407,7 +2407,7 @@ mod desktop_scan_tests {
 
     #[test]
     fn steam_game_shortcuts_do_not_swallow_steam() {
-        let dir = std::env::temp_dir().join(format!("feather-apps-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("umi-apps-test-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         let entry = |name: &str, exec: &str| {
             format!("[Desktop Entry]\nName={name}\nExec={exec}\nType=Application\n")
@@ -2440,7 +2440,7 @@ mod desktop_scan_tests {
         // The test strings are Russian; the interface default is English
         umi_ui::scale::set_lang(umi_ui::i18n::Lang::Ru);
         let dir =
-            std::env::temp_dir().join(format!("feather-apps-kde-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("umi-apps-kde-test-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         fs::write(
             dir.join("org.kde.konsole.desktop"),
@@ -2492,7 +2492,7 @@ mod desktop_scan_tests {
     #[test]
     fn snap_entries_join_pinned_apps_and_match_windows() {
         let dir =
-            std::env::temp_dir().join(format!("feather-apps-snap-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("umi-apps-snap-test-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         fs::write(dir.join("firefox_firefox.desktop"), "[Desktop Entry]\nName=Firefox\nExec=/snap/bin/firefox %u\nIcon=/snap/firefox/current/default256.png\nStartupWMClass=firefox_firefox\n").unwrap();
         fs::write(dir.join("telegram-desktop_telegram-desktop.desktop"), "[Desktop Entry]\nName=Telegram\nExec=env BAMF_DESKTOP_FILE_HINT=/var/lib/snapd/desktop/applications/telegram-desktop_telegram-desktop.desktop /snap/bin/telegram-desktop -- %u\n").unwrap();
@@ -2549,7 +2549,7 @@ mod chromium_tests {
 
     #[test]
     fn chromium_programs_get_wayland_flags() {
-        let root = std::env::temp_dir().join(format!("feather-chromium-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("umi-chromium-{}", std::process::id()));
         let app = root.join("lib/codex");
         let bin = root.join("bin");
         std::fs::create_dir_all(&app).unwrap();
@@ -2620,7 +2620,7 @@ mod log_trim_tests {
 
     #[test]
     fn trim_keeps_append_descriptors_writing_at_the_new_end() {
-        let dir = std::env::temp_dir().join(format!("feather-logtrim-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("umi-logtrim-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("apps.log");
         // A long-lived program's inherited descriptor

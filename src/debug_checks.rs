@@ -532,7 +532,7 @@ pub fn install(state: &mut UmiCompositor) -> Result<(), Box<dyn std::error::Erro
         })?;
         at(state, 2100, |st| {
             assert!(st.pointer_locked());
-            st.open_or_focus_builtin(crate::apps::BuiltinWindowKind::AboutFeather);
+            st.open_or_focus_builtin(crate::apps::BuiltinWindowKind::AboutUmi);
         })?;
         at(state, 2300, |st| {
             assert!(!st.pointer_locked());
@@ -1488,7 +1488,7 @@ pub fn install(state: &mut UmiCompositor) -> Result<(), Box<dyn std::error::Erro
         at(state, 1500, |s| {
             let wifi = &s.shell.cc.wifi;
             assert!(wifi.enabled);
-            assert_eq!(wifi.connected.as_deref(), Some("Feather 5G"));
+            assert_eq!(wifi.connected.as_deref(), Some("Umi 5G"));
             assert_eq!(wifi.saved_wifi.len(), 2);
             assert_eq!(wifi.ethernets.len(), 1);
             assert!(wifi.ethernets[0].active && wifi.ethernets[0].speed == 1000);
@@ -1521,7 +1521,7 @@ pub fn install(state: &mut UmiCompositor) -> Result<(), Box<dyn std::error::Erro
         })?;
         at(state, 2900, |s| {
             assert_eq!(s.shell.cc.wifi.saved_wifi.len(), 1);
-            assert_eq!(s.shell.cc.wifi.saved_wifi[0].label, "Feather 5G");
+            assert_eq!(s.shell.cc.wifi.saved_wifi[0].label, "Umi 5G");
             eprintln!("[feather-network-check] saved Wi-Fi autoconnect + forget: ok");
             s.system_settings.scroll = 0.0;
             click(
@@ -4731,7 +4731,7 @@ pub fn install(state: &mut UmiCompositor) -> Result<(), Box<dyn std::error::Erro
         })?;
         at(state, 1400, |s| {
             assert_eq!(crate::theme::lang(), Lang::En);
-            assert_eq!(crate::theme::region(), Region::Ru);
+            assert_eq!(crate::theme::region(), Region::Us);
             assert!(crate::theme::use_24h_time());
             assert!(crate::theme::first_weekday_monday());
             assert!(crate::theme::metric_units());
@@ -5022,7 +5022,7 @@ pub fn install(state: &mut UmiCompositor) -> Result<(), Box<dyn std::error::Erro
                 s.windows.retain(|w| w.app_id != "builtin.about");
                 s.open_or_focus_builtin(crate::apps::BuiltinWindowKind::SystemSettings);
                 s.open_or_focus_builtin(crate::apps::BuiltinWindowKind::QuickNotes);
-                s.open_or_focus_builtin(crate::apps::BuiltinWindowKind::AboutFeather);
+                s.open_or_focus_builtin(crate::apps::BuiltinWindowKind::AboutUmi);
                 match mode.as_str() {
                     "hold-tile" => {
                         s.set_space_mode(0, SpaceMode::Tile, true);
@@ -5576,7 +5576,7 @@ pub fn install(state: &mut UmiCompositor) -> Result<(), Box<dyn std::error::Erro
                     w.x = 70;
                     w.y = 8;
                 }
-                s.open_or_focus_builtin(crate::apps::BuiltinWindowKind::AboutFeather);
+                s.open_or_focus_builtin(crate::apps::BuiltinWindowKind::AboutUmi);
                 if let Some(w) = s.windows.last_mut() {
                     w.x = (s.shell.screen_w - w.width - 40).max(40);
                     w.y = 26;
@@ -5804,7 +5804,7 @@ pub fn install(state: &mut UmiCompositor) -> Result<(), Box<dyn std::error::Erro
             at(state, 1500, move |s| {
                 s.shell.toasts.clear();
                 s.windows.retain(|w| w.app_id != "builtin.about");
-                s.open_or_focus_builtin(crate::apps::BuiltinWindowKind::AboutFeather);
+                s.open_or_focus_builtin(crate::apps::BuiltinWindowKind::AboutUmi);
                 if let Some(w) = s.windows.last_mut() {
                     w.x = (s.shell.screen_w - w.width - 36).max(36);
                     w.y = 46;
@@ -6034,7 +6034,7 @@ pub fn install(state: &mut UmiCompositor) -> Result<(), Box<dyn std::error::Erro
                     .spotlight_hits
                     .iter()
                     .any(|h| matches!(h.action, ShellClickAction::TogglePipFocused)),
-                "{LOG} Feather DE Window menu items must also be searchable"
+                "{LOG} Umi Window menu items must also be searchable"
             );
 
             // 2) Breadcrumb + keyword search ranks PDF export #1

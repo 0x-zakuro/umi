@@ -1041,7 +1041,12 @@ impl UmiCompositor {
             let x = r.x + (r.w / 2 - 260 + offset).max(32);
             let y = r.y + (TOP_BAR_HEIGHT + 54 + offset).max(TOP_BAR_HEIGHT + 12);
             let mut win = ManagedWindow::new_builtin(id, kind, x, y);
-            if kind == BuiltinWindowKind::ShortcutsGuide {
+            if matches!(
+                kind,
+                BuiltinWindowKind::ShortcutsGuide
+                    | BuiltinWindowKind::AboutUmi
+                    | BuiltinWindowKind::FirstRun
+            ) {
                 win.x = r.x + ((r.w - win.width) / 2).max(24);
                 win.y = r.y + ((r.h - win.total_height()) / 2).max(TOP_BAR_HEIGHT + 12);
             }
@@ -1059,7 +1064,7 @@ impl UmiCompositor {
             );
             win.x = win.x.clamp(r.x, (r.x + r.w - win.width).max(r.x));
         }
-        if kind == BuiltinWindowKind::AboutFeather && self.system_preferences.loaded {
+        if kind == BuiltinWindowKind::AboutUmi && self.system_preferences.loaded {
             self.request_system_preference(crate::system_preferences::Command::Refresh);
         }
         self.refresh_focus();
@@ -1077,7 +1082,7 @@ impl UmiCompositor {
                 AppKey::App(i) => self.app_registry.apps[i].name.clone(),
                 AppKey::Window(_) => w.title.clone(),
             },
-            None => "Пёрышко".to_string(),
+            None => "Umi".to_string(),
         }
     }
 
@@ -3098,7 +3103,7 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
         ],
     );
     let mut seat_state = SeatState::new();
-    let mut seat = seat_state.new_wl_seat(&dh, "feather-seat");
+    let mut seat = seat_state.new_wl_seat(&dh, "umi-seat");
     let data_device_state = DataDeviceState::new::<UmiCompositor>(&dh);
     let primary_selection_state = PrimarySelectionState::new::<UmiCompositor>(&dh);
     let session_locked = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
@@ -3196,11 +3201,11 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
                 .with_inner_size(smithay::reexports::winit::dpi::LogicalSize::new(
                     1440.0, 900.0,
                 ))
-                .with_title("Пёрышко DE (Windowed)")
+                .with_title("Umi (Windowed)")
                 .with_visible(true)
         } else {
             smithay::reexports::winit::window::Window::default_attributes()
-                .with_title("Пёрышко DE")
+                .with_title("Umi")
                 .with_decorations(false)
                 .with_fullscreen(Some(
                     smithay::reexports::winit::window::Fullscreen::Borderless(None),
@@ -3604,7 +3609,7 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
         screen_capture_policy: saved.screen_capture_policy,
         screen_capture_cursor: saved.screen_capture_cursor,
         screen_capture_apps: saved.screen_capture_apps.clone(),
-        notes_buffer: "Привет из Пёрышко DE!\nНажмите Alt + Shift для переключения языка (RU / EN).\nНажмите Super + Space для вызова Spotlight.\nНажмите Super + = для переключения HiDPI Retina масштаба!".to_string(),
+        notes_buffer: "Welcome to Umi!\nPress Alt + Shift to switch keyboard layout.\nPress Super + Space to open Spotlight.\nPress Super + = to toggle HiDPI Retina scaling!".to_string(),
     };
 
     state.preferences = Some(crate::settings::Worker::new(&state.loop_handle)?);
@@ -3763,7 +3768,7 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
         state.sync_idle_inhibit();
     }
     if state.show_about {
-        state.open_or_focus_builtin(BuiltinWindowKind::AboutFeather);
+        state.open_or_focus_builtin(BuiltinWindowKind::AboutUmi);
     }
     if !state.first_run_completed
         && (state.own_session
@@ -4021,7 +4026,7 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
                                 state.debug_pointer_button(0x111, false);
                             }
                         }
-                        _ => eprintln!("[feather-dnd-test] done"),
+                        _ => eprintln!("[umi-dnd-test] done"),
                     }
                     TimeoutAction::Drop
                 },
@@ -4127,7 +4132,7 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
         Ok("login") => state.open_login_screen(),
         Ok("confirm-restart") => state.confirm_restart(),
         Ok("confirm-poweroff") => state.confirm_power_off(),
-        Ok("menu-feather") => state.shell.open_menu = Some(crate::shell::TopMenu::Feather),
+        Ok("menu-umi") => state.shell.open_menu = Some(crate::shell::TopMenu::Umi),
         Ok("menu-app") => state.shell.open_menu = Some(crate::shell::TopMenu::App),
         Ok("menu-window") => state.shell.open_menu = Some(crate::shell::TopMenu::Window),
         Ok("cc") => state.shell.control_center_open = true,
@@ -4448,7 +4453,7 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
             state.system_settings.scroll = 320.0;
             state.mark_settings_dirty();
         }
-        Ok("about") => state.open_or_focus_builtin(BuiltinWindowKind::AboutFeather),
+        Ok("about") => state.open_or_focus_builtin(BuiltinWindowKind::AboutUmi),
         Ok("shortcuts" | "shortcuts-guide") => {
             state.open_or_focus_builtin(BuiltinWindowKind::ShortcutsGuide);
         }
@@ -4471,7 +4476,7 @@ pub fn run_compositor() -> Result<(), Box<dyn std::error::Error>> {
         Ok("preview") => {
             if let Some(cmd) = crate::apps::preview_command() {
                 crate::apps::spawn_wayland_command(
-                    &format!("{cmd} --sample-pdf /tmp/feather-sample-preview.pdf"),
+                    &format!("{cmd} --sample-pdf /tmp/umi-sample-preview.pdf"),
                     &state.wayland_socket_name,
                 );
             }

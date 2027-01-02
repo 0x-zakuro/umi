@@ -2,7 +2,7 @@
 //! can draw over it, read it or receive keys while it is shown.
 use crate::{
     polkit_agent::{Event, Request, Session},
-    render::FeatherElement,
+    render::UmiElement,
     shell::R,
     text::FontSystem,
     theme::*,
@@ -850,7 +850,7 @@ impl AuthUi {
         scale: f64,
         screen: (i32, i32),
         phys: (i32, i32),
-    ) -> Vec<FeatherElement> {
+    ) -> Vec<UmiElement> {
         if !self.is_open() || self.phys == (0, 0) {
             return Vec::new();
         }

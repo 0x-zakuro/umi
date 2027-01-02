@@ -3,7 +3,7 @@
 use std::time::{Duration, Instant};
 
 use crate::{
-    render::{FeatherElement, SceneElement},
+    render::{UmiElement, SceneElement},
     text::FontSystem,
     theme::*,
     UmiCompositor,
@@ -220,7 +220,7 @@ impl BootSplash {
             // 3. Title & subtitle
             fonts.draw_text_centered(
                 &mut pm,
-                "Пёрышко",
+                "Umi",
                 cx,
                 118.0,
                 25.0,
@@ -281,7 +281,7 @@ impl BootSplash {
         scale: f64,
         screen: (i32, i32),
         now: Instant,
-    ) -> Vec<FeatherElement> {
+    ) -> Vec<UmiElement> {
         if !self.active {
             return Vec::new();
         }
@@ -777,9 +777,9 @@ impl Lock {
             // 2. Account name + session subtitle
             shadowed(&mut pm, fonts, &name, cx, 82.0, 16.5, white, true);
             let sub = if self.login_mode {
-                tr("Сеанс Пёрышко · Wayland")
+                tr("Umi Session · Wayland")
             } else {
-                tr("Пёрышко DE")
+                tr("Umi")
             };
             shadowed(
                 &mut pm,
@@ -1055,7 +1055,7 @@ impl Lock {
             );
             fonts.draw_text(
                 &mut pm,
-                "Пёрышко",
+                "Umi",
                 28.0,
                 7.5,
                 11.5,
@@ -1114,7 +1114,7 @@ impl Lock {
             >,
             (i32, i32),
         )>,
-    ) -> Vec<FeatherElement> {
+    ) -> Vec<UmiElement> {
         if self.external() {
             let mut out = Vec::new();
             if let Some((_, s)) = self
@@ -1153,7 +1153,7 @@ impl Lock {
             >,
             (i32, i32),
         )>,
-    ) -> Vec<FeatherElement> {
+    ) -> Vec<UmiElement> {
         if self.external() {
             let mut out = Vec::new();
             if let Some(surface) = self.focus() {
@@ -1169,7 +1169,7 @@ impl Lock {
             return out;
         }
         let at = |(x, y): (f32, f32)| ((x as f64 * scale).round(), (y as f64 * scale).round());
-        let mut out: Vec<FeatherElement> = [
+        let mut out: Vec<UmiElement> = [
             (&self.buffer, Self::panel_origin(screen)),
             (&self.clock_buffer, Self::clock_origin(screen)),
             (&self.status_buffer, self.status_origin(screen)),
@@ -1359,7 +1359,7 @@ impl UmiCompositor {
     pub fn open_login_screen(&mut self) {
         self.lock_session();
         self.lock.login_mode = true;
-        self.lock.message = "Вход в систему Пёрышко";
+        self.lock.message = "Log In to Umi";
         self.lock.dirty = true;
         self.lock.status_dirty = true;
         self.needs_redraw = true;
@@ -1787,7 +1787,7 @@ mod tests {
         // 2. Login screen paints clock, status bar, account panel, and handles button clicks
         lock.active = true;
         lock.login_mode = true;
-        lock.message = "Вход в систему Пёрышко";
+        lock.message = "Log In to Umi";
         let screen = (1440, 900);
         lock.paint(&mut fonts, 1.0, "RU", LockStatus::default(), screen);
 

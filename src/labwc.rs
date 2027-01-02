@@ -34,7 +34,7 @@ pub fn rc_xml(p: &Pointer) -> String {
         )
     };
     let libinput = format!(
-        "  <!-- Written by Пёрышко: System Settings → Мышь и трекпад -->\n  <libinput>\n{}{}  </libinput>\n",
+        "  <!-- Written by Umi: System Settings → Mouse & Trackpad -->\n  <libinput>\n{}{}  </libinput>\n",
         device("non-touch", p.natural_mouse),
         device("touchpad", p.natural_touchpad)
     );

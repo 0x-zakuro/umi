@@ -336,7 +336,7 @@ pub enum WallpaperTheme {
     TahoeDay,
     TahoeNight,
     SequoiaMidnight,
-    FeatherCyan,
+    UmiCyan,
 }
 
 impl WallpaperTheme {
@@ -344,15 +344,15 @@ impl WallpaperTheme {
         WallpaperTheme::TahoeDay,
         WallpaperTheme::TahoeNight,
         WallpaperTheme::SequoiaMidnight,
-        WallpaperTheme::FeatherCyan,
+        WallpaperTheme::UmiCyan,
     ];
 
     pub fn name(&self) -> &'static str {
         match self {
-            WallpaperTheme::TahoeDay => "Tahoe День",
-            WallpaperTheme::TahoeNight => "Tahoe Ночь",
+            WallpaperTheme::TahoeDay => "Tahoe Day",
+            WallpaperTheme::TahoeNight => "Tahoe Night",
             WallpaperTheme::SequoiaMidnight => "Sequoia Midnight",
-            WallpaperTheme::FeatherCyan => "Пёрышко Неон",
+            WallpaperTheme::UmiCyan => "Umi Neon",
         }
     }
 
@@ -360,8 +360,8 @@ impl WallpaperTheme {
         match self {
             WallpaperTheme::TahoeDay => WallpaperTheme::TahoeNight,
             WallpaperTheme::TahoeNight => WallpaperTheme::SequoiaMidnight,
-            WallpaperTheme::SequoiaMidnight => WallpaperTheme::FeatherCyan,
-            WallpaperTheme::FeatherCyan => WallpaperTheme::TahoeDay,
+            WallpaperTheme::SequoiaMidnight => WallpaperTheme::UmiCyan,
+            WallpaperTheme::UmiCyan => WallpaperTheme::TahoeDay,
         }
     }
 
@@ -370,11 +370,14 @@ impl WallpaperTheme {
             WallpaperTheme::TahoeDay => "tahoe-day",
             WallpaperTheme::TahoeNight => "tahoe-night",
             WallpaperTheme::SequoiaMidnight => "sequoia",
-            WallpaperTheme::FeatherCyan => "feather",
+            WallpaperTheme::UmiCyan => "umi",
         }
     }
 
     pub fn from_id(id: &str) -> Option<Self> {
+        if id == "feather" {
+            return Some(WallpaperTheme::UmiCyan);
+        }
         Self::ALL.into_iter().find(|t| t.id() == id)
     }
 
@@ -1108,7 +1111,7 @@ pub fn render_wallpaper(buf: &mut [u8], width: i32, height: i32, theme: Wallpape
             (0.72, 0.55, [110.0, 55.0, 195.0], 0.45),
             (0.45, 0.85, [30.0, 165.0, 180.0], 0.35),
         ),
-        WallpaperTheme::FeatherCyan => (
+        WallpaperTheme::UmiCyan => (
             [9.0f32, 22.0, 38.0],
             [15.0, 52.0, 78.0],
             [12.0, 28.0, 52.0],

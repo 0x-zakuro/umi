@@ -508,7 +508,7 @@ impl UmiCompositor {
         use crate::controls::Control;
         match call {
             Call::StopLarvisDesktop if self.larvis_desktop => self.loop_signal.stop(),
-            Call::StopLarvisDesktop => return Err(unavailable("Это основной сеанс Feather")),
+            Call::StopLarvisDesktop => return Err(unavailable("This is the primary Umi session")),
             Call::GetLarvisDesktop => {
                 return Ok(Reply::LarvisDesktop(
                     self.larvis_window().is_some(),

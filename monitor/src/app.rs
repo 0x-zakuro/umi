@@ -1038,7 +1038,7 @@ impl App {
         let by = top + 11.0;
         if let Some((_, _, name)) = self.confirm.clone() {
             let text = if name == "umi" {
-                "Это сам Пёрышко: все окна закроются и сеанс завершится.".to_string()
+                "This is Umi itself: all windows will close and the session will end.".to_string()
             } else {
                 format!("Без «{name}» могут перестать работать окна, звук или сеанс.")
             };

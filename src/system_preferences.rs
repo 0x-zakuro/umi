@@ -217,7 +217,7 @@ fn scan_apps() -> Vec<DesktopApp> {
         },
         DesktopApp {
             id: "umi-terminal.desktop".into(),
-            name: "Терминал Feather".into(),
+            name: "Umi Terminal".into(),
             exec: crate::apps::terminal_command(),
             browser: false,
             terminal: true,
@@ -564,7 +564,7 @@ fn write_terminal(config: &Path, data: &Path, id: &str) -> Result<(), String> {
         return Err("Недопустимый desktop ID".into());
     }
     if id == "umi-terminal.desktop" {
-        let text=format!("[Desktop Entry]\nType=Application\nName=Терминал Feather\nExec={}\nIcon=utilities-terminal\nTerminal=false\nCategories=System;TerminalEmulator;\nX-TerminalArgExec=-e\n",crate::apps::terminal_command());
+        let text=format!("[Desktop Entry]\nType=Application\nName=Umi Terminal\nExec={}\nIcon=utilities-terminal\nTerminal=false\nCategories=System;TerminalEmulator;\nX-TerminalArgExec=-e\n",crate::apps::terminal_command());
         atomic_write(&data.join("applications/umi-terminal.desktop"), &text)
             .map_err(|e| e.to_string())?;
     }
@@ -1141,7 +1141,7 @@ impl Worker {
             }
         })?;
         std::thread::Builder::new()
-            .name("feather-system".into())
+            .name("umi-system".into())
             .stack_size(512 * 1024)
             .spawn(move || {
                 futures_lite::future::block_on(async move {
@@ -1455,7 +1455,7 @@ mod tests {
         .unwrap();
         atomic_write(
             &config.join("autostart/not-feather.desktop"),
-            "[Desktop Entry]\nType=Application\nName=Not Feather\nExec=other-tool\nNotShowIn=Umi;GNOME;\n",
+            "[Desktop Entry]\nType=Application\nName=Not Umi\nExec=other-tool\nNotShowIn=Umi;GNOME;\n",
         )
         .unwrap();
         let items = scan_autostart(&config);

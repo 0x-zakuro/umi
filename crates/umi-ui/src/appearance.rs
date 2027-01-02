@@ -36,7 +36,7 @@ impl Default for ThemeConfig {
             high_contrast: false,
             reduce_transparency: false,
             lang: Lang::En,
-            region: Region::Ru,
+            region: Region::Us,
             use_24h_time: true,
             first_weekday_monday: true,
             metric_units: true,

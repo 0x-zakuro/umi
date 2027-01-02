@@ -1089,7 +1089,7 @@ mod tests {
                     ("Discovering".into(), OwnedValue::from(true)),
                     (
                         "Alias".into(),
-                        Value::from("Feather Host").try_into().unwrap(),
+                        Value::from("Umi Host").try_into().unwrap(),
                     ),
                 ]),
             )]),
@@ -1228,7 +1228,7 @@ mod tests {
                             ("Discovering".into(), OwnedValue::from(s.discovering)),
                             (
                                 "Alias".into(),
-                                Value::from("Feather BT").try_into().unwrap(),
+                                Value::from("Umi BT").try_into().unwrap(),
                             ),
                         ]),
                     )]),

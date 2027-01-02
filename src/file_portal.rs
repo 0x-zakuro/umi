@@ -1312,7 +1312,7 @@ mod tests {
         configure(
             &root.join("config"),
             &root.join("data"),
-            Path::new("/tmp/Feather DE/umi"),
+            Path::new("/tmp/Umi/umi"),
         )
         .unwrap();
         let conf = root.join("config/xdg-desktop-portal/featherde-portals.conf");

@@ -41,14 +41,14 @@ async fn send_request(requests: &channel::SyncSender<Request>, call: Call) -> Re
         })
         .map_err(|e| {
             Error::Failed(match e {
-                std::sync::mpsc::TrySendError::Full(_) => "Пёрышко занято, повторите запрос".into(),
-                std::sync::mpsc::TrySendError::Disconnected(_) => "Пёрышко завершает работу".into(),
+                std::sync::mpsc::TrySendError::Full(_) => "Umi is busy, please retry".into(),
+                std::sync::mpsc::TrySendError::Disconnected(_) => "Umi is shutting down".into(),
             })
         })?;
     // A dropped responder (the request could not finish) is an error, never a hang
     rx.recv()
         .await
-        .map_err(|_| Error::Failed("Пёрышко не выполнило запрос".into()))?
+        .map_err(|_| Error::Failed("Umi failed to handle the request".into()))?
 }
 
 impl Server {
@@ -755,7 +755,7 @@ async fn serve(
         conn.request_name_with_flags(name.clone(), flags).await,
         Ok(R::PrimaryOwner | R::AlreadyOwner)
     ) {
-        tracing::info!("API: имя {name} занято другим Пёрышком");
+        tracing::info!("API: name {name} is already owned by another Umi instance");
         return Ok(());
     }
     tracing::info!("API: {name} на сессионной шине");

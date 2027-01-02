@@ -2,7 +2,7 @@
 name = "umi-terminal"
 version = "0.1.0"
 edition = "2021"
-description = "Терминал — быстрый и лёгкий терминал Пёрышка в стиле macOS Tahoe, со своим ядром VT/xterm"
+description = "Umi Terminal — native Wayland terminal emulator"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/0x-zakuro/umi"
 

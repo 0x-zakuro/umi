@@ -54,7 +54,7 @@ use crate::{
     animation::Visual,
     apps::IconKind,
     glass::{GlassSpec, GlassState, KEY_DROP_SHELF},
-    render::{FeatherElement, SceneElement},
+    render::{UmiElement, SceneElement},
     shell::{AppIcon, Ghost, R},
     text::FontSystem,
     theme::*,
@@ -1218,7 +1218,7 @@ impl DropShelf {
         scale: f64,
         screen: (i32, i32),
         glass: Option<(&mut GlassState, &str)>,
-    ) -> Vec<FeatherElement> {
+    ) -> Vec<UmiElement> {
         if !self.is_visible() {
             return Vec::new();
         }

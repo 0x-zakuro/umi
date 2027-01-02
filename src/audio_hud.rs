@@ -2,7 +2,7 @@
 //! no frame-rate animation and no polling while hidden.
 use crate::{
     controls::{Audio, AudioKey, Control},
-    render::{FeatherElement, SceneElement},
+    render::{UmiElement, SceneElement},
     theme::*,
     UmiCompositor,
 };
@@ -159,7 +159,7 @@ impl Hud {
         scale: f64,
         screen: (i32, i32),
         mut glass: Option<(&mut crate::glass::GlassState, &str)>,
-    ) -> Vec<FeatherElement> {
+    ) -> Vec<UmiElement> {
         if !self.visible {
             return Vec::new();
         }

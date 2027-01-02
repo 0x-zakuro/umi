@@ -68,7 +68,7 @@ impl UmiCompositor {
         }
         if !self.api.as_ref().is_some_and(|api| api.automation_enabled) {
             return Err(unavailable(
-                "Управление интерфейсом Feather выключено (UMI_AUTOMATION=1)",
+                "Umi UI automation is disabled (UMI_AUTOMATION=1)",
             ));
         }
         if !self.api_screen_capture_allowed() {

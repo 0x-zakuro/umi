@@ -996,7 +996,7 @@ pub enum TopMenu {
     Input,
     Client(i32),
     Tray(i32),
-    Feather,
+    Umi,
     App,
     Window,
     Help,
@@ -1075,11 +1075,11 @@ pub(crate) fn menu_rows(menu: TopMenu, ctx: &MenuContext) -> Vec<MenuRow> {
     let on = |cond: bool, a: ShellClickAction| cond.then_some(a);
     match menu {
         TopMenu::Client(_) | TopMenu::Tray(_) | TopMenu::Input => Vec::new(),
-        TopMenu::Feather => vec![
+        TopMenu::Umi => vec![
             item(
                 "Об этом компьютере",
                 "",
-                builtin(BuiltinWindowKind::AboutFeather, "Об этом компьютере"),
+                builtin(BuiltinWindowKind::AboutUmi, "Об этом компьютере"),
             ),
             item(
                 "Мастер приветствия…",
@@ -1146,7 +1146,7 @@ pub(crate) fn menu_rows(menu: TopMenu, ctx: &MenuContext) -> Vec<MenuRow> {
             let name = if has_app {
                 ctx.app_name.as_str()
             } else {
-                "Пёрышко"
+                "Umi"
             };
             vec![
                 item(
@@ -1306,7 +1306,7 @@ pub(crate) fn menu_rows(menu: TopMenu, ctx: &MenuContext) -> Vec<MenuRow> {
             item(
                 "Об этом компьютере",
                 "",
-                builtin(BuiltinWindowKind::AboutFeather, "Об этом компьютере"),
+                builtin(BuiltinWindowKind::AboutUmi, "Об этом компьютере"),
             ),
         ],
     }
@@ -4797,11 +4797,11 @@ impl MacShell {
                 };
 
                 // Left: logo, app menu, Window, Help — all of them real menus
-                if open_menu == Some(TopMenu::Feather) {
+                if open_menu == Some(TopMenu::Umi) {
                     highlight(&mut pm, 8.0, 36.0);
                 }
                 draw_umi_logo(&mut pm, 22.0, lh * 0.5, 0.95, bar.text);
-                hits.push((0.0, 38.0, TopbarItem::Menu(TopMenu::Feather)));
+                hits.push((0.0, 38.0, TopbarItem::Menu(TopMenu::Umi)));
                 let mut x = 46.0;
                 let mode_reserved = if space_mode != crate::space_layout::SpaceMode::Free {
                     fonts.measure_text(space_mode.short_label(), 12.0, false) + 38.0
@@ -8029,7 +8029,7 @@ mod appmenu_tests {
             WallpaperTheme::TahoeDay,
             WallpaperTheme::TahoeNight,
             WallpaperTheme::SequoiaMidnight,
-            WallpaperTheme::FeatherCyan,
+            WallpaperTheme::UmiCyan,
         ] {
             let mut px = vec![0; (pw * ph * 4) as usize];
             crate::theme::render_wallpaper(&mut px, pw, ph, theme);
@@ -8202,9 +8202,9 @@ mod appmenu_tests {
                     available: true,
                     enabled: true,
                     hardware: true,
-                    connected: Some("Feather 5G".into()),
+                    connected: Some("Umi 5G".into()),
                     networks: vec![
-                        net("Feather 5G", 92, true, Security::Psk),
+                        net("Umi 5G", 92, true, Security::Psk),
                         net("Кофейня", 71, false, Security::Open),
                         net("Sosedi_2.4", 48, false, Security::Psk),
                         net("TP-Link_A1F0", 30, false, Security::Psk),
@@ -8859,7 +8859,7 @@ mod cc_backdrop_tests {
             let mut shell = MacShell::new(1920, 1080);
 
             // 1. Top-left Umi menu + top-right notification toast must not merge into a 3840px wide buffer.
-            shell.open_menu = Some(TopMenu::Feather);
+            shell.open_menu = Some(TopMenu::Umi);
             shell.notify("Обновление", "Готово к проверке");
             shell.overlay_dirty = true;
             shell.ensure_overlay_rendered(&mut fonts, &registry, "RU");
@@ -8886,7 +8886,7 @@ mod cc_backdrop_tests {
                     windows: 2,
                 }],
                 title: Some((
-                    "Терминал — Пёрышко".into(),
+                    "Terminal — Umi".into(),
                     R::new(760.0, 620.0, 400.0, 280.0),
                 )),
             });

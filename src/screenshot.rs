@@ -32,7 +32,7 @@ use smithay::{
     wayland::selection::data_device::set_data_device_selection,
 };
 
-use crate::{render::FeatherElement, UmiCompositor};
+use crate::{render::UmiElement, UmiCompositor};
 use std::sync::{
     atomic::{AtomicU8, Ordering},
     RwLock,
@@ -691,7 +691,7 @@ pub fn overlay(
     pointer: (f64, f64),
     scale: f64,
     screen: (i32, i32),
-) -> Vec<FeatherElement> {
+) -> Vec<UmiElement> {
     let Some(sel) = sel else { return Vec::new() };
     let (sw, sh) = screen;
     // (buffer, location, stretched size); a 1×1 buffer is stretched with an explicit `src`,

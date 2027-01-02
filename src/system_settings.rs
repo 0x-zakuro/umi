@@ -7236,12 +7236,12 @@ mod tests {
             available: true,
             enabled: true,
             hardware: true,
-            connected: Some("Feather-5G".into()),
+            connected: Some("Umi-5G".into()),
             connecting: false,
             networks: vec![
                 crate::controls::network::Network {
-                    ssid: b"Feather-5G".to_vec(),
-                    label: "Feather-5G".into(),
+                    ssid: b"Umi-5G".to_vec(),
+                    label: "Umi-5G".into(),
                     ap: "/ap/home".into(),
                     device: "/dev/wlan0".into(),
                     saved: Some("/settings/1".into()),
@@ -7263,8 +7263,8 @@ mod tests {
             saved_wifi: vec![
                 crate::controls::network::SavedWifi {
                     profile: "/settings/1".into(),
-                    ssid: b"Feather-5G".to_vec(),
-                    label: "Feather-5G".into(),
+                    ssid: b"Umi-5G".to_vec(),
+                    label: "Umi-5G".into(),
                     security: crate::controls::network::Security::Sae,
                     autoconnect: true,
                     active: true,
@@ -7304,7 +7304,7 @@ mod tests {
             available: true,
             powered: true,
             discovering: true,
-            adapter_name: "Feather".into(),
+            adapter_name: "Umi".into(),
             connected: Some("AirPods Pro".into()),
             connecting: None,
             devices: vec![

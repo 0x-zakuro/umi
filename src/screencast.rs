@@ -52,7 +52,7 @@ use smithay::{
 use tiny_skia::{Color, PixmapMut};
 
 use crate::{
-    render::FeatherElement,
+    render::UmiElement,
     shell::R,
     text::FontSystem,
     theme::{
@@ -1875,7 +1875,7 @@ impl UmiCompositor {
             &self.drop_shelf,
         );
         let renderer = self.backend.renderer();
-        let mut elements: Vec<FeatherElement> = Vec::with_capacity(68);
+        let mut elements: Vec<UmiElement> = Vec::with_capacity(68);
         if show_cursor {
             elements.extend(crate::render::cursor_elements(
                 renderer,
@@ -2072,7 +2072,7 @@ pub fn overlay(
     scale: f64,
     screen_phys: (i32, i32),
     mut glass: Option<(&mut crate::glass::GlassState, &str)>,
-) -> Vec<FeatherElement> {
+) -> Vec<UmiElement> {
     let Some(panel) = state.panel.as_ref() else {
         return Vec::new();
     };

@@ -60,11 +60,11 @@ impl Lang {
     pub const fn full_label(self) -> &'static str {
         match self {
             Self::Ru => "Русский — Russian",
-            Self::En => "English — Английский",
-            Self::Es => "Español — Испанский",
-            Self::De => "Deutsch — Немецкий",
-            Self::Fr => "Français — Французский",
-            Self::Zh => "中文 (简体) — Китайский",
+            Self::En => "English — United States / UK",
+            Self::Es => "Español — Spanish",
+            Self::De => "Deutsch — German",
+            Self::Fr => "Français — French",
+            Self::Zh => "中文 (简体) — Chinese (Simplified)",
         }
     }
 
@@ -110,8 +110,8 @@ impl Lang {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[repr(u8)]
 pub enum Region {
-    #[default]
     Ru = 0,
+    #[default]
     Us = 1,
     Gb = 2,
     De = 3,
@@ -123,13 +123,13 @@ pub enum Region {
 
 impl Region {
     pub const ALL: [Self; 8] = [
-        Self::Ru,
         Self::Us,
         Self::Gb,
         Self::De,
         Self::Fr,
         Self::Es,
         Self::Cn,
+        Self::Ru,
         Self::Kz,
     ];
 
@@ -143,7 +143,7 @@ impl Region {
             5 => Self::Es,
             6 => Self::Cn,
             7 => Self::Kz,
-            _ => Self::Ru,
+            _ => Self::Us,
         }
     }
 

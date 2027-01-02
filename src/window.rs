@@ -544,7 +544,7 @@ impl ManagedWindow {
 
     pub fn new_builtin(id: u64, kind: BuiltinWindowKind, x: i32, y: i32) -> Self {
         let (title, app_id, width, height) = match kind {
-            BuiltinWindowKind::AboutFeather => ("About Umi", "builtin.about", 560, 430),
+            BuiltinWindowKind::AboutUmi => ("About Umi", "builtin.about", 560, 430),
             BuiltinWindowKind::ActivityMonitor => {
                 ("Монитор системы — Пёрышко", "builtin.monitor", 620, 380)
             }
@@ -1596,7 +1596,7 @@ impl ManagedWindow {
             );
         };
         match kind {
-            BuiltinWindowKind::AboutFeather => {
+            BuiltinWindowKind::AboutUmi => {
                 let size = 82.0;
                 fill_squircle_gradient(
                     pm,
@@ -1615,7 +1615,7 @@ impl ManagedWindow {
                 );
                 fonts.draw_text_centered(
                     pm,
-                    "Пёрышко",
+                    "Umi",
                     cx + cw * 0.5,
                     cy + 106.0,
                     24.0,
@@ -2104,7 +2104,7 @@ mod settings_tests {
                             show_about: true,
                         };
                         let mut about =
-                            ManagedWindow::new_builtin(3, BuiltinWindowKind::AboutFeather, 0, 0);
+                            ManagedWindow::new_builtin(3, BuiltinWindowKind::AboutUmi, 0, 0);
                         about.activated = true;
                         about.ensure_rendered(&mut fonts, true, &ctx);
                         let data = bytes(&mut about.decoration_buffer);

@@ -804,7 +804,7 @@ mod tests {
         let shell = MacShell::new(1440, 900);
         let mut windows = vec![ManagedWindow::new_builtin(
             1,
-            BuiltinWindowKind::AboutFeather,
+            BuiltinWindowKind::AboutUmi,
             100,
             100,
         )];

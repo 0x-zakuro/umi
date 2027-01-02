@@ -2,7 +2,7 @@
 name = "umi-installer"
 version = "0.1.0"
 edition = "2021"
-description = "Установщик пакетов — установка программ из файлов .deb в стиле Пёрышка"
+description = "Umi Installer — native .deb package installer"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/0x-zakuro/umi"
 

@@ -55,7 +55,7 @@ use umi_ui::{
 };
 
 use crate::{
-    render::{FeatherElement, SceneElement},
+    render::{UmiElement, SceneElement},
     theme::{rgba, ui_scale, TOP_BAR_HEIGHT},
     UmiCompositor,
 };
@@ -113,12 +113,12 @@ pub fn parse_launcher(text: &str, executable: bool) -> Option<Launcher> {
             "Name[ru]" | "Name[ru_RU]" => name_ru = Some(v),
             "Icon" => icon = Some(v),
             "Exec" => exec = Some(v),
-            "X-Feather-App" => app = Some(v),
+            "X-Umi-App" | "X-Feather-App" => app = Some(v),
             _ => {}
         }
     }
     (kind.as_deref() == Some("Application")).then_some(())?;
-    let name: String = name_ru.or(name)?.chars().take(128).collect();
+    let name: String = name.or(name_ru)?.chars().take(128).collect();
     Some(Launcher {
         name,
         icon: icon.filter(|i| !i.is_empty()),
@@ -161,7 +161,7 @@ pub fn launcher_text(entry: &crate::apps::AppEntry) -> Option<String> {
     if !entry.subtitle.is_empty() {
         text.push_str(&format!("Comment={}\n", clean(&entry.subtitle)));
     }
-    text.push_str(&format!("X-Feather-App={}\n", clean(&entry.id)));
+    text.push_str(&format!("X-Umi-App={}\n", clean(&entry.id)));
     Some(text)
 }
 
@@ -662,7 +662,7 @@ impl Desktop {
         renderer: &mut GlesRenderer,
         screen: (i32, i32),
         scale: f64,
-    ) -> Vec<FeatherElement> {
+    ) -> Vec<UmiElement> {
         let mut out = Vec::new();
         if let Some(((ax, ay), (bx, by))) = self.rubber {
             let r = |v: f64| (v * scale).round() as i32;
@@ -735,7 +735,7 @@ impl Desktop {
         screen: (i32, i32),
         pointer: (f64, f64),
         scale: f64,
-    ) -> Vec<FeatherElement> {
+    ) -> Vec<UmiElement> {
         let Some(drag) = self.drag.as_ref().filter(|d| d.active) else {
             return Vec::new();
         };
@@ -1244,7 +1244,7 @@ impl UmiCompositor {
         let Some(runtime) = std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from) else {
             return false;
         };
-        let dir = runtime.join("feather-launchers");
+        let dir = runtime.join("umi-launchers");
         let stem: String = entry
             .name
             .chars()
@@ -1338,7 +1338,7 @@ impl UmiCompositor {
         });
         let path = dir.join(&name);
         let _ = std::thread::Builder::new()
-            .name("feather-launcher".into())
+            .name("umi-launcher".into())
             .spawn(move || {
                 if let (Some(positions), Some(conf)) = (positions, positions_path()) {
                     if let Some(parent) = conf.parent() {
@@ -1537,7 +1537,7 @@ impl UmiCompositor {
             return;
         };
         let _ = std::thread::Builder::new()
-            .name("feather-dnd-send".into())
+            .name("umi-dnd-send".into())
             .spawn(move || {
                 let _ = std::fs::File::from(fd).write_all(&data);
             });
@@ -1670,7 +1670,7 @@ impl UmiCompositor {
             return;
         };
         let _ = std::thread::Builder::new()
-            .name("feather-dnd-read".into())
+            .name("umi-dnd-read".into())
             .spawn(move || {
                 let file = std::fs::File::from(std::os::fd::OwnedFd::from(read));
                 let (paths, urls) = read_pipe(file);
@@ -1891,7 +1891,7 @@ impl UmiCompositor {
             }
             MenuAction::NewFolder => {
                 let _ = std::thread::Builder::new()
-                    .name("feather-mkdir".into())
+                    .name("umi-mkdir".into())
                     .spawn(move || {
                         let _ = std::fs::create_dir(fileops::unique_name(&dir, "Новая папка"));
                     });
