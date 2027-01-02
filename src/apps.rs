@@ -1363,103 +1363,76 @@ fn gear_path(cx: f32, cy: f32, inner: f32, outer: f32, teeth: usize) -> Option<t
 /// System Settings: brushed-metal tile, graphite gear with a recessed ring and an inner gear.
 fn draw_settings_icon(pm: &mut PixmapMut, x: f32, y: f32, size: f32) {
     let k = size;
+    // Cool mid-grey squircle tile
     fill_squircle_gradient(
         pm,
         x,
         y,
         size,
-        rgba(236, 237, 241, 255),
-        rgba(168, 171, 180, 255),
+        rgba(156, 156, 160, 255),
+        rgba(126, 126, 130, 255),
     );
     let (cx, cy) = (x + k * 0.5, y + k * 0.5);
-    let circle = |r: f32| tiny_skia::PathBuilder::from_circle(cx, cy, k * r);
     let grad =
         |pm: &mut PixmapMut, path: Option<tiny_skia::Path>, r: f32, top: Color, bottom: Color| {
             if let Some(path) = path {
                 fill_path_gradient(pm, &path, cy - k * r, cy + k * r, top, bottom);
             }
         };
-    // Soft shadow of the big gear on the tile
-    for (d, a) in [(0.012, 40u8), (0.024, 22)] {
-        if let Some(path) = gear_path(cx, cy + k * d, k * 0.335, k * 0.425, 18) {
-            fill_path_gradient(
-                pm,
-                &path,
-                y,
-                y + k,
-                rgba(30, 32, 40, a),
-                rgba(30, 32, 40, a),
-            );
-        }
-    }
+    // Inner smaller grey gear behind the white outer gear
     grad(
         pm,
-        gear_path(cx, cy, k * 0.335, k * 0.425, 18),
-        0.43,
-        rgba(118, 121, 130, 255),
-        rgba(52, 54, 62, 255),
+        gear_path(cx, cy, k * 0.195, k * 0.255, 22),
+        0.26,
+        rgba(198, 200, 204, 255),
+        rgba(150, 152, 158, 255),
     );
-    // Bevel: light top rim of the gear body
-    if let Some(path) = circle(0.33) {
-        let mut paint = tiny_skia::Paint::default();
-        paint.set_color(rgba(255, 255, 255, 60));
-        paint.anti_alias = true;
-        pm.stroke_path(
-            &path,
-            &paint,
-            &tiny_skia::Stroke {
-                width: k * 0.012,
-                ..Default::default()
-            },
-            crate::theme::scale_transform(),
-            None,
+    fill_circle(pm, cx, cy, k * 0.165, rgba(138, 140, 144, 255));
+    // Soft shadow under the outer white gear
+    if let Some(shadow) = gear_path(cx, cy + k * 0.012, k * 0.345, k * 0.405, 30) {
+        fill_path_gradient(pm, &shadow, y, y + k, rgba(0, 0, 0, 50), rgba(0, 0, 0, 50));
+    }
+    // White/silver outer gear body
+    grad(
+        pm,
+        gear_path(cx, cy, k * 0.345, k * 0.405, 30),
+        0.41,
+        rgba(255, 255, 255, 255),
+        rgba(236, 238, 242, 255),
+    );
+    // Cut out the interior of the outer gear so the inner grey gear shows through
+    fill_circle(pm, cx, cy, k * 0.295, rgba(142, 142, 146, 255));
+    // Re-draw inner grey gear cleanly inside the cutout
+    grad(
+        pm,
+        gear_path(cx, cy, k * 0.185, k * 0.245, 20),
+        0.25,
+        rgba(202, 204, 208, 255),
+        rgba(156, 158, 164, 255),
+    );
+    fill_circle(pm, cx, cy, k * 0.145, rgba(140, 140, 144, 255));
+    // Three crisp white spokes meeting at the center hub
+    let spoke_w = (k * 0.068).max(2.0);
+    for deg in [-110.0_f32, 0.0, 110.0] {
+        let rad = deg.to_radians();
+        stroke_line(
+            pm,
+            cx,
+            cy,
+            cx + rad.cos() * k * 0.31,
+            cy + rad.sin() * k * 0.31,
+            spoke_w,
+            rgba(250, 251, 254, 255),
         );
     }
-    // Recessed ring
-    grad(
-        pm,
-        circle(0.29),
-        0.29,
-        rgba(150, 153, 162, 255),
-        rgba(222, 224, 230, 255),
-    );
-    grad(
-        pm,
-        circle(0.255),
-        0.255,
-        rgba(205, 208, 215, 255),
-        rgba(150, 153, 161, 255),
-    );
-    // Inner gear
-    grad(
-        pm,
-        gear_path(cx, cy, k * 0.15, k * 0.205, 10),
-        0.21,
-        rgba(104, 107, 116, 255),
-        rgba(46, 48, 56, 255),
-    );
-    // Hub
-    grad(
-        pm,
-        circle(0.105),
-        0.105,
-        rgba(246, 247, 250, 255),
-        rgba(170, 173, 182, 255),
-    );
-    grad(
-        pm,
-        circle(0.045),
-        0.045,
-        rgba(70, 72, 80, 255),
-        rgba(120, 123, 132, 255),
-    );
+    // Center hub + hole
+    fill_circle(pm, cx, cy, k * 0.062, rgba(250, 251, 254, 255));
+    fill_circle(pm, cx, cy, k * 0.028, rgba(128, 128, 134, 255));
 }
 
-/// The Dock trash, macOS-like: a perforated glass bin in perspective, sized to carry the
-/// same visual weight as the tiles next to it; crumpled paper when full.
+/// The Dock trash: smooth frosted translucent white/grey bin; colorful crumpled paper when full.
 fn draw_trash(pm: &mut PixmapMut, x: f32, y: f32, size: f32, full: bool) {
     let k = size;
-    let at = |fx: f32, fy: f32| (x + k * fx, y + k * fy);
     let oval = |cx: f32, cy: f32, rx: f32, ry: f32| {
         tiny_skia::Rect::from_xywh(
             x + k * (cx - rx),
@@ -1479,158 +1452,83 @@ fn draw_trash(pm: &mut PixmapMut, x: f32, y: f32, size: f32, full: bool) {
             fill_path_gradient(pm, &path, y + k * y0, y + k * y1, top, bottom);
         }
     };
-    // Soft contact shadow.
-    for (i, a) in [(0.0, 18u8), (0.02, 14), (0.04, 10)] {
+    // Soft contact shadow underneath the bin.
+    for (i, a) in [(0.0, 20u8), (0.02, 14), (0.04, 9)] {
         fill(
             pm,
-            oval(0.5, 0.955, 0.30 + i, 0.035 + i * 0.5),
-            0.9,
+            oval(0.5, 0.945, 0.27 + i, 0.032 + i * 0.4),
+            0.90,
             1.0,
             rgba(0, 0, 0, a),
             rgba(0, 0, 0, a),
         );
     }
-    // Rim: a metallic ring around the opening. The whole ring goes behind the paper,
-    // its front half again over the body, so paper sits *inside* the bin.
-    let rim = |pm: &mut PixmapMut, front_only: bool| {
-        let (cx, cy, rx, ry) = (x + k * 0.5, y + k * 0.17, k * 0.40, k * 0.09);
-        let ring = |rx: f32, ry: f32| {
-            let mut b = tiny_skia::PathBuilder::new();
-            let c = 0.5523;
-            b.move_to(cx - rx, cy);
-            b.cubic_to(cx - rx, cy + ry * c, cx - rx * c, cy + ry, cx, cy + ry);
-            b.cubic_to(cx + rx * c, cy + ry, cx + rx, cy + ry * c, cx + rx, cy);
-            if !front_only {
-                b.cubic_to(cx + rx, cy - ry * c, cx + rx * c, cy - ry, cx, cy - ry);
-                b.cubic_to(cx - rx * c, cy - ry, cx - rx, cy - ry * c, cx - rx, cy);
-            }
-            b.finish()
-        };
-        let mut paint = tiny_skia::Paint::default();
-        paint.anti_alias = true;
-        if let Some(shader) = tiny_skia::LinearGradient::new(
-            tiny_skia::Point::from_xy(0.0, y + k * 0.08),
-            tiny_skia::Point::from_xy(0.0, y + k * 0.26),
-            vec![
-                tiny_skia::GradientStop::new(0.0, rgba(250, 251, 253, 255)),
-                tiny_skia::GradientStop::new(1.0, rgba(150, 158, 172, 255)),
-            ],
-            tiny_skia::SpreadMode::Pad,
-            tiny_skia::Transform::identity(),
-        ) {
-            paint.shader = shader;
-        }
-        let t = crate::theme::scale_transform();
-        if let Some(path) = ring(rx, ry) {
-            pm.stroke_path(
-                &path,
-                &paint,
-                &tiny_skia::Stroke {
-                    width: k * 0.035,
-                    ..Default::default()
-                },
-                t,
-                None,
-            );
-        }
-        paint.shader = tiny_skia::Shader::SolidColor(rgba(60, 68, 82, 110));
-        if let Some(path) = ring(rx + k * 0.018, ry + k * 0.018) {
-            pm.stroke_path(
-                &path,
-                &paint,
-                &tiny_skia::Stroke {
-                    width: k * 0.008,
-                    ..Default::default()
-                },
-                t,
-                None,
-            );
-        }
-    };
-    // Inside of the bin, seen through the opening.
+    // Opening interior (darker recessed grey).
     fill(
         pm,
-        oval(0.5, 0.17, 0.39, 0.085),
-        0.09,
-        0.26,
-        rgba(92, 98, 110, 255),
-        rgba(150, 156, 168, 255),
+        oval(0.5, 0.165, 0.35, 0.068),
+        0.095,
+        0.235,
+        rgba(170, 174, 180, 255),
+        rgba(205, 208, 214, 255),
     );
-    rim(pm, false);
+    // Crumpled colorful papers sitting inside the opening when full.
     if full {
-        let papers = [
-            (0.33, 0.10, 0.13, 0.10, 236u8),
-            (0.58, 0.06, 0.16, 0.115, 250),
-            (0.45, 0.14, 0.15, 0.10, 226),
-            (0.72, 0.12, 0.12, 0.09, 214),
-            (0.24, 0.16, 0.09, 0.07, 220),
-        ];
-        for (cx, cy, rx, ry, shade) in papers {
-            fill(
-                pm,
-                oval(cx, cy, rx, ry),
-                cy - ry,
-                cy + ry,
-                rgba(shade, shade, shade, 255),
-                rgba(shade - 18, shade - 18, shade - 14, 255),
-            );
-            if let Some(path) = oval(cx, cy, rx, ry) {
-                let mut paint = tiny_skia::Paint::default();
-                paint.set_color(rgba(0, 0, 0, 38));
-                paint.anti_alias = true;
-                let stroke = tiny_skia::Stroke {
-                    width: k * 0.008,
-                    ..Default::default()
-                };
-                pm.stroke_path(
-                    &path,
-                    &paint,
-                    &stroke,
-                    crate::theme::scale_transform(),
-                    None,
-                );
-            }
-        }
-        // Creases.
-        let (cx, cy) = at(0.58, 0.03);
-        stroke_line(
+        // Grey crumpled paper (left)
+        fill(
             pm,
-            cx - k * 0.06,
-            cy + k * 0.02,
-            cx + k * 0.02,
-            cy + k * 0.07,
-            k * 0.009,
-            rgba(0, 0, 0, 40),
+            oval(0.30, 0.145, 0.115, 0.075),
+            0.07,
+            0.22,
+            rgba(232, 234, 238, 255),
+            rgba(166, 170, 176, 255),
         );
-        let (cx, cy) = at(0.40, 0.08);
-        stroke_line(
+        // Yellow crumpled paper (mid-left)
+        fill(
             pm,
-            cx - k * 0.04,
-            cy + k * 0.04,
-            cx + k * 0.04,
-            cy,
-            k * 0.009,
-            rgba(0, 0, 0, 34),
+            oval(0.45, 0.175, 0.07, 0.055),
+            0.12,
+            0.23,
+            rgba(255, 224, 52, 255),
+            rgba(230, 186, 16, 255),
+        );
+        // Rainbow/gradient paper (center-right)
+        fill(
+            pm,
+            oval(0.58, 0.145, 0.12, 0.085),
+            0.06,
+            0.23,
+            rgba(0, 180, 255, 255),
+            rgba(255, 92, 130, 255),
+        );
+        // Bright blue crumpled paper (right)
+        fill(
+            pm,
+            oval(0.75, 0.165, 0.075, 0.068),
+            0.095,
+            0.235,
+            rgba(46, 184, 248, 255),
+            rgba(18, 128, 210, 255),
         );
     }
-    // Body: a tapered cylinder from the rim down to a rounded base.
+    // Smooth tapered frosted body.
     let mut body = tiny_skia::PathBuilder::new();
-    let (l0, r0, top) = (0.11, 0.89, 0.17);
-    let (l1, r1, bottom) = (0.20, 0.80, 0.93);
+    let (l0, r0, top) = (0.14, 0.86, 0.17);
+    let (l1, r1, bottom) = (0.215, 0.785, 0.90);
     body.move_to(x + k * l0, y + k * top);
     body.line_to(x + k * r0, y + k * top);
-    body.line_to(x + k * r1, y + k * (bottom - 0.02));
+    body.line_to(x + k * r1, y + k * (bottom - 0.03));
     body.quad_to(
         x + k * (r1 - 0.01),
         y + k * (bottom + 0.025),
         x + k * 0.5,
-        y + k * (bottom + 0.03),
+        y + k * (bottom + 0.025),
     );
     body.quad_to(
         x + k * (l1 + 0.01),
         y + k * (bottom + 0.025),
         x + k * l1,
-        y + k * (bottom - 0.02),
+        y + k * (bottom - 0.03),
     );
     body.close();
     let body = body.finish();
@@ -1639,10 +1537,10 @@ fn draw_trash(pm: &mut PixmapMut, x: f32, y: f32, size: f32, full: bool) {
         body.clone(),
         top,
         bottom,
-        rgba(246, 248, 252, 250),
-        rgba(200, 206, 216, 252),
+        rgba(232, 234, 238, if full { 226 } else { 250 }),
+        rgba(218, 220, 226, if full { 238 } else { 252 }),
     );
-    // Cylinder shading: highlight left, shade right.
+    // Subtle translucent side shading on the frosted body.
     let band = |pm: &mut PixmapMut, f0: f32, f1: f32, color: Color| {
         let mut b = tiny_skia::PathBuilder::new();
         let lerp = |l: f32, r: f32, f: f32| l + (r - l) * f;
@@ -1655,117 +1553,39 @@ fn draw_trash(pm: &mut PixmapMut, x: f32, y: f32, size: f32, full: bool) {
             fill_path_gradient(pm, &path, y + k * top, y + k * bottom, color, color);
         }
     };
-    band(pm, 0.08, 0.22, rgba(255, 255, 255, 120));
-    band(pm, 0.80, 0.97, rgba(40, 50, 70, 26));
-    // Perforated mesh following the taper.
-    let rows = 10;
-    let cols = 8;
-    for r in 0..rows {
-        let fy = top + 0.08 + (bottom - top - 0.13) * r as f32 / (rows - 1) as f32;
-        let t = (fy - top) / (bottom - top);
-        let (left, right) = (l0 + (l1 - l0) * t, r0 + (r1 - r0) * t);
-        for c in 0..cols {
-            let fx = left + (right - left) * (c as f32 + 0.75) / (cols as f32 + 0.5);
-            let (hx, hy) = at(fx, fy);
-            // Holes foreshorten towards the sides of the cylinder.
-            let edge = ((fx - 0.5) / ((right - left) * 0.5)).abs().min(1.0);
-            let hw = k * 0.034 * (1.0 - edge * 0.45);
-            fill_rounded_rect(
-                pm,
-                hx - hw / 2.0,
-                hy - k * 0.017,
-                hw,
-                k * 0.034,
-                k * 0.012,
-                rgba(96, 106, 124, 96),
-            );
-        }
-    }
-    if let Some(path) = body {
+    band(pm, 0.02, 0.16, rgba(255, 255, 255, 95));
+    band(pm, 0.84, 0.98, rgba(90, 96, 108, 30));
+    // Crisp white top rim stroke.
+    if let Some(rim_path) = oval(0.5, 0.165, 0.36, 0.072) {
         let mut paint = tiny_skia::Paint::default();
-        paint.set_color(rgba(70, 78, 92, 120));
+        paint.set_color(rgba(248, 250, 252, 255));
         paint.anti_alias = true;
-        let stroke = tiny_skia::Stroke {
-            width: k * 0.01,
-            ..Default::default()
-        };
         pm.stroke_path(
-            &path,
+            &rim_path,
             &paint,
-            &stroke,
+            &tiny_skia::Stroke {
+                width: (k * 0.024).max(1.2),
+                ..Default::default()
+            },
             crate::theme::scale_transform(),
             None,
         );
     }
-    rim(pm, true);
-}
-
-fn local_icon_name(kind: IconKind) -> Option<&'static str> {
-    Some(match kind {
-        IconKind::Finder => "files.png",
-        IconKind::Terminal => "terminal.png",
-        IconKind::Notes => "notes.png",
-        IconKind::Preview => "preview.png",
-        IconKind::Store => "store.png",
-        IconKind::ScreenRecord => "screen-record.png",
-        IconKind::ActivityMonitor => "monitor.png",
-        IconKind::Settings => "settings.png",
-        IconKind::Launchpad => "launchpad.png",
-        IconKind::Umi => "umi.png",
-        IconKind::TrashEmpty => "trash-empty.png",
-        IconKind::TrashFull => "trash-full.png",
-        _ => return None,
-    })
-}
-
-fn draw_local_icon(
-    pixmap: &mut PixmapMut,
-    kind: IconKind,
-    x: f32,
-    y: f32,
-    size: f32,
-) -> bool {
-    let Some(filename) = local_icon_name(kind) else {
-        return false;
-    };
-    static CACHE: std::sync::OnceLock<
-        std::sync::Mutex<std::collections::HashMap<IconKind, Option<tiny_skia::Pixmap>>>,
-    > = std::sync::OnceLock::new();
-    let cache = CACHE.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()));
-    let Ok(mut map) = cache.lock() else {
-        return false;
-    };
-    let entry = map.entry(kind).or_insert_with(|| {
-        let base = std::env::var_os("XDG_DATA_HOME")
-            .map(PathBuf::from)
-            .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share")))?;
-        let path = base.join("umi/icons").join(filename);
-        tiny_skia::Pixmap::load_png(path).ok()
-    });
-    let Some(src) = entry.as_ref() else {
-        return false;
-    };
-    let (sw, sh) = (src.width() as f32, src.height() as f32);
-    if sw <= 0.0 || sh <= 0.0 {
-        return false;
+    if let Some(path) = body {
+        let mut paint = tiny_skia::Paint::default();
+        paint.set_color(rgba(140, 146, 156, 90));
+        paint.anti_alias = true;
+        pm.stroke_path(
+            &path,
+            &paint,
+            &tiny_skia::Stroke {
+                width: (k * 0.008).max(0.6),
+                ..Default::default()
+            },
+            crate::theme::scale_transform(),
+            None,
+        );
     }
-    let scale = crate::theme::ui_scale();
-    let (dx, dy) = (x * scale, y * scale);
-    let sx = (size * scale) / sw;
-    let sy = (size * scale) / sh;
-    let paint = tiny_skia::PixmapPaint {
-        quality: tiny_skia::FilterQuality::Bilinear,
-        ..Default::default()
-    };
-    pixmap.draw_pixmap(
-        0,
-        0,
-        src.as_ref(),
-        &paint,
-        tiny_skia::Transform::from_scale(sx, sy).post_translate(dx, dy),
-        None,
-    );
-    true
 }
 
 pub fn draw_app_icon(
@@ -1777,9 +1597,6 @@ pub fn draw_app_icon(
     y: f32,
     size: f32,
 ) {
-    if draw_local_icon(pixmap, kind, x, y, size) {
-        return;
-    }
     let tile = |pm: &mut PixmapMut, top: Color, bottom: Color| {
         fill_squircle_gradient(pm, x, y, size, top, bottom);
     };
@@ -1845,57 +1662,76 @@ pub fn draw_app_icon(
             );
         }
         IconKind::Terminal => {
-            // One graphite tile (no bezel), a soft sheen on top, a vector prompt and a mint
-            // cursor: crisp at any Dock size, no font or icon theme needed
-            tile(pixmap, rgba(66, 70, 84, 255), rgba(14, 15, 20, 255));
+            // Matte near-black tile with subtle top sheen, silver '>' prompt, and metallic '_' bar
+            tile(pixmap, rgba(44, 44, 46, 255), rgba(14, 14, 16, 255));
             if let Some(sheen) = crate::theme::squircle_path(x, y, size) {
                 crate::theme::fill_path_gradient(
                     pixmap,
                     &sheen,
                     y,
-                    y + size * 0.55,
-                    rgba(255, 255, 255, 30),
+                    y + size * 0.45,
+                    rgba(255, 255, 255, 28),
                     rgba(255, 255, 255, 0),
                 );
             }
-            let white = rgba(246, 247, 250, 255);
-            let w = size * 0.075;
-            stroke_line(
-                pixmap,
-                x + size * 0.25,
-                y + size * 0.35,
-                x + size * 0.41,
-                y + size * 0.50,
-                w,
-                white,
-            );
-            stroke_line(
-                pixmap,
-                x + size * 0.41,
-                y + size * 0.50,
-                x + size * 0.25,
-                y + size * 0.65,
-                w,
-                white,
+            // Crisp '>' chevron on the upper-left with dark outline and bright silver-white fill
+            let mut pb = tiny_skia::PathBuilder::new();
+            pb.move_to(x + size * 0.25, y + size * 0.26);
+            pb.line_to(x + size * 0.40, y + size * 0.355);
+            pb.line_to(x + size * 0.25, y + size * 0.45);
+            if let Some(p) = pb.finish() {
+                let stroke = tiny_skia::Stroke {
+                    width: (size * 0.055).max(1.2),
+                    line_cap: tiny_skia::LineCap::Round,
+                    line_join: tiny_skia::LineJoin::Round,
+                    ..Default::default()
+                };
+                let mut outline = tiny_skia::Paint::default();
+                outline.set_color(rgba(0, 0, 0, 180));
+                outline.anti_alias = true;
+                pixmap.stroke_path(
+                    &p,
+                    &outline,
+                    &tiny_skia::Stroke {
+                        width: (size * 0.068).max(1.5),
+                        line_cap: tiny_skia::LineCap::Round,
+                        line_join: tiny_skia::LineJoin::Round,
+                        ..Default::default()
+                    },
+                    crate::theme::scale_transform(),
+                    None,
+                );
+                let mut fill = tiny_skia::Paint::default();
+                fill.set_color(rgba(242, 244, 248, 255));
+                fill.anti_alias = true;
+                pixmap.stroke_path(&p, &fill, &stroke, crate::theme::scale_transform(), None);
+            }
+            // Metallic '_' underscore bar centered horizontally
+            let (ux, uy, uw, uh) = (
+                x + size * 0.415,
+                y + size * 0.485,
+                size * 0.175,
+                size * 0.036,
             );
             fill_rounded_rect(
                 pixmap,
-                x + size * 0.455,
-                y + size * 0.575,
-                size * 0.29,
-                size * 0.105,
-                size * 0.05,
-                rgba(90, 230, 170, 45),
+                ux,
+                uy + size * 0.006,
+                uw,
+                uh,
+                uh * 0.45,
+                rgba(0, 0, 0, 140),
             );
-            fill_rounded_rect(
-                pixmap,
-                x + size * 0.47,
-                y + size * 0.59,
-                size * 0.26,
-                size * 0.075,
-                size * 0.035,
-                rgba(96, 228, 168, 255),
-            );
+            if let Some(bar) = crate::theme::rounded_rect_path(ux, uy, uw, uh, uh * 0.45) {
+                fill_path_gradient(
+                    pixmap,
+                    &bar,
+                    uy,
+                    uy + uh,
+                    rgba(150, 152, 158, 255),
+                    rgba(72, 74, 80, 255),
+                );
+            }
         }
         IconKind::Browser => {
             tile(pixmap, rgba(255, 255, 255, 255), rgba(232, 232, 236, 255));
@@ -1964,107 +1800,130 @@ pub fn draw_app_icon(
             );
         }
         IconKind::Notes => {
-            tile(pixmap, rgba(255, 255, 255, 255), rgba(246, 244, 236, 255));
-            fill_rounded_rect(
-                pixmap,
-                x + size * 0.08,
-                y + size * 0.08,
-                size * 0.84,
-                size * 0.20,
-                size * 0.06,
-                rgba(255, 204, 0, 255),
-            );
-            for i in 0..3 {
-                let ly = y + size * (0.44 + i as f32 * 0.15);
-                stroke_line(
+            // White squircle tile with bright yellow header, 15 perforation dots, and 2 grey bars
+            tile(pixmap, rgba(255, 255, 255, 255), rgba(248, 248, 250, 255));
+            let header_h = size * 0.255;
+            if let Some(sq) = crate::theme::squircle_path(x, y, size) {
+                if let Some(mut mask) = tiny_skia::Mask::new(pixmap.width(), pixmap.height()) {
+                    mask.fill_path(
+                        &sq,
+                        tiny_skia::FillRule::Winding,
+                        true,
+                        crate::theme::scale_transform(),
+                    );
+                    if let Some(hdr) = tiny_skia::Rect::from_xywh(x, y, size, header_h) {
+                        let mut paint = tiny_skia::Paint::default();
+                        paint.shader = tiny_skia::LinearGradient::new(
+                            tiny_skia::Point::from_xy(x, y),
+                            tiny_skia::Point::from_xy(x, y + header_h),
+                            vec![
+                                tiny_skia::GradientStop::new(0.0, rgba(255, 224, 34, 255)),
+                                tiny_skia::GradientStop::new(1.0, rgba(255, 200, 0, 255)),
+                            ],
+                            tiny_skia::SpreadMode::Pad,
+                            tiny_skia::Transform::identity(),
+                        )
+                        .unwrap();
+                        pixmap.fill_rect(hdr, &paint, crate::theme::scale_transform(), Some(&mask));
+                    }
+                }
+            }
+            // Row of 15 subtle grey perforation dots right below the yellow header
+            let dot_y = y + size * 0.30;
+            let dot_r = (size * 0.014).max(0.7);
+            let start_x = x + size * 0.125;
+            let end_x = x + size * 0.875;
+            for i in 0..15 {
+                let t = i as f32 / 14.0;
+                fill_circle(
                     pixmap,
-                    x + size * 0.18,
-                    ly,
-                    x + size * 0.82,
-                    ly,
-                    size * 0.025,
-                    rgba(200, 196, 186, 255),
+                    start_x + (end_x - start_x) * t,
+                    dot_y,
+                    dot_r,
+                    rgba(182, 182, 186, 230),
+                );
+            }
+            // Two clean rounded grey lines
+            for ly_frac in [0.49_f32, 0.72_f32] {
+                let lh = (size * 0.024).max(1.2);
+                fill_rounded_rect(
+                    pixmap,
+                    x + size * 0.16,
+                    y + size * ly_frac - lh * 0.5,
+                    size * 0.68,
+                    lh,
+                    lh * 0.5,
+                    rgba(196, 198, 204, 255),
                 );
             }
         }
         IconKind::Preview => {
-            // Preview (Preview): sky-blue Tahoe tile with framed landscape photograph and magnifier loupe
-            tile(pixmap, rgba(72, 184, 255, 255), rgba(8, 92, 226, 255));
-            fill_rounded_rect(
+            // White squircle tile with inner blue-to-pink-to-peach photo and dark circular loupe lens
+            tile(pixmap, rgba(255, 255, 255, 255), rgba(244, 245, 248, 255));
+            let (px, py, ps, pr) = (x + size * 0.18, y + size * 0.16, size * 0.62, size * 0.13);
+            if let Some(photo) = crate::theme::rounded_rect_path(px, py, ps, ps, pr) {
+                if let Some(mut mask) = tiny_skia::Mask::new(pixmap.width(), pixmap.height()) {
+                    mask.fill_path(
+                        &photo,
+                        tiny_skia::FillRule::Winding,
+                        true,
+                        crate::theme::scale_transform(),
+                    );
+                    if let Some(rect) = tiny_skia::Rect::from_xywh(px, py, ps, ps) {
+                        let mut p = tiny_skia::Paint::default();
+                        p.shader = tiny_skia::LinearGradient::new(
+                            tiny_skia::Point::from_xy(px, py),
+                            tiny_skia::Point::from_xy(px + ps * 0.35, py + ps),
+                            vec![
+                                tiny_skia::GradientStop::new(0.0, rgba(0, 152, 255, 255)),
+                                tiny_skia::GradientStop::new(0.42, rgba(132, 206, 255, 255)),
+                                tiny_skia::GradientStop::new(0.72, rgba(255, 168, 245, 255)),
+                                tiny_skia::GradientStop::new(1.0, rgba(255, 206, 128, 255)),
+                            ],
+                            tiny_skia::SpreadMode::Pad,
+                            tiny_skia::Transform::identity(),
+                        )
+                        .unwrap();
+                        pixmap.fill_rect(rect, &p, crate::theme::scale_transform(), Some(&mask));
+                    }
+                }
+            }
+            // Dark circular loupe lens in the bottom-right corner with soft ripple rings
+            let (lx, ly) = (x + size * 0.66, y + size * 0.64);
+            crate::theme::stroke_circle(
                 pixmap,
-                x + size * 0.15,
-                y + size * 0.17,
-                size * 0.66,
-                size * 0.56,
-                size * 0.07,
-                rgba(255, 255, 255, 240),
+                lx,
+                ly,
+                size * 0.25,
+                (size * 0.01).max(0.6),
+                rgba(255, 255, 255, 110),
             );
-            fill_rounded_rect(
+            crate::theme::stroke_circle(
                 pixmap,
-                x + size * 0.19,
-                y + size * 0.21,
-                size * 0.58,
-                size * 0.48,
-                size * 0.045,
-                rgba(38, 134, 245, 255),
+                lx,
+                ly,
+                size * 0.215,
+                (size * 0.012).max(0.7),
+                rgba(255, 255, 255, 165),
             );
-            // Sun + mountain peaks inside the framed photo
-            fill_circle(
-                pixmap,
-                x + size * 0.31,
-                y + size * 0.33,
-                size * 0.055,
-                rgba(255, 224, 102, 255),
-            );
-            stroke_line(
-                pixmap,
-                x + size * 0.22,
-                y + size * 0.61,
-                x + size * 0.40,
-                y + size * 0.43,
-                size * 0.04,
-                rgba(255, 255, 255, 230),
-            );
-            stroke_line(
-                pixmap,
-                x + size * 0.40,
-                y + size * 0.43,
-                x + size * 0.52,
-                y + size * 0.55,
-                size * 0.04,
-                rgba(255, 255, 255, 230),
-            );
-            stroke_line(
-                pixmap,
-                x + size * 0.52,
-                y + size * 0.55,
-                x + size * 0.64,
-                y + size * 0.41,
-                size * 0.04,
-                rgba(255, 255, 255, 230),
-            );
-            stroke_line(
-                pixmap,
-                x + size * 0.64,
-                y + size * 0.41,
-                x + size * 0.74,
-                y + size * 0.61,
-                size * 0.04,
-                rgba(255, 255, 255, 230),
-            );
-            // Inspecting loupe in bottom-right corner
-            let (lx, ly) = (x + size * 0.68, y + size * 0.66);
-            fill_circle(pixmap, lx, ly, size * 0.16, rgba(255, 255, 255, 250));
-            fill_circle(pixmap, lx, ly, size * 0.115, rgba(165, 218, 255, 240));
-            stroke_line(
-                pixmap,
-                lx + size * 0.10,
-                ly + size * 0.10,
-                lx + size * 0.19,
-                ly + size * 0.19,
-                size * 0.055,
-                rgba(245, 247, 252, 255),
-            );
+            fill_circle(pixmap, lx, ly, size * 0.165, rgba(40, 42, 46, 255));
+            fill_circle(pixmap, lx, ly, size * 0.125, rgba(24, 26, 30, 255));
+            if let Some(glass) = crate::theme::rounded_rect_path(
+                lx - size * 0.092,
+                ly - size * 0.092,
+                size * 0.184,
+                size * 0.184,
+                size * 0.092,
+            ) {
+                fill_path_gradient(
+                    pixmap,
+                    &glass,
+                    ly - size * 0.092,
+                    ly + size * 0.092,
+                    rgba(82, 162, 255, 255),
+                    rgba(255, 168, 240, 255),
+                );
+            }
         }
         IconKind::TextEdit => {
             // TextEdit (TextEdit): crisp document sheet with ruled blue lines and slanted pen nib
@@ -2166,107 +2025,244 @@ pub fn draw_app_icon(
             }
         }
         IconKind::ScreenRecord => {
-            // Screen Capture & Recording (Screen Capture): dark graphite Tahoe tile with viewfinder corner brackets and glowing red record button
-            tile(pixmap, rgba(56, 60, 72, 255), rgba(16, 18, 24, 255));
-            let m = size * 0.19;
+            // White squircle tile with 4 grey rounded L-brackets and centered dark camera + yellow dot
+            tile(pixmap, rgba(255, 255, 255, 255), rgba(244, 245, 248, 255));
+            let m = size * 0.14;
             let len = size * 0.15;
-            let w = (size * 0.042).max(1.5);
-            let bracket = rgba(235, 240, 248, 235);
+            let bw = (size * 0.04).max(1.4);
+            let bracket = rgba(148, 150, 154, 255);
             let (x0, y0, x1, y1) = (x + m, y + m, x + size - m, y + size - m);
-            // 4 viewfinder corner L-brackets
-            stroke_line(pixmap, x0, y0, x0 + len, y0, w, bracket);
-            stroke_line(pixmap, x0, y0, x0, y0 + len, w, bracket);
-            stroke_line(pixmap, x1 - len, y0, x1, y0, w, bracket);
-            stroke_line(pixmap, x1, y0, x1, y0 + len, w, bracket);
-            stroke_line(pixmap, x0, y1 - len, x0, y1, w, bracket);
-            stroke_line(pixmap, x0, y1, x0 + len, y1, w, bracket);
-            stroke_line(pixmap, x1 - len, y1, x1, y1, w, bracket);
-            stroke_line(pixmap, x1, y1 - len, x1, y1, w, bracket);
-            // Center record target ring + glowing crimson core
-            let (cx, cy) = (x + size * 0.5, y + size * 0.5);
-            fill_circle(pixmap, cx, cy, size * 0.21, rgba(255, 255, 255, 38));
-            crate::theme::stroke_circle(
+            let cr = size * 0.085;
+            let mut pb = tiny_skia::PathBuilder::new();
+            // Top-left L
+            pb.move_to(x0, y0 + len);
+            pb.line_to(x0, y0 + cr);
+            pb.quad_to(x0, y0, x0 + cr, y0);
+            pb.line_to(x0 + len, y0);
+            // Top-right L
+            pb.move_to(x1 - len, y0);
+            pb.line_to(x1 - cr, y0);
+            pb.quad_to(x1, y0, x1, y0 + cr);
+            pb.line_to(x1, y0 + len);
+            // Bottom-left L
+            pb.move_to(x0, y1 - len);
+            pb.line_to(x0, y1 - cr);
+            pb.quad_to(x0, y1, x0 + cr, y1);
+            pb.line_to(x0 + len, y1);
+            // Bottom-right L
+            pb.move_to(x1 - len, y1);
+            pb.line_to(x1 - cr, y1);
+            pb.quad_to(x1, y1, x1, y1 - cr);
+            pb.line_to(x1, y1 - len);
+            if let Some(p) = pb.finish() {
+                let mut paint = tiny_skia::Paint::default();
+                paint.set_color(bracket);
+                paint.anti_alias = true;
+                pixmap.stroke_path(
+                    &p,
+                    &paint,
+                    &tiny_skia::Stroke {
+                        width: bw,
+                        line_cap: tiny_skia::LineCap::Round,
+                        line_join: tiny_skia::LineJoin::Round,
+                        ..Default::default()
+                    },
+                    crate::theme::scale_transform(),
+                    None,
+                );
+            }
+            // Camera body top bump + main body
+            let (bx, by, bw_cam, bh_cam) =
+                (x + size * 0.27, y + size * 0.35, size * 0.46, size * 0.30);
+            fill_rounded_rect(
                 pixmap,
-                cx,
-                cy,
-                size * 0.21,
-                (size * 0.025).max(1.0),
-                rgba(255, 255, 255, 210),
+                x + size * 0.40,
+                y + size * 0.305,
+                size * 0.16,
+                size * 0.09,
+                size * 0.035,
+                rgba(16, 16, 18, 255),
             );
-            fill_circle(pixmap, cx, cy, size * 0.145, rgba(255, 69, 58, 255));
+            if let Some(body) =
+                crate::theme::rounded_rect_path(bx, by, bw_cam, bh_cam, size * 0.055)
+            {
+                fill_path_gradient(
+                    pixmap,
+                    &body,
+                    by,
+                    by + bh_cam,
+                    rgba(26, 26, 28, 255),
+                    rgba(90, 92, 96, 255),
+                );
+            }
+            // Lens rings + metallic gradient
+            let (cx, cy) = (x + size * 0.50, y + size * 0.505);
+            fill_circle(pixmap, cx, cy, size * 0.115, rgba(112, 114, 118, 255));
+            fill_circle(pixmap, cx, cy, size * 0.096, rgba(58, 60, 64, 255));
+            if let Some(lens) = crate::theme::rounded_rect_path(
+                cx - size * 0.082,
+                cy - size * 0.082,
+                size * 0.164,
+                size * 0.164,
+                size * 0.082,
+            ) {
+                fill_path_gradient(
+                    pixmap,
+                    &lens,
+                    cy - size * 0.082,
+                    cy + size * 0.082,
+                    rgba(220, 222, 226, 255),
+                    rgba(128, 130, 134, 255),
+                );
+            }
+            // Yellow indicator dot
             fill_circle(
                 pixmap,
-                cx - size * 0.035,
-                cy - size * 0.035,
-                size * 0.04,
-                rgba(255, 195, 190, 150),
+                x + size * 0.64,
+                y + size * 0.415,
+                size * 0.028,
+                rgba(255, 206, 20, 255),
             );
         }
         IconKind::Store => {
-            // Store (Store): a white shopping bag on a blue-to-violet tile, like its banner
-            tile(pixmap, rgba(52, 152, 255, 255), rgba(96, 52, 228, 255));
-            let (cx, s) = (x + size * 0.5, size);
-            crate::theme::stroke_circle(
+            // Vibrant blue-to-azure squircle tile with 3 glossy crossed sticks forming 'A'
+            tile(pixmap, rgba(0, 186, 255, 255), rgba(0, 92, 255, 255));
+            let w = (size * 0.105).max(2.0);
+            let draw_stick = |pm: &mut PixmapMut, x0: f32, y0: f32, x1: f32, y1: f32| {
+                stroke_line(pm, x0, y0, x1, y1, w + size * 0.012, rgba(0, 60, 195, 190));
+                stroke_line(pm, x0, y0, x1, y1, w, rgba(226, 240, 255, 255));
+            };
+            // Right leg
+            draw_stick(
                 pixmap,
-                cx,
-                y + s * 0.36,
-                s * 0.14,
-                (s * 0.05).max(1.0),
-                rgba(255, 255, 255, 240),
+                x + size * 0.46,
+                y + size * 0.25,
+                x + size * 0.72,
+                y + size * 0.74,
             );
-            fill_rounded_rect(
+            // Cross bar
+            draw_stick(
                 pixmap,
-                x + s * 0.22,
-                y + s * 0.38,
-                s * 0.56,
-                s * 0.42,
-                s * 0.08,
-                rgba(255, 255, 255, 250),
+                x + size * 0.22,
+                y + size * 0.60,
+                x + size * 0.78,
+                y + size * 0.60,
             );
-            fill_rounded_rect(
+            // Left leg (on top)
+            draw_stick(
                 pixmap,
-                x + s * 0.28,
-                y + s * 0.45,
-                s * 0.44,
-                s * 0.09,
-                s * 0.035,
-                rgba(110, 120, 250, 120),
+                x + size * 0.54,
+                y + size * 0.25,
+                x + size * 0.28,
+                y + size * 0.74,
             );
         }
         IconKind::ActivityMonitor => {
-            tile(pixmap, rgba(52, 54, 62, 255), rgba(14, 15, 20, 255));
-            let c = rgba(50, 215, 75, 255);
-            let cy = y + size * 0.54;
-            let w = size * 0.045;
-            stroke_line(pixmap, x + size * 0.14, cy, x + size * 0.34, cy, w, c);
-            stroke_line(
-                pixmap,
-                x + size * 0.34,
-                cy,
-                x + size * 0.45,
-                y + size * 0.26,
-                w,
-                c,
-            );
-            stroke_line(
-                pixmap,
-                x + size * 0.45,
-                y + size * 0.26,
-                x + size * 0.57,
-                y + size * 0.74,
-                w,
-                c,
-            );
-            stroke_line(
-                pixmap,
-                x + size * 0.57,
-                y + size * 0.74,
-                x + size * 0.68,
-                cy,
-                w,
-                c,
-            );
-            stroke_line(pixmap, x + size * 0.68, cy, x + size * 0.86, cy, w, c);
+            // Near-black squircle tile with dark-green grid and glowing mint-green ECG waveform
+            tile(pixmap, rgba(30, 30, 32, 255), rgba(12, 12, 14, 255));
+            let grid_c = rgba(40, 90, 60, 90);
+            let gw = (size * 0.018).max(0.8);
+            for f in [0.22_f32, 0.42, 0.62, 0.80] {
+                stroke_line(
+                    pixmap,
+                    x + size * 0.05,
+                    y + size * f,
+                    x + size * 0.95,
+                    y + size * f,
+                    gw,
+                    grid_c,
+                );
+                stroke_line(
+                    pixmap,
+                    x + size * f,
+                    y + size * 0.05,
+                    x + size * f,
+                    y + size * 0.95,
+                    gw,
+                    grid_c,
+                );
+            }
+            let at = |fx: f32, fy: f32| (x + size * fx, y + size * fy);
+            let mut pb = tiny_skia::PathBuilder::new();
+            let (sx, sy) = at(0.05, 0.55);
+            pb.move_to(sx, sy);
+            // Smooth lead-in curving into Q dip
+            let (c1x, c1y) = at(0.11, 0.58);
+            let (c2x, c2y) = at(0.15, 0.63);
+            let (p1x, p1y) = at(0.175, 0.62);
+            pb.cubic_to(c1x, c1y, c2x, c2y, p1x, p1y);
+            // Sharp tall R spike up
+            let (rx, ry) = at(0.22, 0.20);
+            pb.line_to(rx, ry);
+            // Deep S dip down
+            let (s2x, s2y) = at(0.285, 0.79);
+            pb.line_to(s2x, s2y);
+            // Small bounce up to baseline
+            let (c3x, c3y) = at(0.315, 0.56);
+            let (c4x, c4y) = at(0.34, 0.54);
+            let (p2x, p2y) = at(0.37, 0.57);
+            pb.cubic_to(c3x, c3y, c4x, c4y, p2x, p2y);
+            // Gentle trough before T wave
+            let (c5x, c5y) = at(0.40, 0.60);
+            let (c6x, c6y) = at(0.43, 0.60);
+            let (p3x, p3y) = at(0.455, 0.56);
+            pb.cubic_to(c5x, c5y, c6x, c6y, p3x, p3y);
+            // Smooth T dome
+            let (c7x, c7y) = at(0.495, 0.43);
+            let (c8x, c8y) = at(0.575, 0.43);
+            let (p4x, p4y) = at(0.615, 0.56);
+            pb.cubic_to(c7x, c7y, c8x, c8y, p4x, p4y);
+            // Trough into smaller ripple
+            let (c9x, c9y) = at(0.64, 0.60);
+            let (c10x, c10y) = at(0.67, 0.60);
+            let (p5x, p5y) = at(0.69, 0.55);
+            pb.cubic_to(c9x, c9y, c10x, c10y, p5x, p5y);
+            // Smaller U ripple
+            let (c11x, c11y) = at(0.71, 0.50);
+            let (c12x, c12y) = at(0.74, 0.50);
+            let (p6x, p6y) = at(0.76, 0.56);
+            pb.cubic_to(c11x, c11y, c12x, c12y, p6x, p6y);
+            // Settle to glowing tip dot
+            let (c13x, c13y) = at(0.78, 0.59);
+            let (c14x, c14y) = at(0.80, 0.59);
+            let (tx, ty) = at(0.825, 0.585);
+            pb.cubic_to(c13x, c13y, c14x, c14y, tx, ty);
+            if let Some(wave) = pb.finish() {
+                let mut dark = tiny_skia::Paint::default();
+                dark.set_color(rgba(0, 0, 0, 210));
+                dark.anti_alias = true;
+                pixmap.stroke_path(
+                    &wave,
+                    &dark,
+                    &tiny_skia::Stroke {
+                        width: (size * 0.045).max(1.6),
+                        line_cap: tiny_skia::LineCap::Round,
+                        line_join: tiny_skia::LineJoin::Round,
+                        ..Default::default()
+                    },
+                    crate::theme::scale_transform(),
+                    None,
+                );
+                let mut mint = tiny_skia::Paint::default();
+                mint.set_color(rgba(86, 240, 170, 255));
+                mint.anti_alias = true;
+                pixmap.stroke_path(
+                    &wave,
+                    &mint,
+                    &tiny_skia::Stroke {
+                        width: (size * 0.028).max(1.1),
+                        line_cap: tiny_skia::LineCap::Round,
+                        line_join: tiny_skia::LineJoin::Round,
+                        ..Default::default()
+                    },
+                    crate::theme::scale_transform(),
+                    None,
+                );
+            }
+            // Glowing white dot at waveform tip
+            fill_circle(pixmap, tx, ty, size * 0.068, rgba(255, 255, 255, 38));
+            fill_circle(pixmap, tx, ty, size * 0.045, rgba(255, 255, 255, 85));
+            fill_circle(pixmap, tx, ty, size * 0.024, rgba(255, 255, 255, 255));
         }
         IconKind::Settings => draw_settings_icon(pixmap, x, y, size),
         IconKind::Shortcuts => {
@@ -2320,31 +2316,62 @@ pub fn draw_app_icon(
             );
         }
         IconKind::Launchpad => {
-            tile(pixmap, rgba(245, 245, 247, 255), rgba(222, 222, 228, 255));
+            // White squircle tile with grey pill search bar (white magnifier) and 3×2 colored tile grid
+            tile(pixmap, rgba(255, 255, 255, 255), rgba(246, 246, 248, 255));
+            // Grey pill search bar at the top
+            let (sx, sy, sw, sh) = (x + size * 0.16, y + size * 0.21, size * 0.68, size * 0.18);
+            if let Some(pill) = crate::theme::rounded_rect_path(sx, sy, sw, sh, sh * 0.5) {
+                fill_path_gradient(
+                    pixmap,
+                    &pill,
+                    sy,
+                    sy + sh,
+                    rgba(196, 198, 202, 255),
+                    rgba(166, 168, 174, 255),
+                );
+            }
+            // White magnifying glass inside the left side of the search bar
+            let (mx, my) = (sx + sh * 0.52, sy + sh * 0.46);
+            crate::theme::stroke_circle(
+                pixmap,
+                mx,
+                my,
+                sh * 0.21,
+                (size * 0.018).max(1.0),
+                rgba(255, 255, 255, 245),
+            );
+            stroke_line(
+                pixmap,
+                mx + sh * 0.15,
+                my + sh * 0.15,
+                mx + sh * 0.29,
+                my + sh * 0.29,
+                (size * 0.02).max(1.1),
+                rgba(255, 255, 255, 245),
+            );
+            // 3×2 grid of rounded square app tiles
             let colors = [
-                rgba(255, 69, 58, 255),
-                rgba(255, 159, 10, 255),
-                rgba(255, 214, 10, 255),
-                rgba(48, 209, 88, 255),
-                rgba(100, 210, 255, 255),
-                rgba(10, 132, 255, 255),
-                rgba(94, 92, 230, 255),
-                rgba(191, 90, 242, 255),
-                rgba(255, 55, 95, 255),
+                rgba(0, 164, 255, 255),   // Blue
+                rgba(46, 209, 88, 255),   // Green
+                rgba(255, 58, 92, 255),   // Red/Pink
+                rgba(255, 149, 0, 255),   // Orange
+                rgba(176, 86, 232, 255),  // Purple
+                rgba(156, 158, 162, 255), // Grey
             ];
-            let cell = size * 0.18;
-            let gap = size * 0.07;
-            let x0 = x + (size - cell * 3.0 - gap * 2.0) * 0.5;
-            let y0 = y + (size - cell * 3.0 - gap * 2.0) * 0.5;
+            let cell = size * 0.155;
+            let gap_x = size * 0.075;
+            let gap_y = size * 0.065;
+            let x0 = x + (size - cell * 3.0 - gap_x * 2.0) * 0.5;
+            let y0 = y + size * 0.455;
             for (k, c) in colors.iter().enumerate() {
                 let (cx, cy) = ((k % 3) as f32, (k / 3) as f32);
                 fill_rounded_rect(
                     pixmap,
-                    x0 + cx * (cell + gap),
-                    y0 + cy * (cell + gap),
+                    x0 + cx * (cell + gap_x),
+                    y0 + cy * (cell + gap_y),
                     cell,
                     cell,
-                    cell * 0.28,
+                    cell * 0.26,
                     *c,
                 );
             }
@@ -2532,8 +2559,7 @@ mod desktop_scan_tests {
     fn own_terminal_does_not_swallow_konsole_on_kde() {
         // The test strings are Russian; the interface default is English
         umi_ui::scale::set_lang(umi_ui::i18n::Lang::Ru);
-        let dir =
-            std::env::temp_dir().join(format!("umi-apps-kde-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("umi-apps-kde-test-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         fs::write(
             dir.join("org.kde.konsole.desktop"),
@@ -2584,8 +2610,7 @@ mod desktop_scan_tests {
 
     #[test]
     fn snap_entries_join_pinned_apps_and_match_windows() {
-        let dir =
-            std::env::temp_dir().join(format!("umi-apps-snap-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("umi-apps-snap-test-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         fs::write(dir.join("firefox_firefox.desktop"), "[Desktop Entry]\nName=Firefox\nExec=/snap/bin/firefox %u\nIcon=/snap/firefox/current/default256.png\nStartupWMClass=firefox_firefox\n").unwrap();
         fs::write(dir.join("telegram-desktop_telegram-desktop.desktop"), "[Desktop Entry]\nName=Telegram\nExec=env BAMF_DESKTOP_FILE_HINT=/var/lib/snapd/desktop/applications/telegram-desktop_telegram-desktop.desktop /snap/bin/telegram-desktop -- %u\n").unwrap();
