@@ -5047,7 +5047,7 @@ impl Panel {
                     pm,
                     &control.label,
                     r.x + 50.0,
-                    r.y + (r.h - 13.0) * 0.5 - 1.0,
+                    r.y + (r.h - 13.0) * 0.5,
                     r.w - 84.0,
                     13.0,
                     if disabled && !selected {
@@ -5062,7 +5062,7 @@ impl Panel {
                         pm,
                         "✓",
                         r.x + r.w - 16.0,
-                        r.y + (r.h - 13.0) * 0.5 - 1.0,
+                        r.y + (r.h - 13.0) * 0.5,
                         13.0,
                         p.accent,
                         true,

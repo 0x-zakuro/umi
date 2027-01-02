@@ -686,7 +686,7 @@ impl FontSystem {
         let phys_size = logical_size * ts * s;
         let start_x = logical_x * s;
         let mut pen_x = start_x;
-        let baseline_y = (logical_y * s) + (logical_size * s) * (0.46 + 0.36 * ts);
+        let baseline_y = (logical_y * s) + (logical_size * s) * (0.50 + 0.365 * ts);
         let pw = pixmap.width() as i32;
         let ph = pixmap.height() as i32;
 

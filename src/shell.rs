@@ -4784,8 +4784,8 @@ impl MacShell {
             }
             if let Some(mut pm) = PixmapMut::from_bytes(buf, pw as u32, ph as u32) {
                 let icon_cy = (lh * 0.5).round();
-                let text_y = (lh - 13.0) * 0.5 - 1.5;
-                let text_y_12 = (lh - 12.0) * 0.5 - 1.5;
+                let text_y = (lh - 13.0) * 0.5;
+                let text_y_12 = (lh - 12.0) * 0.5;
                 let highlight = |pm: &mut PixmapMut, x0: f32, x1: f32| {
                     fill_rounded_rect(pm, x0, 2.0, x1 - x0, lh - 4.0, 7.0, bar.highlight);
                 };
@@ -4859,15 +4859,16 @@ impl MacShell {
                 // A fixed grid keeps targets aligned when the clock changes.
                 let mut rx = lw - 14.0;
                 let cw = fonts.measure_text(&clock, 13.0, false);
+                let clock_pill_w = cw.ceil() + if dnd { 20.0 } else { 0.0 };
                 if center_open || hover == Some(TopbarItem::Clock) {
-                    highlight(&mut pm, rx - clock_width - 8.0, lw - 6.0);
+                    highlight(&mut pm, rx - clock_pill_w - 8.0, lw - 6.0);
                 }
                 fonts.draw_text(&mut pm, &clock, rx - cw, text_y, 13.0, bar.text, false);
                 if dnd {
                     crate::control_panel::moon(&mut pm, rx - cw - 13.0, icon_cy, 0.78, bar.text);
                 }
-                hits.push((rx - clock_width - 8.0, lw, TopbarItem::Clock));
-                rx -= clock_width + 12.0;
+                hits.push((rx - clock_pill_w - 8.0, lw, TopbarItem::Clock));
+                rx -= clock_pill_w + 10.0;
                 if hover == Some(TopbarItem::Caffeine) {
                     highlight(&mut pm, rx - 27.0, rx - 1.0);
                 }
@@ -5054,7 +5055,7 @@ impl MacShell {
                         &mut pm,
                         &timer_str,
                         px0 + 19.0,
-                        (lh - 11.5) * 0.5 - 1.0,
+                        (lh - 11.5) * 0.5,
                         11.5,
                         Color::WHITE,
                         true,

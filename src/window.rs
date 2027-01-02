@@ -1531,7 +1531,7 @@ impl ManagedWindow {
                         &mut pm,
                         &title,
                         win_w * 0.5,
-                        (tb - 13.0) * 0.5 - 1.5,
+                        (tb - 13.0) * 0.5,
                         (win_w - 2.0 * (TRAFFIC_CENTERS[2] + 24.0)).max(40.0),
                         13.0,
                         title_col,
