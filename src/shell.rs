@@ -1371,6 +1371,10 @@ pub struct MacShell {
     dock_items: Vec<DockItem>,
     window_dock_targets: Vec<(u64, DockTarget)>,
     dock_cursor_x: Option<f32>,
+    /// Smoothed hover wave envelope (0.0 resting .. 1.0 magnified) and horizontal center.
+    dock_zoom_amount: f32,
+    dock_zoom_x: Option<f32>,
+    dock_zoom_tick: Option<std::time::Instant>,
     /// Keep the icon under the pointer still when a minimized tile is added/removed.
     dock_anchor: Option<(DockTarget, f32)>,
     dock_slots: Vec<DockSlot>,
@@ -1571,6 +1575,9 @@ impl MacShell {
             dock_items: Vec::new(),
             window_dock_targets: Vec::new(),
             dock_cursor_x: None,
+            dock_zoom_amount: 0.0,
+            dock_zoom_x: None,
+            dock_zoom_tick: None,
             dock_anchor: None,
             dock_slots: Vec::new(),
             dock_bar: R::new(0.0, 0.0, 0.0, 0.0),
@@ -2493,8 +2500,68 @@ impl MacShell {
     pub fn clear_dock_hover(&mut self) {
         if self.dock_cursor_x.take().is_some() {
             self.dock_anchor = None;
+            if self.dock_zoom_enabled && self.dock_zoom_tick.is_none() {
+                self.dock_zoom_tick = Some(std::time::Instant::now());
+            }
             self.dock_dirty = true;
         }
+    }
+
+    /// Advances smooth macOS-style Dock hover magnification. Returns true while animating.
+    pub fn advance_dock_hover(&mut self, now: std::time::Instant) -> bool {
+        let target_amt = if self.dock_zoom_enabled && self.dock_cursor_x.is_some() {
+            1.0
+        } else {
+            0.0
+        };
+        let target_x = if self.dock_zoom_enabled {
+            self.dock_cursor_x
+        } else {
+            None
+        };
+        let amt_diff = target_amt - self.dock_zoom_amount;
+        let x_diff = match (self.dock_zoom_x, target_x) {
+            (Some(a), Some(b)) => (b - a).abs(),
+            (None, Some(_)) => 1.0,
+            _ => 0.0,
+        };
+        if amt_diff.abs() < 0.002 && x_diff < 0.25 {
+            let changed = self.dock_zoom_amount != target_amt
+                || (target_amt == 0.0 && self.dock_zoom_x.is_some());
+            self.dock_zoom_amount = target_amt;
+            if target_amt == 0.0 {
+                self.dock_zoom_x = None;
+            } else if let Some(tx) = target_x {
+                self.dock_zoom_x = Some(tx);
+            }
+            self.dock_zoom_tick = None;
+            if changed {
+                self.dock_dirty = true;
+            }
+            return false;
+        }
+        let dt = self
+            .dock_zoom_tick
+            .map(|t| now.saturating_duration_since(t).as_secs_f32().clamp(0.0, 0.05))
+            .unwrap_or(1.0 / 60.0);
+        self.dock_zoom_tick = Some(now);
+        // Snappy rise on hover enter, gentler glide on leave
+        let rate = if target_amt > self.dock_zoom_amount {
+            18.0
+        } else {
+            13.0
+        };
+        let alpha = 1.0 - (-rate * dt).exp();
+        self.dock_zoom_amount = (self.dock_zoom_amount + amt_diff * alpha).clamp(0.0, 1.0);
+        if let Some(tx) = target_x {
+            let x_alpha = 1.0 - (-28.0 * dt).exp();
+            self.dock_zoom_x = Some(match self.dock_zoom_x {
+                Some(cx) if self.dock_zoom_amount >= 0.04 => cx + (tx - cx) * x_alpha,
+                _ => tx,
+            });
+        }
+        self.dock_dirty = true;
+        true
     }
 
     pub fn anchor_dock_target(&mut self, target: DockTarget) {
@@ -4299,6 +4366,14 @@ impl MacShell {
             (Some(old_x), Some(new_x)) => (old_x - new_x).abs() >= 1.0,
         };
         if changed {
+            if self.dock_zoom_enabled && self.dock_zoom_tick.is_none() {
+                self.dock_zoom_tick = Some(std::time::Instant::now());
+            }
+            if let (None, Some(tx)) = (self.dock_zoom_x, new_cursor) {
+                if self.dock_zoom_amount < 0.04 {
+                    self.dock_zoom_x = Some(tx);
+                }
+            }
             self.dock_cursor_x = new_cursor;
             if new_cursor.is_none() {
                 self.dock_anchor = None;
@@ -5252,16 +5327,24 @@ impl MacShell {
         };
 
         let mag_peak = (dock_icon() * (1.0 + DOCK_MAGNIFY)).min(base_icon * 2.2);
+        let wave_cx = self.dock_zoom_x.or(self.dock_cursor_x);
+        let wave_amp = if self.dock_zoom_tick.is_some() || self.dock_zoom_x.is_some() {
+            self.dock_zoom_amount
+        } else if self.dock_cursor_x.is_some() {
+            1.0
+        } else {
+            0.0
+        };
         let mut sizes: Vec<f32> = (0..n)
-            .map(|i| match (self.dock_zoom_enabled, self.dock_cursor_x) {
-                (true, Some(cx)) => {
-                    let d = ((cx - base_center(i)) / (base_icon * 2.6)).abs();
+            .map(|i| match (self.dock_zoom_enabled, wave_cx) {
+                (true, Some(cx)) if wave_amp > 0.001 => {
+                    let d = ((cx - base_center(i)) / (base_icon * 2.55)).abs();
                     let f = if d < 1.0 {
                         (d * std::f32::consts::FRAC_PI_2).cos().powi(2)
                     } else {
                         0.0
                     };
-                    base_icon + (mag_peak - base_icon) * f
+                    base_icon + (mag_peak - base_icon) * f * wave_amp
                 }
                 _ => base_icon,
             })

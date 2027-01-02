@@ -2277,9 +2277,11 @@ impl UmiCompositor {
                     worker.submit(crate::raster::Job::Reclaim);
                 }
             }
+            let dock_anim = self.shell.advance_dock_hover(Instant::now());
             self.needs_redraw = self
                 .animations
                 .advance(&self.windows, &self.shell, Instant::now())
+                || dock_anim
                 || self.auth.animating()
                 || shelf_anim;
             self.finish_mission();
