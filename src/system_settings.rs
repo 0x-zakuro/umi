@@ -4412,14 +4412,14 @@ impl Panel {
         let dark = appearance() == Appearance::Dark;
         let hc = crate::theme::high_contrast();
         let hover_fill = if dark {
-            rgba(255, 255, 255, if hc { 28 } else { 18 })
+            rgba(255, 255, 255, if hc { 30 } else { 20 })
         } else {
-            rgba(0, 0, 0, if hc { 20 } else { 12 })
+            rgba(0, 0, 0, if hc { 22 } else { 14 })
         };
         let group_fill = if dark {
-            rgba(255, 255, 255, if hc { 24 } else { 13 })
+            rgba(255, 255, 255, if hc { 28 } else { 18 })
         } else {
-            rgba(0, 0, 0, if hc { 18 } else { 10 })
+            rgba(255, 255, 255, if hc { 240 } else { 215 })
         };
         let push_fill = if dark {
             rgba(255, 255, 255, if hc { 52 } else { 30 })
@@ -4494,37 +4494,51 @@ impl Panel {
         match control.style {
             Style::Sidebar(page, selected) => {
                 if selected {
-                    fill_rounded_rect(pm, r.x, r.y, r.w, r.h, 8.0, p.accent);
-                } else if hover {
-                    fill_rounded_rect(pm, r.x, r.y, r.w, r.h, 8.0, hover_fill);
-                }
-                draw_page_icon(pm, page, r.x + 6.0, r.y + 5.0, 20.0);
-                fonts.draw_text_clipped(
-                    pm,
-                    &control.label,
-                    r.x + 34.0,
-                    r.y + 8.0,
-                    r.w - 40.0,
-                    13.0,
-                    if selected { p.on_accent } else { p.text },
-                    false,
-                );
-            }
-            Style::Hero(page) => {
-                fill_rounded_rect(pm, r.x, r.y, r.w, r.h, 12.0, group_fill);
-                if hc {
+                    fill_rounded_rect(pm, r.x, r.y, r.w, r.h, 10.0, p.accent);
                     stroke_rounded_rect(
                         pm,
                         r.x + 0.5,
                         r.y + 0.5,
                         r.w - 1.0,
                         r.h - 1.0,
-                        12.0,
-                        1.0,
-                        p.separator,
+                        10.0,
+                        0.75,
+                        rgba(255, 255, 255, 52),
                     );
+                } else if hover {
+                    fill_rounded_rect(pm, r.x, r.y, r.w, r.h, 10.0, hover_fill);
                 }
-                draw_page_icon(pm, page, r.x + 14.0, r.y + 14.0, 44.0);
+                draw_page_icon(pm, page, r.x + 7.0, r.y + (r.h - 20.0) * 0.5, 20.0);
+                fonts.draw_text_clipped(
+                    pm,
+                    &control.label,
+                    r.x + 35.0,
+                    r.y + (r.h - 13.0) * 0.5,
+                    r.w - 42.0,
+                    13.0,
+                    if selected { p.on_accent } else { p.text },
+                    selected,
+                );
+            }
+            Style::Hero(page) => {
+                fill_rounded_rect(pm, r.x, r.y, r.w, r.h, 14.0, group_fill);
+                stroke_rounded_rect(
+                    pm,
+                    r.x + 0.35,
+                    r.y + 0.35,
+                    r.w - 0.7,
+                    r.h - 0.7,
+                    14.0,
+                    if hc { 1.0 } else { 0.7 },
+                    if hc {
+                        p.separator
+                    } else if dark {
+                        rgba(255, 255, 255, 28)
+                    } else {
+                        rgba(0, 0, 0, 18)
+                    },
+                );
+                draw_page_icon(pm, page, r.x + 14.0, r.y + (r.h - 44.0) * 0.5, 44.0);
                 fonts.draw_text_clipped(
                     pm,
                     &control.label,
@@ -4539,7 +4553,7 @@ impl Panel {
                     pm,
                     &control.detail,
                     r.x + 72.0,
-                    r.y + 40.0,
+                    r.y + 39.0,
                     r.w - 86.0,
                     12.0,
                     p.text_secondary,
@@ -4654,19 +4668,23 @@ impl Panel {
                 }
             }
             Style::Group => {
-                fill_rounded_rect(pm, r.x, r.y, r.w, r.h, 12.0, group_fill);
-                if hc {
-                    stroke_rounded_rect(
-                        pm,
-                        r.x + 0.5,
-                        r.y + 0.5,
-                        r.w - 1.0,
-                        r.h - 1.0,
-                        12.0,
-                        1.0,
-                        p.separator,
-                    );
-                }
+                fill_rounded_rect(pm, r.x, r.y, r.w, r.h, 14.0, group_fill);
+                stroke_rounded_rect(
+                    pm,
+                    r.x + 0.35,
+                    r.y + 0.35,
+                    r.w - 0.7,
+                    r.h - 0.7,
+                    14.0,
+                    if hc { 1.0 } else { 0.7 },
+                    if hc {
+                        p.separator
+                    } else if dark {
+                        rgba(255, 255, 255, 26)
+                    } else {
+                        rgba(0, 0, 0, 18)
+                    },
+                );
             }
             Style::Row => {
                 let clickable = control.action.is_some();

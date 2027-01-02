@@ -33,7 +33,7 @@ fn dock_buf_height() -> i32 {
     (crate::theme::dock_icon() * (1.0 + DOCK_MAGNIFY)) as i32 + 61
 }
 /// Maximum Dock magnification
-const DOCK_MAGNIFY: f32 = 0.5;
+const DOCK_MAGNIFY: f32 = 0.68;
 
 pub fn wallpaper_buffer_size(w: i32, h: i32) -> (i32, i32) {
     (
@@ -2545,16 +2545,16 @@ impl MacShell {
             .map(|t| now.saturating_duration_since(t).as_secs_f32().clamp(0.0, 0.05))
             .unwrap_or(1.0 / 60.0);
         self.dock_zoom_tick = Some(now);
-        // Snappy rise on hover enter, gentler glide on leave
+        // Silky rise on hover enter, velvety glide on leave
         let rate = if target_amt > self.dock_zoom_amount {
-            18.0
+            10.5
         } else {
-            13.0
+            9.0
         };
         let alpha = 1.0 - (-rate * dt).exp();
         self.dock_zoom_amount = (self.dock_zoom_amount + amt_diff * alpha).clamp(0.0, 1.0);
         if let Some(tx) = target_x {
-            let x_alpha = 1.0 - (-28.0 * dt).exp();
+            let x_alpha = 1.0 - (-14.0 * dt).exp();
             self.dock_zoom_x = Some(match self.dock_zoom_x {
                 Some(cx) if self.dock_zoom_amount >= 0.04 => cx + (tx - cx) * x_alpha,
                 _ => tx,
@@ -5338,7 +5338,7 @@ impl MacShell {
         let mut sizes: Vec<f32> = (0..n)
             .map(|i| match (self.dock_zoom_enabled, wave_cx) {
                 (true, Some(cx)) if wave_amp > 0.001 => {
-                    let d = ((cx - base_center(i)) / (base_icon * 2.55)).abs();
+                    let d = ((cx - base_center(i)) / (base_icon * 3.05)).abs();
                     let f = if d < 1.0 {
                         (d * std::f32::consts::FRAC_PI_2).cos().powi(2)
                     } else {
