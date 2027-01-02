@@ -1257,7 +1257,7 @@ pub fn draw_caffeine_icon(
     color: Color,
     on: bool,
 ) {
-    let (mid, cy) = (cx - 1.0 * k, cy - 0.6 * k);
+    let (mid, cy) = (cx - 1.0 * k, cy - 1.8 * k);
     let (half, top, bottom) = (4.6 * k, cy - 2.4 * k, cy + 3.6 * k);
     let mut body = PathBuilder::new();
     body.move_to(mid - half, top);

@@ -4791,7 +4791,9 @@ impl MacShell {
                 }
             }
             if let Some(mut pm) = PixmapMut::from_bytes(buf, pw as u32, ph as u32) {
+                let icon_cy = (lh * 0.5).round();
                 let text_y = (lh - 13.0) * 0.5 - 1.5;
+                let text_y_12 = (lh - 12.0) * 0.5 - 1.5;
                 let highlight = |pm: &mut PixmapMut, x0: f32, x1: f32| {
                     fill_rounded_rect(pm, x0, 2.0, x1 - x0, lh - 4.0, 7.0, bar.highlight);
                 };
@@ -4800,7 +4802,7 @@ impl MacShell {
                 if open_menu == Some(TopMenu::Umi) {
                     highlight(&mut pm, 8.0, 36.0);
                 }
-                draw_umi_logo(&mut pm, 22.0, lh * 0.5, 0.95, bar.text);
+                draw_umi_logo(&mut pm, 22.0, icon_cy, 0.95, bar.text);
                 hits.push((0.0, 38.0, TopbarItem::Menu(TopMenu::Umi)));
                 let mut x = 46.0;
                 let mode_reserved = if space_mode != crate::space_layout::SpaceMode::Free {
@@ -4811,11 +4813,11 @@ impl MacShell {
                 let shelf_reserved = if shelf.1 > 0 {
                     46.0
                 } else if shelf.0 {
-                    30.0
+                    28.0
                 } else {
                     0.0
                 };
-                let pip_reserved = if pip_state.is_some() { 30.0 } else { 0.0 };
+                let pip_reserved = if pip_state.is_some() { 28.0 } else { 0.0 };
                 // The clock's slot is measured with every digit as the widest one, so the
                 // status items do not shuffle when a minute changes; the moon sits in it.
                 let steady: String = clock
@@ -4825,9 +4827,9 @@ impl MacShell {
                 let clock_width =
                     fonts.measure_text(&steady, 13.0, false).ceil() + if dnd { 22.0 } else { 0.0 };
                 let right_reserved = clock_width
-                    + 222.0
+                    + 118.0
                     + tray_width
-                    + if battery.is_some() { 72.0 } else { 0.0 }
+                    + if battery.is_some() { 76.0 } else { 0.0 }
                     + if scratch.1 > 0 { 46.0 } else { 0.0 }
                     + shelf_reserved
                     + pip_reserved
@@ -4862,7 +4864,7 @@ impl MacShell {
                     x += w + 20.0;
                 }
 
-                // A fixed grid keeps targets aligned when the source or clock changes.
+                // A fixed grid keeps targets aligned when the clock changes.
                 let mut rx = lw - 14.0;
                 let cw = fonts.measure_text(&clock, 13.0, false);
                 if center_open || hover == Some(TopbarItem::Clock) {
@@ -4870,41 +4872,41 @@ impl MacShell {
                 }
                 fonts.draw_text(&mut pm, &clock, rx - cw, text_y, 13.0, bar.text, false);
                 if dnd {
-                    crate::control_panel::moon(&mut pm, rx - cw - 13.0, lh * 0.5, 0.78, bar.text);
+                    crate::control_panel::moon(&mut pm, rx - cw - 13.0, icon_cy, 0.78, bar.text);
                 }
                 hits.push((rx - clock_width - 8.0, lw, TopbarItem::Clock));
-                rx -= clock_width + 16.0;
+                rx -= clock_width + 12.0;
                 if hover == Some(TopbarItem::Caffeine) {
-                    highlight(&mut pm, rx - 29.0, rx - 1.0);
+                    highlight(&mut pm, rx - 27.0, rx - 1.0);
                 }
                 crate::theme::draw_caffeine_icon(
                     &mut pm,
-                    rx - 15.0,
-                    lh * 0.5,
+                    rx - 14.0,
+                    icon_cy,
                     1.0,
                     bar.text,
                     caffeine,
                 );
-                hits.push((rx - 30.0, rx, TopbarItem::Caffeine));
-                rx -= 30.0;
+                hits.push((rx - 28.0, rx, TopbarItem::Caffeine));
+                rx -= 28.0;
                 if scratch.1 > 0 {
                     let label = scratch.1.to_string();
-                    let width = fonts.measure_text(&label, 12.0, false) + 36.0;
+                    let width = fonts.measure_text(&label, 12.0, false) + 34.0;
                     if scratch.0 || hover == Some(TopbarItem::Scratch) {
                         highlight(&mut pm, rx - width + 1.0, rx - 1.0);
                     }
                     crate::theme::draw_scratch_icon(
                         &mut pm,
-                        rx - width + 15.0,
-                        lh * 0.5,
+                        rx - width + 14.0,
+                        icon_cy,
                         1.0,
                         bar.text,
                     );
                     fonts.draw_text(
                         &mut pm,
                         &label,
-                        rx - width + 27.0,
-                        text_y + 0.5,
+                        rx - width + 26.0,
+                        text_y_12,
                         12.0,
                         bar.text,
                         false,
@@ -4915,22 +4917,22 @@ impl MacShell {
                 if shelf.1 > 0 || shelf.0 {
                     let width = if shelf.1 > 0 {
                         let label = shelf.1.to_string();
-                        let w = fonts.measure_text(&label, 12.0, false) + 36.0;
+                        let w = fonts.measure_text(&label, 12.0, false) + 34.0;
                         if shelf.0 || hover == Some(TopbarItem::DropShelf) {
                             highlight(&mut pm, rx - w + 1.0, rx - 1.0);
                         }
                         crate::theme::draw_drop_shelf_icon(
                             &mut pm,
-                            rx - w + 15.0,
-                            lh * 0.5,
+                            rx - w + 14.0,
+                            icon_cy,
                             1.0,
                             bar.text,
                         );
                         fonts.draw_text(
                             &mut pm,
                             &label,
-                            rx - w + 27.0,
-                            text_y + 0.5,
+                            rx - w + 26.0,
+                            text_y_12,
                             12.0,
                             bar.text,
                             false,
@@ -4938,38 +4940,38 @@ impl MacShell {
                         w
                     } else {
                         if shelf.0 || hover == Some(TopbarItem::DropShelf) {
-                            highlight(&mut pm, rx - 29.0, rx - 1.0);
+                            highlight(&mut pm, rx - 27.0, rx - 1.0);
                         }
                         crate::theme::draw_drop_shelf_icon(
                             &mut pm,
-                            rx - 15.0,
-                            lh * 0.5,
+                            rx - 14.0,
+                            icon_cy,
                             1.0,
                             bar.text,
                         );
-                        30.0
+                        28.0
                     };
                     hits.push((rx - width, rx, TopbarItem::DropShelf));
                     rx -= width;
                 }
                 if let Some(ghost) = pip_state {
                     if ghost || hover == Some(TopbarItem::Pip) {
-                        highlight(&mut pm, rx - 29.0, rx - 1.0);
+                        highlight(&mut pm, rx - 27.0, rx - 1.0);
                     }
-                    crate::theme::draw_pip_icon(&mut pm, rx - 15.0, lh * 0.5, 1.0, bar.text, ghost);
-                    hits.push((rx - 30.0, rx, TopbarItem::Pip));
-                    rx -= 30.0;
+                    crate::theme::draw_pip_icon(&mut pm, rx - 14.0, icon_cy, 1.0, bar.text, ghost);
+                    hits.push((rx - 28.0, rx, TopbarItem::Pip));
+                    rx -= 28.0;
                 }
                 if space_mode != crate::space_layout::SpaceMode::Free {
                     let label = space_mode.short_label();
-                    let width = fonts.measure_text(label, 12.0, false) + 38.0;
+                    let width = fonts.measure_text(label, 12.0, false) + 36.0;
                     if hover == Some(TopbarItem::SpaceMode) {
                         highlight(&mut pm, rx - width + 1.0, rx - 1.0);
                     }
                     crate::theme::draw_space_mode_icon(
                         &mut pm,
-                        rx - width + 15.0,
-                        lh * 0.5,
+                        rx - width + 14.0,
+                        icon_cy,
                         1.0,
                         bar.text,
                         space_mode,
@@ -4977,8 +4979,8 @@ impl MacShell {
                     fonts.draw_text(
                         &mut pm,
                         label,
-                        rx - width + 28.0,
-                        text_y + 0.5,
+                        rx - width + 27.0,
+                        text_y_12,
                         12.0,
                         bar.text,
                         false,
@@ -4989,14 +4991,14 @@ impl MacShell {
                 if let Some(b) = battery {
                     let label = format!("{}%", b.percent);
                     let tw = fonts.measure_text(&label, 12.0, false);
-                    let width = tw + 42.0;
+                    let width = (tw + 38.0).ceil();
                     if hover == Some(TopbarItem::Battery) {
                         highlight(&mut pm, rx - width + 1.0, rx - 1.0);
                     }
                     crate::theme::draw_battery_icon(
                         &mut pm,
-                        rx - 17.0,
-                        lh * 0.5,
+                        rx - 16.0,
+                        icon_cy,
                         bar.text,
                         b.percent,
                         b.charging || b.full,
@@ -5006,7 +5008,7 @@ impl MacShell {
                         &mut pm,
                         &label,
                         rx - width + 7.0,
-                        text_y + 0.5,
+                        text_y_12,
                         12.0,
                         bar.text,
                         false,
@@ -5017,54 +5019,23 @@ impl MacShell {
                 for (hit, opened) in [
                     (TopbarItem::ControlCenter, cc_open && !sound_open),
                     (TopbarItem::Spotlight, sp_open),
-                    (TopbarItem::Wifi, false),
-                    (TopbarItem::Sound, sound_open),
                 ] {
-                    if hit == TopbarItem::Wifi && !has_wifi {
-                        continue;
-                    }
                     if opened || hover == Some(hit) {
-                        highlight(&mut pm, rx - 29.0, rx - 1.0);
+                        highlight(&mut pm, rx - 27.0, rx - 1.0);
                     }
-                    let center = rx - 15.0;
+                    let center = rx - 14.0;
                     match hit {
                         TopbarItem::ControlCenter => {
-                            draw_control_center_icon(&mut pm, center, lh * 0.5, bar.text)
+                            draw_control_center_icon(&mut pm, center, icon_cy, bar.text)
                         }
                         TopbarItem::Spotlight => {
-                            draw_search_icon(&mut pm, center, lh * 0.5, 5.0, bar.text)
+                            draw_search_icon(&mut pm, center, icon_cy, 5.0, bar.text)
                         }
-                        TopbarItem::Wifi => {
-                            draw_wifi_icon(&mut pm, center, lh * 0.5 - 2.0, bar.text, wifi)
-                        }
-                        TopbarItem::Sound => crate::control_panel::speaker(
-                            &mut pm,
-                            center,
-                            lh * 0.5,
-                            0.76,
-                            bar.text,
-                            muted,
-                        ),
                         _ => {}
                     }
-                    hits.push((rx - 30.0, rx, hit));
-                    rx -= 30.0;
+                    hits.push((rx - 28.0, rx, hit));
+                    rx -= 28.0;
                 }
-                if open_menu == Some(TopMenu::Input) || hover == Some(TopbarItem::Layout) {
-                    highlight(&mut pm, rx - 31.0, rx - 1.0);
-                }
-                crate::system_settings::draw_input_badge(
-                    &mut pm,
-                    fonts,
-                    input.badge,
-                    rx - 27.0,
-                    (lh - 16.0) * 0.5,
-                    22.0,
-                    16.0,
-                    bar.text,
-                );
-                hits.push((rx - 32.0, rx, TopbarItem::Layout));
-                rx -= 40.0;
                 if let Some(secs) = rec_secs {
                     let pill_w = 62.0;
                     let pill_h = 18.0;
