@@ -434,26 +434,6 @@ impl AppRegistry {
             .with_aliases(&["umi-preview"])
             .with_own_icon(),
             AppEntry::new(
-                "builtin.textedit",
-                "Текстовый редактор",
-                "Текстовые документы и исходный код",
-                IconKind::TextEdit,
-                Exec(textedit_command().unwrap_or_else(|| "umi-textedit".into())),
-                true,
-            )
-            .with_aliases(&["umi-textedit"])
-            .with_own_icon(),
-            AppEntry::new(
-                "builtin.calc",
-                "Калькулятор",
-                "Обычный, инженерный и программистский калькулятор",
-                IconKind::Calculator,
-                Exec(calc_command().unwrap_or_else(|| "umi-calc".into())),
-                true,
-            )
-            .with_aliases(&["umi-calc"])
-            .with_own_icon(),
-            AppEntry::new(
                 "builtin.store",
                 "Магазин",
                 "Каталог программ: поиск, установка и удаление",

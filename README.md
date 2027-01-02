@@ -37,8 +37,6 @@ Umi is engineered around strict performance budgets: **0% idle CPU**, **≤ 1 ms
 | `umi‑terminal` | `terminal/` | VT/xterm terminal, PTY, scrollback search, OSC 52 |
 | `umi‑notes` | `notes/` | Native notes app |
 | `umi‑preview` | `preview/` | Image and PDF viewer |
-| `umi‑textedit` | `textedit/` | Text and code editor with tabs, undo, find/replace |
-| `umi‑calc` | `calc/` | Basic, Scientific, and Programmer calculator |
 | `umi‑monitor` | `monitor/` | Process list, CPU/memory metrics, End Task |
 | `umi‑installer` | `installer/` | `.deb` package installer |
 | `umi‑store` | `store/` | APT/AppStream and Flatpak software catalog |
@@ -60,8 +58,8 @@ Shared libraries: `crates/umi-ui/` (`tiny-skia` toolkit, fonts, i18n, theme sync
         └───────────┬───────────┘   └─────────────────────┘
                     │
     ┌───────────────┴───────────────────────────────────────┐
-    │  umi-files · umi-terminal · umi-textedit · umi-notes  │
-    │  umi-preview · umi-calc · umi-monitor · umi-store     │
+    │  umi-files · umi-terminal · umi-notes · umi-preview   │
+    │  umi-monitor · umi-installer · umi-store              │
     └───────────────────────────────────────────────────────┘
 ```
 

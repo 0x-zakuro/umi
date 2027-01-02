@@ -63,7 +63,7 @@ if [[ "$NO_BUILD" -eq 0 ]]; then
 fi
 
 # Validate all sources before writing anything to the destination.
-BINS=(umi umi-files umi-terminal umi-notes umi-preview umi-textedit umi-calc umi-monitor umi-installer umi-store umictl)
+BINS=(umi umi-files umi-terminal umi-notes umi-preview umi-monitor umi-installer umi-store umictl)
 for bin in "${BINS[@]}"; do
     [[ -x "$TARGET_DIR/$bin" ]] || { echo "$(t "Нет бинарника: $TARGET_DIR/$bin" "Binary not found: $TARGET_DIR/$bin")" >&2; exit 1; }
 done

@@ -23,11 +23,11 @@ PORTAL_CONF_DEST="${DESTDIR}${PREFIX}/share/xdg-desktop-portal"
 WSESSIONS_DEST="${DESTDIR}${PREFIX}/share/wayland-sessions"
 DOC_DEST="${DESTDIR}${PREFIX}/share/doc/umi"
 
-for bin in umi umi-files umi-terminal umi-notes umi-preview umi-textedit umi-calc umi-monitor umi-installer umi-store umictl umi-session; do
+for bin in umi umi-files umi-terminal umi-notes umi-preview umi-monitor umi-installer umi-store umictl umi-session; do
     rm -f "$BIN_DEST/$bin"
 done
 
-for app in umi-files umi-terminal umi-notes umi-preview umi-textedit umi-calc umi-monitor umi-installer umi-store; do
+for app in umi-files umi-terminal umi-notes umi-preview umi-monitor umi-installer umi-store; do
     rm -f "$APP_DEST/$app.desktop"
 done
 rm -f "$APP_DEST/featherde-mimeapps.list" "${DESTDIR}${PREFIX}/share/polkit-1/actions/org.umi.install-deb.policy"

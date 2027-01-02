@@ -5,7 +5,7 @@ DATADIR ?= $(PREFIX)/share
 SYSCONFDIR ?= /etc
 CARGO ?= cargo
 
-BINARIES := umi umi-files umi-terminal umi-notes umi-preview umi-textedit umi-calc umi-monitor umi-installer umi-store umictl
+BINARIES := umi umi-files umi-terminal umi-notes umi-preview umi-monitor umi-installer umi-store umictl
 
 .PHONY: all build test install uninstall release clean
 

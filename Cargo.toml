@@ -54,8 +54,8 @@ umi-api = { path = "crates/umi-api", default-features = false }
 umi-api = { path = "crates/umi-api" }
 
 [workspace]
-members = [".", "files", "terminal", "notes", "preview", "textedit", "calc", "monitor", "installer", "store", "crates/umi-ui", "crates/umi-api"]
-default-members = [".", "files", "terminal", "notes", "preview", "textedit", "calc", "monitor", "installer", "store", "crates/umi-api"]
+members = [".", "files", "terminal", "notes", "preview", "monitor", "installer", "store", "crates/umi-ui", "crates/umi-api"]
+default-members = [".", "files", "terminal", "notes", "preview", "monitor", "installer", "store", "crates/umi-api"]
 
 [profile.dev]
 opt-level = 2

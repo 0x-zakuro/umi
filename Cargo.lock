@@ -2890,17 +2890,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "umi-calc"
-version = "0.1.0"
-dependencies = [
- "libc",
- "smithay-client-toolkit",
- "tiny-skia",
- "umi-ui",
- "wayland-client",
-]
-
-[[package]]
 name = "umi-files"
 version = "0.1.0"
 dependencies = [
@@ -2986,17 +2975,6 @@ dependencies = [
  "tiny-skia",
  "umi-ui",
  "unicode-width",
- "wayland-client",
-]
-
-[[package]]
-name = "umi-textedit"
-version = "0.1.0"
-dependencies = [
- "libc",
- "smithay-client-toolkit",
- "tiny-skia",
- "umi-ui",
  "wayland-client",
 ]
 
