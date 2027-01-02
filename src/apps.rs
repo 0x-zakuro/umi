@@ -1937,7 +1937,7 @@ pub fn draw_app_icon(
         }
         IconKind::Preview => {
             // Preview (Preview): sky-blue Tahoe tile with framed landscape photograph and magnifier loupe
-            tile(pixmap, rgba(96, 192, 255, 255), rgba(24, 108, 236, 255));
+            tile(pixmap, rgba(72, 184, 255, 255), rgba(8, 92, 226, 255));
             fill_rounded_rect(
                 pixmap,
                 x + size * 0.15,
@@ -2115,7 +2115,7 @@ pub fn draw_app_icon(
         }
         IconKind::ScreenRecord => {
             // Screen Capture & Recording (Screen Capture): dark graphite Tahoe tile with viewfinder corner brackets and glowing red record button
-            tile(pixmap, rgba(62, 66, 76, 255), rgba(24, 26, 32, 255));
+            tile(pixmap, rgba(56, 60, 72, 255), rgba(16, 18, 24, 255));
             let m = size * 0.19;
             let len = size * 0.15;
             let w = (size * 0.042).max(1.5);
@@ -2152,7 +2152,7 @@ pub fn draw_app_icon(
         }
         IconKind::Store => {
             // Store (Store): a white shopping bag on a blue-to-violet tile, like its banner
-            tile(pixmap, rgba(70, 150, 255, 255), rgba(118, 70, 232, 255));
+            tile(pixmap, rgba(52, 152, 255, 255), rgba(96, 52, 228, 255));
             let (cx, s) = (x + size * 0.5, size);
             crate::theme::stroke_circle(
                 pixmap,
@@ -2182,7 +2182,7 @@ pub fn draw_app_icon(
             );
         }
         IconKind::ActivityMonitor => {
-            tile(pixmap, rgba(58, 58, 64, 255), rgba(22, 22, 26, 255));
+            tile(pixmap, rgba(52, 54, 62, 255), rgba(14, 15, 20, 255));
             let c = rgba(50, 215, 75, 255);
             let cy = y + size * 0.54;
             let w = size * 0.045;

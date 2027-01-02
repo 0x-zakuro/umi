@@ -862,29 +862,48 @@ fn theme_label(dir: &str) -> String {
 
 fn page_color(page: Page) -> (tiny_skia::Color, tiny_skia::Color) {
     match page {
-        Page::Appearance => (rgba(80, 80, 88, 255), rgba(28, 28, 32, 255)),
-        Page::Accessibility => (rgba(35, 145, 255, 255), rgba(10, 88, 215, 255)),
-        Page::Language => (rgba(65, 185, 255, 255), rgba(20, 118, 232, 255)),
-        Page::Network => (rgba(55, 165, 255, 255), rgba(15, 105, 225, 255)),
-        Page::Bluetooth => (rgba(45, 145, 255, 255), rgba(10, 85, 215, 255)),
-        Page::Keyboard => (rgba(160, 165, 175, 255), rgba(112, 117, 128, 255)),
-        Page::Pointer => (rgba(120, 128, 140, 255), rgba(74, 80, 92, 255)),
-        Page::Displays => (rgba(70, 175, 255, 255), rgba(20, 115, 235, 255)),
-        Page::Desktop => (rgba(80, 200, 245, 255), rgba(20, 140, 220, 255)),
-        Page::Defaults => (rgba(150, 120, 255, 255), rgba(100, 70, 225, 255)),
-        Page::Privacy => (rgba(48, 176, 199, 255), rgba(16, 114, 210, 255)),
-        Page::Sound => (rgba(255, 130, 150, 255), rgba(220, 60, 100, 255)),
-        Page::Power => (rgba(90, 165, 220, 255), rgba(45, 95, 175, 255)),
-        Page::Notifications => (rgba(255, 92, 86, 255), rgba(236, 52, 62, 255)),
-        Page::DateTime => (rgba(255, 105, 105, 255), rgba(225, 55, 70, 255)),
+        Page::Appearance => (rgba(68, 70, 78, 255), rgba(20, 20, 24, 255)),
+        Page::Accessibility => (rgba(24, 148, 255, 255), rgba(0, 92, 224, 255)),
+        Page::Language => (rgba(50, 178, 255, 255), rgba(8, 112, 232, 255)),
+        Page::Network => (rgba(32, 152, 255, 255), rgba(0, 98, 230, 255)),
+        Page::Bluetooth => (rgba(30, 138, 255, 255), rgba(0, 82, 218, 255)),
+        Page::Keyboard => (rgba(170, 174, 184, 255), rgba(110, 114, 126, 255)),
+        Page::Pointer => (rgba(98, 102, 112, 255), rgba(48, 50, 58, 255)),
+        Page::Displays => (rgba(64, 176, 255, 255), rgba(12, 110, 236, 255)),
+        Page::Desktop => (rgba(68, 206, 250, 255), rgba(8, 132, 222, 255)),
+        Page::Defaults => (rgba(142, 106, 255, 255), rgba(88, 56, 218, 255)),
+        Page::Privacy => (rgba(28, 168, 255, 255), rgba(0, 106, 222, 255)),
+        Page::Sound => (rgba(255, 92, 112, 255), rgba(226, 40, 72, 255)),
+        Page::Power => (rgba(64, 70, 84, 255), rgba(26, 28, 36, 255)),
+        Page::Notifications => (rgba(255, 86, 78, 255), rgba(232, 42, 48, 255)),
+        Page::DateTime => (rgba(255, 112, 92, 255), rgba(230, 52, 58, 255)),
     }
 }
 /// macOS-like settings glyph: a rounded tile with a white symbol, any size.
 fn draw_page_icon(pm: &mut PixmapMut, page: Page, x: f32, y: f32, size: f32) {
     let (top, bottom) = page_color(page);
-    if let Some(path) = rounded_rect_path(x, y, size, size, size * 0.24) {
+    let r = size * 0.24;
+    if let Some(path) = rounded_rect_path(x, y, size, size, r) {
         fill_path_gradient(pm, &path, y, y + size, top, bottom);
+        fill_path_gradient(
+            pm,
+            &path,
+            y,
+            y + size * 0.5,
+            rgba(255, 255, 255, 38),
+            rgba(255, 255, 255, 0),
+        );
     }
+    stroke_rounded_rect(
+        pm,
+        x + 0.3,
+        y + 0.3,
+        size - 0.6,
+        size - 0.6,
+        r,
+        (size * 0.03).max(0.5),
+        rgba(0, 0, 0, 36),
+    );
     let k = size / 20.0;
     let (ix, iy) = (x, y);
     let pt = |dx: f32, dy: f32| (ix + dx * k, iy + dy * k);
@@ -970,31 +989,40 @@ fn draw_page_icon(pm: &mut PixmapMut, page: Page, x: f32, y: f32, size: f32) {
             }
         }
         Page::Network => {
-            let (cx, cy) = pt(10.0, 10.0);
-            stroke_circle(pm, cx, cy, 6.2 * k, 1.2 * k, white);
-            stroke_line(pm, cx - 6.0 * k, cy, cx + 6.0 * k, cy, 1.0 * k, white);
-            stroke_line(pm, cx, cy - 6.0 * k, cx, cy + 6.0 * k, 1.0 * k, white);
-            let mut b = tiny_skia::PathBuilder::new();
-            b.move_to(cx, cy - 6.0 * k);
-            b.quad_to(cx - 3.6 * k, cy, cx, cy + 6.0 * k);
-            b.move_to(cx, cy - 6.0 * k);
-            b.quad_to(cx + 3.6 * k, cy, cx, cy + 6.0 * k);
-            if let Some(path) = b.finish() {
-                let s = crate::theme::ui_scale();
-                let mut paint = tiny_skia::Paint::default();
-                paint.set_color(white);
-                paint.anti_alias = true;
-                let stroke = tiny_skia::Stroke {
-                    width: 1.0 * k,
-                    ..Default::default()
-                };
-                pm.stroke_path(
-                    &path,
-                    &paint,
-                    &stroke,
-                    tiny_skia::Transform::from_scale(s, s),
-                    None,
-                );
+            // Crisp Wi-Fi fan glyph (distinct from Language & Region globe)
+            let (cx, cy) = pt(10.0, 14.0);
+            fill_circle(pm, cx, cy, 1.35 * k, white);
+            let s = crate::theme::ui_scale();
+            let mut paint = tiny_skia::Paint::default();
+            paint.set_color(white);
+            paint.anti_alias = true;
+            let stroke = tiny_skia::Stroke {
+                width: 1.45 * k,
+                line_cap: tiny_skia::LineCap::Round,
+                ..Default::default()
+            };
+            for rad in [3.4f32, 6.2, 9.0] {
+                let mut pb = tiny_skia::PathBuilder::new();
+                let a0 = -std::f32::consts::FRAC_PI_4 * 3.0;
+                let a1 = -std::f32::consts::FRAC_PI_4;
+                for i in 0..=10 {
+                    let t = a0 + (a1 - a0) * i as f32 / 10.0;
+                    let (px, py) = (cx + rad * k * t.cos(), cy + rad * k * t.sin());
+                    if i == 0 {
+                        pb.move_to(px, py);
+                    } else {
+                        pb.line_to(px, py);
+                    }
+                }
+                if let Some(path) = pb.finish() {
+                    pm.stroke_path(
+                        &path,
+                        &paint,
+                        &stroke,
+                        tiny_skia::Transform::from_scale(s, s),
+                        None,
+                    );
+                }
             }
         }
         Page::Bluetooth => {
@@ -1079,26 +1107,59 @@ fn draw_page_icon(pm: &mut PixmapMut, page: Page, x: f32, y: f32, size: f32) {
             stroke_line(pm, a, b, a + 6.0 * k, b, 1.2 * k, white);
         }
         Page::Sound => {
-            let (mx, my) = pt(7.0, 3.0);
-            stroke_rounded_rect(pm, mx, my, 6.0 * k, 9.0 * k, 3.0 * k, 1.4 * k, white);
-            let (cx, cy) = pt(10.0, 10.0);
-            stroke_circle(pm, cx, cy, 5.0 * k, 1.2 * k, white);
-            // Cover the upper half of the outer ring with the tile gradient.
-            if let Some(path) = rounded_rect_path(x + 3.5 * k, y + 3.0 * k, 13.0 * k, 6.0 * k, 0.0)
-            {
-                fill_path_gradient(pm, &path, y, y + size, top, bottom);
+            // Crisp macOS-style speaker + two sound waves
+            let mut cone = tiny_skia::PathBuilder::new();
+            let pts = [
+                (4.0, 8.0),
+                (6.8, 8.0),
+                (10.2, 4.8),
+                (10.2, 15.2),
+                (6.8, 12.0),
+                (4.0, 12.0),
+            ];
+            let (sx, sy) = pt(pts[0].0, pts[0].1);
+            cone.move_to(sx, sy);
+            for &(dx, dy) in &pts[1..] {
+                let (px, py) = pt(dx, dy);
+                cone.line_to(px, py);
             }
-            stroke_rounded_rect(pm, mx, my, 6.0 * k, 9.0 * k, 3.0 * k, 1.4 * k, white);
-            stroke_line(pm, cx, cy + 5.0 * k, cx, cy + 8.0 * k, 1.3 * k, white);
-            stroke_line(
-                pm,
-                cx - 3.0 * k,
-                cy + 8.0 * k,
-                cx + 3.0 * k,
-                cy + 8.0 * k,
-                1.3 * k,
-                white,
-            );
+            cone.close();
+            if let Some(path) = cone.finish() {
+                fill_path_gradient(pm, &path, y, y + size, white, white);
+            }
+            let s = crate::theme::ui_scale();
+            let mut paint = tiny_skia::Paint::default();
+            paint.set_color(white);
+            paint.anti_alias = true;
+            let stroke = tiny_skia::Stroke {
+                width: 1.35 * k,
+                line_cap: tiny_skia::LineCap::Round,
+                ..Default::default()
+            };
+            let (cx, cy) = pt(10.2, 10.0);
+            for rad in [2.9f32, 5.4] {
+                let mut pb = tiny_skia::PathBuilder::new();
+                let a0 = -0.82f32;
+                let a1 = 0.82f32;
+                for i in 0..=8 {
+                    let t = a0 + (a1 - a0) * i as f32 / 8.0;
+                    let (px, py) = (cx + rad * k * t.cos(), cy + rad * k * t.sin());
+                    if i == 0 {
+                        pb.move_to(px, py);
+                    } else {
+                        pb.line_to(px, py);
+                    }
+                }
+                if let Some(path) = pb.finish() {
+                    pm.stroke_path(
+                        &path,
+                        &paint,
+                        &stroke,
+                        tiny_skia::Transform::from_scale(s, s),
+                        None,
+                    );
+                }
+            }
         }
         Page::Power => {
             let (x0, y0) = pt(4.0, 9.0);
