@@ -19,19 +19,11 @@ pub enum Lang {
 }
 
 impl Lang {
-    /// Order of the language pickers: English first.
-    pub const ALL: [Self; 6] = [Self::En, Self::Ru, Self::Es, Self::De, Self::Fr, Self::Zh];
+    /// English only.
+    pub const ALL: [Self; 1] = [Self::En];
 
-    pub const fn from_u8(v: u8) -> Self {
-        match v {
-            0 => Self::En,
-            1 => Self::Ru,
-            2 => Self::Es,
-            3 => Self::De,
-            4 => Self::Fr,
-            5 => Self::Zh,
-            _ => Self::En,
-        }
+    pub const fn from_u8(_v: u8) -> Self {
+        Self::En
     }
 
     pub const fn id(self) -> &'static str {
@@ -95,12 +87,7 @@ impl Lang {
         let lower = s.to_ascii_lowercase();
         let prefix = lower.split(['_', '.', '-', '@']).next().unwrap_or(&lower);
         match prefix {
-            "ru" | "russian" => Some(Self::Ru),
             "en" | "english" => Some(Self::En),
-            "es" | "spanish" | "espanol" => Some(Self::Es),
-            "de" | "german" | "deutsch" => Some(Self::De),
-            "fr" | "french" | "francais" => Some(Self::Fr),
-            "zh" | "chinese" | "cn" => Some(Self::Zh),
             _ => None,
         }
     }

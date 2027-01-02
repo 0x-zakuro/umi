@@ -18,85 +18,18 @@ pub struct InputSource {
     pub badge: &'static str,
     pub short: &'static str,
 }
-pub const SOURCES: [InputSource; 13] = [
+pub const SOURCES: [InputSource; 2] = [
     InputSource {
         id: "us",
-        label: "ABC — США",
-        badge: "A",
+        label: "English (US)",
+        badge: "EN",
         short: "EN",
     },
     InputSource {
-        id: "ru",
-        label: "Русская",
-        badge: "РУ",
-        short: "RU",
-    },
-    // `layout(variant)`: punctuation without Shift, digits with Shift.
-    InputSource {
-        id: "ru(typewriter)",
-        label: "Русская — машинопись",
-        badge: "РМ",
-        short: "RU",
-    },
-    InputSource {
         id: "gb",
-        label: "Английская — Великобритания",
+        label: "English (UK)",
         badge: "GB",
         short: "GB",
-    },
-    InputSource {
-        id: "de",
-        label: "Немецкая",
-        badge: "DE",
-        short: "DE",
-    },
-    InputSource {
-        id: "fr",
-        label: "Французская",
-        badge: "FR",
-        short: "FR",
-    },
-    InputSource {
-        id: "es",
-        label: "Испанская",
-        badge: "ES",
-        short: "ES",
-    },
-    InputSource {
-        id: "it",
-        label: "Итальянская",
-        badge: "IT",
-        short: "IT",
-    },
-    InputSource {
-        id: "pt",
-        label: "Португальская",
-        badge: "PT",
-        short: "PT",
-    },
-    InputSource {
-        id: "ua",
-        label: "Украинская",
-        badge: "УК",
-        short: "UA",
-    },
-    InputSource {
-        id: "by",
-        label: "Белорусская",
-        badge: "БЕ",
-        short: "BY",
-    },
-    InputSource {
-        id: "pl",
-        label: "Польская",
-        badge: "PL",
-        short: "PL",
-    },
-    InputSource {
-        id: "tr",
-        label: "Турецкая",
-        badge: "TR",
-        short: "TR",
     },
 ];
 pub fn source(id: &str) -> Option<InputSource> {
@@ -235,7 +168,7 @@ pub struct Keyboard {
 impl Default for Keyboard {
     fn default() -> Self {
         Self {
-            layouts: vec!["us".into(), "ru".into()],
+            layouts: vec!["us".into()],
             shortcut: Shortcut::default(),
             caps: Caps::default(),
             typography: false,
@@ -1672,24 +1605,11 @@ mod tests {
         );
     }
     #[test]
-    fn typewriter_is_a_variant_of_the_russian_layout() {
-        let k = Keyboard {
-            layouts: vec!["us".into(), "ru(typewriter)".into(), "de".into()],
-            ..Default::default()
-        };
-        assert_eq!(
-            k.layout_variant(),
-            ("us,ru,de".into(), ",typewriter,".into())
-        );
-        let map = k.compile().unwrap();
-        assert!(
-            map.contains("Russian (typewriter)"),
-            "вариант не попал в раскладку"
-        );
+    fn non_english_layout_variants_fall_back_to_default() {
         let saved = Settings::parse("keyboard_layouts=us,ru(typewriter)\n")
             .keyboard
             .layouts;
-        assert_eq!(saved, ["us", "ru(typewriter)"]);
+        assert_eq!(saved, ["us"]);
     }
     #[test]
     fn each_offered_input_source_and_shortcut_compiles() {

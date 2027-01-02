@@ -824,7 +824,7 @@ mod paste_tests {
             ),
             0
         );
-        assert_eq!(names(&b), ["sub", "x копия.txt", "x.txt"]);
+        assert_eq!(names(&b), ["sub", "x copy.txt", "x.txt"]);
         assert!(!a.join("x.txt").exists());
         std::fs::remove_dir_all(root).unwrap();
     }

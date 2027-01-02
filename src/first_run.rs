@@ -42,7 +42,7 @@ pub struct Wizard {
     pub step: usize,
 }
 
-const OFFERED_LAYOUTS: [&str; 8] = ["us", "ru", "de", "fr", "es", "gb", "ua", "by"];
+const OFFERED_LAYOUTS: [&str; 2] = ["us", "gb"];
 
 const fn lang_badge(l: Lang) -> &'static str {
     match l {
