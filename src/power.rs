@@ -242,7 +242,7 @@ impl UmiCompositor {
         assert!(!self.power.suspended);
         self.power.preferences = Preferences::default();
         self.rearm_idle();
-        eprintln!("[feather-lock-check] idle lock/blank/suspend, wake consumed, host untouched");
+        eprintln!("[umi-lock-check] idle lock/blank/suspend, wake consumed, host untouched");
     }
     fn idle_deadline(&mut self) {
         self.sync_idle_inhibit();

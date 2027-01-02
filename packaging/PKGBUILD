@@ -43,8 +43,8 @@ optdepends=(
 makedepends=('cargo' 'pkgconf' 'clang')
 options=('!debug' '!lto')
 backup=(
-    'etc/pam.d/feather-lock'
-    'etc/greetd/feather-greeter.toml'
+    'etc/pam.d/umi-lock'
+    'etc/greetd/umi-greeter.toml'
 )
 install=umi.install
 source=()

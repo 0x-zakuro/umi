@@ -96,12 +96,12 @@ unsafe fn free_responses(responses: *mut Response, n: usize) {
 
 pub fn authenticate(password: Zeroizing<String>) -> Result<bool, &'static str> {
     // Never fall through to PAM's permissive/distribution-dependent "other" stack.
-    let service = if std::path::Path::new("/etc/pam.d/feather-lock").is_file() {
-        c"feather-lock"
+    let service = if std::path::Path::new("/etc/pam.d/umi-lock").is_file() {
+        c"umi-lock"
     } else if std::path::Path::new("/etc/pam.d/vlock").is_file() {
         c"vlock"
     } else {
-        return Err("Установите службу PAM feather-lock");
+        return Err("Установите службу PAM umi-lock");
     };
     unsafe {
         let mut pwd: libc::passwd = std::mem::zeroed();

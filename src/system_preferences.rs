@@ -532,7 +532,7 @@ fn write_browser(config: &Path, id: &str) -> Result<(), String> {
         atomic_write(path, &text).map_err(|e| format!("Не удалось сохранить браузер: {e}"))
     };
     update(&config.join("mimeapps.list"))?;
-    let specific = config.join("featherde-mimeapps.list");
+    let specific = config.join("umi-mimeapps.list");
     if specific.exists() {
         update(&specific)?;
     }
@@ -568,7 +568,7 @@ fn write_terminal(config: &Path, data: &Path, id: &str) -> Result<(), String> {
         atomic_write(&data.join("applications/umi-terminal.desktop"), &text)
             .map_err(|e| e.to_string())?;
     }
-    let path = config.join("featherde-xdg-terminals.list");
+    let path = config.join("umi-xdg-terminals.list");
     let old = std::fs::read_to_string(&path).unwrap_or_default();
     let rest = old
         .lines()
@@ -578,7 +578,7 @@ fn write_terminal(config: &Path, data: &Path, id: &str) -> Result<(), String> {
     atomic_write(&path, &format!("{id}\n{rest}\n")).map_err(|e| e.to_string())
 }
 /// Folders (xdg-open, gio) open in the chosen file manager only inside Umi: the choice goes
-/// to the desktop-specific featherde-mimeapps.list, so KDE/GNOME keep their own.
+/// to the desktop-specific umi-mimeapps.list, so KDE/GNOME keep their own.
 fn write_file_manager(config: &Path, data: &Path, id: &str) -> Result<(), String> {
     if !valid_id(id) {
         return Err("Недопустимый desktop ID".into());
@@ -598,7 +598,7 @@ fn write_file_manager(config: &Path, data: &Path, id: &str) -> Result<(), String
         atomic_write(&data.join("applications/umi-files.desktop"), &text)
             .map_err(|e| e.to_string())?;
     }
-    let path = config.join("featherde-mimeapps.list");
+    let path = config.join("umi-mimeapps.list");
     let old = std::fs::read_to_string(&path).unwrap_or_default();
     let text = update_ini(
         &old,
@@ -1424,7 +1424,7 @@ mod tests {
         write_terminal(&config, &data, "umi-terminal.desktop").unwrap();
         write_file_manager(&config, &data, "org.kde.dolphin.desktop").unwrap();
         assert!(
-            std::fs::read_to_string(config.join("featherde-mimeapps.list"))
+            std::fs::read_to_string(config.join("umi-mimeapps.list"))
                 .unwrap()
                 .contains("[Default Applications]\ninode/directory=org.kde.dolphin.desktop;\n")
         );
@@ -1435,7 +1435,7 @@ mod tests {
         }
         assert!(data.join("applications/umi-terminal.desktop").exists());
         assert!(
-            std::fs::read_to_string(config.join("featherde-xdg-terminals.list"))
+            std::fs::read_to_string(config.join("umi-xdg-terminals.list"))
                 .unwrap()
                 .starts_with("umi-terminal.desktop\n")
         );

@@ -122,7 +122,7 @@ if [[ "$GREETD" == yes ]]; then
         GREETER_CMD="tuigreet --time --remember --asterisks --greeting 'Umi' --cmd umi-session"
     else
         # Экран входа самого Umi: greetd сразу запускает его от имени этого пользователя,
-        # рабочий стол открывается только после проверки пароля через PAM (feather-lock), без
+        # рабочий стол открывается только после проверки пароля через PAM (umi-lock), без
         # перезапуска видеокарты. После выхода из сеанса greetd снова показывает этот экран.
         GREETER_CMD="umi-session --login"
         GREETER_USER="$LOGIN_USER"

@@ -5,10 +5,10 @@ from pathlib import Path
 import os, subprocess
 root=Path(os.environ['FEATHER_PORTAL_TEST_ROOT'])
 assert os.environ['XDG_CONFIG_HOME']==str(root/'config')
-name='org.freedesktop.impl.portal.desktop.feather'
+name='org.freedesktop.impl.portal.desktop.umi'
 data=root/'data'
 portals=data/'xdg-desktop-portal/portals';portals.mkdir(parents=True,exist_ok=True)
-(portals/'feather.portal').write_text(f'[portal]\nDBusName={name}\nInterfaces=org.freedesktop.impl.portal.FileChooser;\nUseIn=FeatherDE;\n')
+(portals/'umi.portal').write_text(f'[portal]\nDBusName={name}\nInterfaces=org.freedesktop.impl.portal.FileChooser;\nUseIn=FeatherDE;\n')
 conf=root/'config/xdg-desktop-portal';conf.mkdir(parents=True,exist_ok=True)
 (conf/'featherde-portals.conf').write_text('[preferred]\ndefault=gtk\norg.freedesktop.impl.portal.FileChooser=feather\n')
 services=data/'dbus-1/services';services.mkdir(parents=True,exist_ok=True)

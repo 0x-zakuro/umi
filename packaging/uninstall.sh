@@ -30,15 +30,15 @@ done
 for app in umi-files umi-terminal umi-notes umi-preview umi-monitor umi-installer umi-store; do
     rm -f "$APP_DEST/$app.desktop"
 done
-rm -f "$APP_DEST/featherde-mimeapps.list" "${DESTDIR}${PREFIX}/share/polkit-1/actions/org.umi.install-deb.policy"
+rm -f "$APP_DEST/umi-mimeapps.list" "${DESTDIR}${PREFIX}/share/polkit-1/actions/org.umi.install-deb.policy"
 rm -rf "${DESTDIR}${PREFIX}/libexec/umi"
 
-rm -f "$PORTAL_DEST/feather.portal" "$PORTAL_CONF_DEST/featherde-portals.conf"
+rm -f "$PORTAL_DEST/umi.portal" "$PORTAL_CONF_DEST/featherde-portals.conf"
 rm -f "$WSESSIONS_DEST/umi-drm.desktop"
 rm -rf "$DOC_DEST" "${DESTDIR}${PREFIX}/share/umi" "${DESTDIR}${PREFIX}/share/icons/Bibata-Modern-Ice"
 if (( ! USER_MODE )); then
-    rm -f "${DESTDIR}${SYSCONFDIR}/pam.d/feather-lock"
-    rm -f "${DESTDIR}${SYSCONFDIR}/greetd/feather-greeter.toml"
+    rm -f "${DESTDIR}${SYSCONFDIR}/pam.d/umi-lock"
+    rm -f "${DESTDIR}${SYSCONFDIR}/greetd/umi-greeter.toml"
     # install-ubuntu.sh мог настроить greetd на umi-session: без этого вход сломается.
     GREETD_CONF="${DESTDIR}${SYSCONFDIR}/greetd/config.toml"
     if [[ -f "$GREETD_CONF" ]] && grep -q umi-session "$GREETD_CONF"; then

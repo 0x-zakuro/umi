@@ -190,14 +190,14 @@ sudo env PREFIX=/usr SYSCONFDIR=/etc \
 
 # Тот же стек, что пишет install.sh на Debian/Astra: только существующий common-*
 # и Parsec, если модуль есть. include несуществующего system-auth запирает экран.
-sudo tee /etc/pam.d/feather-lock >/dev/null <<'EOF'
+sudo tee /etc/pam.d/umi-lock >/dev/null <<'EOF'
 #%PAM-1.0
 auth [success=ok module_unknown=ignore default=bad] pam_parsec_mac.so
 @include common-auth
 account [success=ok module_unknown=ignore default=bad] pam_parsec_mac.so labelselect=appset
 @include common-account
 EOF
-sudo chmod 644 /etc/pam.d/feather-lock
+sudo chmod 644 /etc/pam.d/umi-lock
 
 # --- Экран входа, локали и сеть ---------------------------------------------------------------
 

@@ -12,7 +12,7 @@ use std::{
 use zbus::{message::Header, Connection};
 
 const PORTAL_FRONTEND: &str = "org.freedesktop.portal.Desktop";
-const PORTAL_BACKEND: &str = "org.freedesktop.impl.portal.desktop.feather";
+const PORTAL_BACKEND: &str = "org.freedesktop.impl.portal.desktop.umi";
 const MAX_CALLER_CACHE: usize = 64;
 
 /// Strips the `" (deleted)"` suffix Linux appends to `/proc/<pid>/exe` when the binary

@@ -1242,7 +1242,7 @@ mod tests {
         );
         let portal_conn = zbus::blocking::connection::Builder::session()
             .unwrap()
-            .name("org.freedesktop.impl.portal.desktop.feather")
+            .name("org.freedesktop.impl.portal.desktop.umi")
             .unwrap()
             .build()
             .unwrap();

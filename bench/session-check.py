@@ -175,7 +175,7 @@ with (root/'session.log').open('w') as log:
             assert preferences['wallpaper_image']=='file:'+os.fsencode(picture).hex()
         if a.mode=='defaults':
             mime=(root/'config/mimeapps.list').read_text();assert 'x-scheme-handler/http=feather-check-browser.desktop;' in mime
-            assert (root/'config/featherde-xdg-terminals.list').read_text().startswith('feather-check-terminal.desktop\n')
+            assert (root/'config/umi-xdg-terminals.list').read_text().startswith('feather-check-terminal.desktop\n')
             assert (root/'terminal-cwd').read_text().strip()==str(root/'working-dir')
             terminal_pids=[int(t) for t in (root/'terminal.pids').read_text().split()];assert len(set(terminal_pids))==2
             for terminal_pid in terminal_pids:sample(terminal_pid)

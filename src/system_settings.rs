@@ -3155,7 +3155,7 @@ impl Panel {
                     Some(Action::ScreenCaptureCursor),
                 );
                 l.end();
-                l.footer("Портал Пёрышка (org.freedesktop.impl.portal.desktop.feather) проверяет права программ перед захватом экрана и синхронизирует таблицу разрешений.");
+                l.footer("Портал Пёрышка (org.freedesktop.impl.portal.desktop.umi) проверяет права программ перед захватом экрана и синхронизирует таблицу разрешений.");
 
                 l.header("Доступ программ к экрану");
                 l.begin();

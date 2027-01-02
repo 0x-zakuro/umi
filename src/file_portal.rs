@@ -17,7 +17,7 @@ use zbus::{
     zvariant::{OwnedObjectPath, OwnedValue, Value},
     ObjectServer,
 };
-const NAME: &str = "org.freedesktop.impl.portal.desktop.feather";
+const NAME: &str = "org.freedesktop.impl.portal.desktop.umi";
 const OBJECT: &str = "/org/freedesktop/portal/desktop";
 type Options = HashMap<String, OwnedValue>;
 type Reply = (u32, Options);
@@ -1083,15 +1083,15 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
     })
 }
 const OLD_PORTALS_CONF: &[u8] =
-    b"[preferred]\ndefault=gtk\norg.freedesktop.impl.portal.FileChooser=feather;gtk\n";
-const DEFAULT_PORTALS_CONF: &[u8] = b"[preferred]\ndefault=gtk\norg.freedesktop.impl.portal.FileChooser=feather;gtk\norg.freedesktop.impl.portal.Access=feather;gtk\norg.freedesktop.impl.portal.Screenshot=feather;gtk\norg.freedesktop.impl.portal.ScreenCast=feather\n";
+    b"[preferred]\ndefault=gtk\norg.freedesktop.impl.portal.FileChooser=umi;gtk\n";
+const DEFAULT_PORTALS_CONF: &[u8] = b"[preferred]\ndefault=gtk\norg.freedesktop.impl.portal.FileChooser=umi;gtk\norg.freedesktop.impl.portal.Access=umi;gtk\norg.freedesktop.impl.portal.Screenshot=umi;gtk\norg.freedesktop.impl.portal.ScreenCast=umi\n";
 
 /// User-scoped descriptor + DE-specific preference; do not replace other DEs or user overrides.
 pub fn configure(config: &Path, data: &Path, exe: &Path) -> std::io::Result<()> {
     let portals = data.join("xdg-desktop-portal/portals");
     std::fs::create_dir_all(&portals)?;
     std::fs::write(
-        portals.join("feather.portal"),
+        portals.join("umi.portal"),
         format!(
             "[portal]\nDBusName={NAME}\nInterfaces=org.freedesktop.impl.portal.FileChooser;org.freedesktop.impl.portal.Access;org.freedesktop.impl.portal.Screenshot;org.freedesktop.impl.portal.ScreenCast;\nUseIn=Umi;\n"
         ),

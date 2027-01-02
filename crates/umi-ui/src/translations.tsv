@@ -427,7 +427,7 @@ Super+Space поиск • Super+A приложения • Alt+Tab • Alt+` о
 Разрешить	Allow	Permitir	Erlauben	Autoriser	允许
 Неверный пароль. Попробуйте ещё раз.	Incorrect password. Try again.	Contraseña incorrecta. Inténtalo de nuevo.	Falsches Passwort. Versuchen Sie es erneut.	Mot de passe incorrect. Réessayez.	密码不正确，请重试。
 Отменено пользователем	Cancelled by user	Cancelado por el usuario	Vom Benutzer abgebrochen	Annulé par l’utilisateur	已被用户取消
-Установите службу PAM feather-lock	Install the feather-lock PAM service	Instala el servicio PAM feather-lock	Installieren Sie den PAM-Dienst feather-lock	Installez le service PAM feather-lock	请安装 feather-lock PAM 服务
+Установите службу PAM umi-lock	Install the umi-lock PAM service	Instala el servicio PAM umi-lock	Installieren Sie den PAM-Dienst umi-lock	Installez le service PAM umi-lock	请安装 umi-lock PAM 服务
 Не удалось определить учётную запись	Couldn’t determine the user account	No se pudo determinar la cuenta	Benutzeraccount konnte nicht ermittelt werden	Impossible de déterminer le compte	无法确定用户账户
 Не найдена библиотека PAM	PAM library not found	No se encontró la biblioteca PAM	PAM-Bibliothek nicht gefunden	Bibliothèque PAM introuvable	未找到 PAM 库
 PAM недоступен	PAM unavailable	PAM no disponible	PAM nicht verfügbar	PAM indisponible	PAM 不可用

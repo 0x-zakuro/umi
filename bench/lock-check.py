@@ -22,7 +22,7 @@ p.add_argument('--output',type=Path)
 p.add_argument('--scale',default='1.25')
 p.add_argument('--no-screenshot',action='store_true')
 a=p.parse_args()
-root=(a.output or Path(tempfile.mkdtemp(prefix='feather-lock-'))).resolve()
+root=(a.output or Path(tempfile.mkdtemp(prefix='umi-lock-'))).resolve()
 root.mkdir(parents=True,exist_ok=True)
 
 def uint(*n):return struct.pack('<'+'I'*len(n),*n)
@@ -167,7 +167,7 @@ for mode in ['protocol','native']:
                 time.sleep(1);assert proc.poll() is None,'owned compositor exited'
                 samples.append(sample(proc.pid))
             text=(folder/'compositor.log').read_text()
-            if mode=='native':assert text.count('[feather-lock-check]')==2,text
+            if mode=='native':assert text.count('[umi-lock-check]')==2,text
             assert 'panicked' not in text,text
             report={'mode':mode,'idle_ticks_5s':samples[-1]['ticks']-samples[-6]['ticks'],
                     'peak_anon_kib':max(s['anon_kib'] for s in samples),'samples':samples}

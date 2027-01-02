@@ -116,7 +116,7 @@ setup_greetd() {
         greeter_cmd="tuigreet --time --remember --asterisks --greeting 'Umi' --cmd umi-session"
     else
         # Экран входа самого Umi: greetd сразу запускает его от имени этого пользователя,
-        # рабочий стол открывается только после проверки пароля через PAM (feather-lock), без
+        # рабочий стол открывается только после проверки пароля через PAM (umi-lock), без
         # перезапуска видеокарты. После выхода из сеанса greetd снова показывает этот экран.
         greeter_cmd="umi-session --login"
         greeter_user="$login_user"

@@ -62,7 +62,7 @@ DESTDIR="$PKG" PREFIX=/usr SYSCONFDIR=/etc "$ROOT_DIR/packaging/install.sh" --no
 
 # Конфиг greetd из репозитория — личный пример разработчика; экран входа настраивает
 # дистрибутив или install-ubuntu.sh
-rm -f "$PKG/etc/greetd/feather-greeter.toml"
+rm -f "$PKG/etc/greetd/umi-greeter.toml"
 rmdir --ignore-fail-on-non-empty "$PKG/etc/greetd"
 LIBEXEC="$PKG/usr/libexec/umi"
 install -Dm755 "$XWLS_BIN" "$LIBEXEC/xwayland-satellite"
@@ -71,7 +71,7 @@ install -Dm644 "$ROOT_DIR/packaging/apt/umi.asc" "$PKG/usr/share/keyrings/umi.as
 # Экран блокировки: общий стек Debian. system-auth не включаем — на Debian/Astra
 # этого файла нет, и include отсутствующего файла отклоняет любой пароль.
 # pam_parsec_mac.so обязателен на Astra и пропускается, если модуля нет.
-cat > "$PKG/etc/pam.d/feather-lock" <<'EOF'
+cat > "$PKG/etc/pam.d/umi-lock" <<'EOF'
 #%PAM-1.0
 auth [success=ok module_unknown=ignore default=bad] pam_parsec_mac.so
 @include common-auth
@@ -157,7 +157,7 @@ Description: Umi — a macOS-style Wayland desktop
  Start it from the login screen (the Umi session) or with the
  umi-session command.
 EOF
-echo "/etc/pam.d/feather-lock" > "$PKG/DEBIAN/conffiles"
+echo "/etc/pam.d/umi-lock" > "$PKG/DEBIAN/conffiles"
 cat > "$PKG/DEBIAN/postinst" <<'EOF'
 #!/bin/sh
 set -e

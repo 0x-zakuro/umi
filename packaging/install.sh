@@ -163,7 +163,7 @@ for desktop in "$DESKTOP_SOURCE"/*.desktop; do
     install -Dm644 "$desktop" "$APP_DEST/$(basename "$desktop")"
 done
 # Программы по умолчанию в сеансе Umi: .deb открывает «Установка программ»
-install -Dm644 "$DESKTOP_SOURCE/featherde-mimeapps.list" "$APP_DEST/featherde-mimeapps.list"
+install -Dm644 "$DESKTOP_SOURCE/umi-mimeapps.list" "$APP_DEST/umi-mimeapps.list"
 
 # Установщик пакетов: root-помощник для pkexec и действие polkit с понятным текстом запроса
 echo "$(t "==> Установка помощника установщика пакетов…" "==> Installing the package installer helper…")"
@@ -190,15 +190,15 @@ if [[ -z "$DESTDIR" ]]; then
     fi
 fi
 if (( BUNDLE )); then
-    install -Dm644 "$PORTAL_SOURCE/portals/feather.portal" "$PORTAL_DEST/feather.portal"
+    install -Dm644 "$PORTAL_SOURCE/portals/umi.portal" "$PORTAL_DEST/umi.portal"
     install -Dm644 "$PORTAL_SOURCE/featherde-portals.conf" "$PORTAL_CONF_DEST/featherde-portals.conf"
     for doc in README.md CHANGELOG.md SPEC.md ROADMAP.md; do
         [[ -f "$DOC_SOURCE/$doc" ]] && install -Dm644 "$DOC_SOURCE/$doc" "$DOC_DEST/$doc"
     done
     [[ -f "$ROOT_DIR/README-TEST.md" ]] && install -Dm644 "$ROOT_DIR/README-TEST.md" "$DOC_DEST/README-TEST.md"
 else
-    install -Dm644 "$PORTAL_SOURCE/feather.portal" "$PORTAL_DEST/feather.portal"
-    install -Dm644 "$PORTAL_SOURCE/feather-portals.conf" "$PORTAL_CONF_DEST/featherde-portals.conf"
+    install -Dm644 "$PORTAL_SOURCE/umi.portal" "$PORTAL_DEST/umi.portal"
+    install -Dm644 "$PORTAL_SOURCE/umi-portals.conf" "$PORTAL_CONF_DEST/featherde-portals.conf"
     install -Dm644 "$ROOT_DIR/README.md" "$DOC_DEST/README.md"
     [[ -f "$ROOT_DIR/CHANGELOG.md" ]] && install -Dm644 "$ROOT_DIR/CHANGELOG.md" "$DOC_DEST/CHANGELOG.md"
     [[ -f "$ROOT_DIR/docs/SPEC.md" ]] && install -Dm644 "$ROOT_DIR/docs/SPEC.md" "$DOC_DEST/SPEC.md"
@@ -212,13 +212,13 @@ if [[ "$USER_MODE" -eq 0 ]]; then
     GREETD_DEST="${DESTDIR}${SYSCONFDIR}/greetd"
     install -d "$WSESSIONS_DEST" "$PAM_DEST" "$GREETD_DEST"
 
-    install -Dm644 "$ROOT_DIR/session/feather-de-drm.desktop" "$WSESSIONS_DEST/umi-drm.desktop"
+    install -Dm644 "$ROOT_DIR/session/umi-drm.desktop" "$WSESSIONS_DEST/umi-drm.desktop"
 
     if (( BUNDLE )); then
-        install -Dm644 "$ROOT_DIR/etc/pam.d/feather-lock" "$PAM_DEST/feather-lock"
-        install -Dm644 "$ROOT_DIR/etc/greetd/feather-greeter.toml" "$GREETD_DEST/feather-greeter.toml"
+        install -Dm644 "$ROOT_DIR/etc/pam.d/umi-lock" "$PAM_DEST/umi-lock"
+        install -Dm644 "$ROOT_DIR/etc/greetd/umi-greeter.toml" "$GREETD_DEST/umi-greeter.toml"
     else
-        install -Dm644 "$ROOT_DIR/session/feather-lock.pam" "$PAM_DEST/feather-lock"
+        install -Dm644 "$ROOT_DIR/session/umi-lock.pam" "$PAM_DEST/umi-lock"
         # Включать можно только тот общий стек, который реально есть. include
         # отсутствующего файла (system-auth на Astra) отклоняет любой пароль.
         # Смотрим на стек машины, где идёт сборка, а не в DESTDIR: при сборке пакета
@@ -229,9 +229,9 @@ if [[ "$USER_MODE" -eq 0 ]]; then
             sed -i \
                 -e 's|^@include common-auth$|auth include system-auth|' \
                 -e 's|^@include common-account$|account include system-auth|' \
-                "$PAM_DEST/feather-lock"
+                "$PAM_DEST/umi-lock"
         fi
-        install -Dm644 "$ROOT_DIR/session/feather-greeter.toml" "$GREETD_DEST/feather-greeter.toml"
+        install -Dm644 "$ROOT_DIR/session/umi-greeter.toml" "$GREETD_DEST/umi-greeter.toml"
     fi
 fi
 

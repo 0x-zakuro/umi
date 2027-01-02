@@ -3145,7 +3145,7 @@ pub fn install(state: &mut UmiCompositor) -> Result<(), Box<dyn std::error::Erro
             st.debug_pointer_motion(130.0, 140.0);
             st.debug_pointer_button(0x110, false);
             assert!(st.pressed_buttons.is_empty());
-            eprintln!("[feather-lock-check] external client receives motion while button held; releases tracked");
+            eprintln!("[umi-lock-check] external client receives motion while button held; releases tracked");
         })?;
     }
 
@@ -3226,7 +3226,7 @@ pub fn install(state: &mut UmiCompositor) -> Result<(), Box<dyn std::error::Erro
             st.debug_pointer_button(0x110, false);
             assert!(st.active_drag.is_none());
             assert!(st.keyboard.current_focus().is_none());
-            eprintln!("[feather-lock-check] Super+L captures keyboard/pointer, Escape/Alt+Tab/Print/Super+E cannot escape");
+            eprintln!("[umi-lock-check] Super+L captures keyboard/pointer, Escape/Alt+Tab/Print/Super+E cannot escape");
         })?;
         at(state, 3000, |st| st.debug_power_check())?;
     }
